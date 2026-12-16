@@ -1,0 +1,156 @@
+{
+ "train_executor_D_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "finished": 1790303605.6065154
+ },
+ "train_planner_full_D_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 15680,
+  "started": 1790303922.2421415,
+  "finished": 1790307449.7545013,
+  "rc": null
+ },
+ "train_flat_D_s0": {
+  "status": "running",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 14016,
+  "started": 1790310490.2306051
+ },
+ "train_rt1_D_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "gpu"
+ },
+ "eval_D_P1_executor_raw_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 25640,
+  "started": 1790303922.246637
+ },
+ "eval_D_P1_hierarchical_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 21812,
+  "started": 1790310306.9292412
+ },
+ "eval_D_P2_hierarchical_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 3912,
+  "started": 1790310276.8952029
+ },
+ "eval_D_P1_flat_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_D_P2_flat_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_D_P1_rt1_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_D_P2_rt1_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "train_executor_ABC_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "gpu"
+ },
+ "train_planner_full_ABC_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "gpu"
+ },
+ "train_flat_ABC_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "gpu"
+ },
+ "train_rt1_ABC_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "gpu"
+ },
+ "eval_ABC_P1_executor_raw_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_ABC_P1_hierarchical_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_ABC_P2_hierarchical_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_ABC_P1_flat_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_ABC_P2_flat_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_ABC_P1_rt1_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_ABC_P2_rt1_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "download_peract_rlbench18": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "net",
+  "pid": 10484,
+  "started": 1790304267.3409758
+ },
+ "prep_rlbench_test": {
+  "status": "pending",
+  "attempts": 2,
+  "resource": "prep",
+  "pid": 4692,
+  "started": 1790308470.4786797
+ },
+ "prep_rlbench_train": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "prep"
+ },
+ "eval_D_planner_only_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 5488,
+  "started": 1790310276.9028888
+ },
+ "eval_ABC_planner_only_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "prep"
+ }
+}

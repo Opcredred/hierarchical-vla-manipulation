@@ -1,0 +1,11 @@
+===== egl
+[    0.4s] imports done
+[   10.2s] env constructed in 9.1s (egl=True)
+[   10.2s] auto_lang_ann.npy loaded in 0.0s (8 annotations)
+[   11.2s] load 65 frame files: /mnt/d 0.56s (9 ms/file) | native ext4 ~0.04s
+[   14.9s] pure env.step x65 (incl. static 200x200 + gripper 84x84 render): 19.6 steps/s
+[   17.7s] pure env.step x65 (incl. static 200x200 + gripper 84x84 render): 23.2 steps/s
+[   20.3s] pure env.step x65 (incl. static 200x200 + gripper 84x84 render): 25.9 steps/s
+[   20.3s] CALVIN full eval worst case 1800000 steps -> 19.3 h ; typical (~1/3 of budget used) -> 6.4 h ; 100 chains -> 1.9 h worst
+[   20.3s] DONE
+===== noegl

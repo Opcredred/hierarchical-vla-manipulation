@@ -1,0 +1,125 @@
+{"task": "close_jar", "episode": 0, "variation": 0, "instruction": "close the red jar", "success": false, "steps": 25, "error": null, "seconds": 4.9, "protocol": 2}
+{"task": "close_jar", "episode": 1, "variation": 7, "instruction": "close the cyan jar", "success": false, "steps": 25, "error": null, "seconds": 4.3, "protocol": 2}
+{"task": "close_jar", "episode": 2, "variation": 11, "instruction": "close the orange jar", "success": false, "steps": 25, "error": null, "seconds": 4.9, "protocol": 2}
+{"task": "close_jar", "episode": 3, "variation": 5, "instruction": "close the navy jar", "success": false, "steps": 25, "error": null, "seconds": 4.6, "protocol": 2}
+{"task": "close_jar", "episode": 4, "variation": 5, "instruction": "close the navy jar", "success": false, "steps": 25, "error": null, "seconds": 4.3, "protocol": 2}
+{"task": "close_jar", "episode": 5, "variation": 14, "instruction": "close the teal jar", "success": false, "steps": 25, "error": null, "seconds": 4.6, "protocol": 2}
+{"task": "close_jar", "episode": 6, "variation": 15, "instruction": "close the azure jar", "success": false, "steps": 25, "error": null, "seconds": 4.1, "protocol": 2}
+{"task": "close_jar", "episode": 7, "variation": 5, "instruction": "close the navy jar", "success": false, "steps": 25, "error": null, "seconds": 4.1, "protocol": 2}
+{"task": "close_jar", "episode": 8, "variation": 6, "instruction": "close the yellow jar", "success": false, "steps": 25, "error": null, "seconds": 4.3, "protocol": 2}
+{"task": "close_jar", "episode": 9, "variation": 4, "instruction": "close the blue jar", "success": false, "steps": 25, "error": null, "seconds": 4.2, "protocol": 2}
+{"task": "close_jar", "episode": 10, "variation": 9, "instruction": "close the silver jar", "success": false, "steps": 25, "error": null, "seconds": 4.3, "protocol": 2}
+{"task": "close_jar", "episode": 11, "variation": 8, "instruction": "close the magenta jar", "success": false, "steps": 25, "error": null, "seconds": 4.4, "protocol": 2}
+{"task": "close_jar", "episode": 12, "variation": 10, "instruction": "close the gray jar", "success": false, "steps": 25, "error": null, "seconds": 3.9, "protocol": 2}
+{"task": "close_jar", "episode": 13, "variation": 18, "instruction": "close the black jar", "success": false, "steps": 25, "error": null, "seconds": 3.6, "protocol": 2}
+{"task": "close_jar", "episode": 14, "variation": 5, "instruction": "close the navy jar", "success": false, "steps": 25, "error": null, "seconds": 3.2, "protocol": 2}
+{"task": "close_jar", "episode": 15, "variation": 6, "instruction": "close the yellow jar", "success": false, "steps": 25, "error": null, "seconds": 4.0, "protocol": 2}
+{"task": "close_jar", "episode": 16, "variation": 19, "instruction": "close the white jar", "success": false, "steps": 25, "error": null, "seconds": 3.7, "protocol": 2}
+{"task": "close_jar", "episode": 17, "variation": 0, "instruction": "close the red jar", "success": false, "steps": 25, "error": null, "seconds": 3.4, "protocol": 2}
+{"task": "close_jar", "episode": 18, "variation": 3, "instruction": "close the green jar", "success": false, "steps": 25, "error": null, "seconds": 4.2, "protocol": 2}
+{"task": "close_jar", "episode": 19, "variation": 17, "instruction": "close the rose jar", "success": false, "steps": 25, "error": null, "seconds": 3.8, "protocol": 2}
+{"task": "close_jar", "episode": 20, "variation": 2, "instruction": "close the lime jar", "success": false, "steps": 25, "error": null, "seconds": 4.5, "protocol": 2}
+{"task": "close_jar", "episode": 21, "variation": 19, "instruction": "close the white jar", "success": false, "steps": 25, "error": null, "seconds": 3.8, "protocol": 2}
+{"task": "close_jar", "episode": 22, "variation": 14, "instruction": "close the teal jar", "success": false, "steps": 25, "error": null, "seconds": 3.7, "protocol": 2}
+{"task": "close_jar", "episode": 23, "variation": 16, "instruction": "close the violet jar", "success": false, "steps": 25, "error": null, "seconds": 4.1, "protocol": 2}
+{"task": "close_jar", "episode": 24, "variation": 7, "instruction": "close the cyan jar", "success": false, "steps": 25, "error": null, "seconds": 3.8, "protocol": 2}
+{"task": "open_drawer", "episode": 0, "variation": 2, "instruction": "open the top drawer", "success": true, "steps": 3, "error": null, "seconds": 6.5, "protocol": 2}
+{"task": "open_drawer", "episode": 1, "variation": 2, "instruction": "open the top drawer", "success": true, "steps": 3, "error": null, "seconds": 5.4, "protocol": 2}
+{"task": "open_drawer", "episode": 2, "variation": 1, "instruction": "open the middle drawer", "success": true, "steps": 3, "error": null, "seconds": 5.1, "protocol": 2}
+{"task": "open_drawer", "episode": 3, "variation": 0, "instruction": "open the bottom drawer", "success": true, "steps": 3, "error": null, "seconds": 6.5, "protocol": 2}
+{"task": "open_drawer", "episode": 4, "variation": 0, "instruction": "open the bottom drawer", "success": true, "steps": 3, "error": null, "seconds": 6.0, "protocol": 2}
+{"task": "open_drawer", "episode": 5, "variation": 1, "instruction": "open the middle drawer", "success": true, "steps": 3, "error": null, "seconds": 6.6, "protocol": 2}
+{"task": "open_drawer", "episode": 6, "variation": 0, "instruction": "open the bottom drawer", "success": true, "steps": 3, "error": null, "seconds": 5.0, "protocol": 2}
+{"task": "open_drawer", "episode": 7, "variation": 1, "instruction": "open the middle drawer", "success": true, "steps": 3, "error": null, "seconds": 5.8, "protocol": 2}
+{"task": "open_drawer", "episode": 8, "variation": 0, "instruction": "open the bottom drawer", "success": true, "steps": 3, "error": null, "seconds": 6.6, "protocol": 2}
+{"task": "open_drawer", "episode": 9, "variation": 2, "instruction": "open the top drawer", "success": true, "steps": 3, "error": null, "seconds": 6.0, "protocol": 2}
+{"task": "open_drawer", "episode": 10, "variation": 0, "instruction": "open the bottom drawer", "success": true, "steps": 3, "error": null, "seconds": 36.9, "protocol": 2}
+{"task": "open_drawer", "episode": 11, "variation": 1, "instruction": "open the middle drawer", "success": true, "steps": 3, "error": null, "seconds": 29.5, "protocol": 2}
+{"task": "open_drawer", "episode": 12, "variation": 0, "instruction": "open the bottom drawer", "success": true, "steps": 3, "error": null, "seconds": 25.7, "protocol": 2}
+{"task": "open_drawer", "episode": 13, "variation": 1, "instruction": "open the middle drawer", "success": true, "steps": 3, "error": null, "seconds": 35.3, "protocol": 2}
+{"task": "open_drawer", "episode": 14, "variation": 0, "instruction": "open the bottom drawer", "success": true, "steps": 3, "error": null, "seconds": 15.6, "protocol": 2}
+{"task": "open_drawer", "episode": 15, "variation": 0, "instruction": "open the bottom drawer", "success": true, "steps": 3, "error": null, "seconds": 7.3, "protocol": 2}
+{"task": "open_drawer", "episode": 16, "variation": 1, "instruction": "open the middle drawer", "success": true, "steps": 3, "error": null, "seconds": 6.6, "protocol": 2}
+{"task": "open_drawer", "episode": 17, "variation": 2, "instruction": "open the top drawer", "success": false, "steps": 25, "error": null, "seconds": 9.3, "protocol": 2}
+{"task": "open_drawer", "episode": 18, "variation": 1, "instruction": "open the middle drawer", "success": true, "steps": 3, "error": null, "seconds": 6.9, "protocol": 2}
+{"task": "open_drawer", "episode": 19, "variation": 0, "instruction": "open the bottom drawer", "success": true, "steps": 3, "error": null, "seconds": 5.1, "protocol": 2}
+{"task": "open_drawer", "episode": 20, "variation": 1, "instruction": "open the middle drawer", "success": true, "steps": 3, "error": null, "seconds": 6.9, "protocol": 2}
+{"task": "open_drawer", "episode": 21, "variation": 2, "instruction": "open the top drawer", "success": true, "steps": 3, "error": null, "seconds": 6.1, "protocol": 2}
+{"task": "open_drawer", "episode": 22, "variation": 1, "instruction": "open the middle drawer", "success": true, "steps": 3, "error": null, "seconds": 7.2, "protocol": 2}
+{"task": "open_drawer", "episode": 23, "variation": 1, "instruction": "open the middle drawer", "success": true, "steps": 3, "error": null, "seconds": 6.2, "protocol": 2}
+{"task": "open_drawer", "episode": 24, "variation": 0, "instruction": "open the bottom drawer", "success": true, "steps": 3, "error": null, "seconds": 7.0, "protocol": 2}
+{"task": "push_buttons", "episode": 0, "variation": 5, "instruction": "push the maroon button, then push the green button, then push the navy button", "success": true, "steps": 6, "error": null, "seconds": 2.3, "protocol": 2}
+{"task": "push_buttons", "episode": 1, "variation": 48, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 1.0, "protocol": 2}
+{"task": "push_buttons", "episode": 2, "variation": 21, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 1.0, "protocol": 2}
+{"task": "push_buttons", "episode": 3, "variation": 15, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 1.2, "protocol": 2}
+{"task": "push_buttons", "episode": 4, "variation": 36, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 1.3, "protocol": 2}
+{"task": "push_buttons", "episode": 5, "variation": 49, "instruction": "push the maroon button, then push the blue button", "success": true, "steps": 4, "error": null, "seconds": 1.4, "protocol": 2}
+{"task": "push_buttons", "episode": 6, "variation": 45, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 1.1, "protocol": 2}
+{"task": "push_buttons", "episode": 7, "variation": 36, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 1.0, "protocol": 2}
+{"task": "push_buttons", "episode": 8, "variation": 18, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 1.0, "protocol": 2}
+{"task": "push_buttons", "episode": 9, "variation": 0, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 1.0, "protocol": 2}
+{"task": "push_buttons", "episode": 10, "variation": 33, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 1.0, "protocol": 2}
+{"task": "push_buttons", "episode": 11, "variation": 24, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 1.0, "protocol": 2}
+{"task": "push_buttons", "episode": 12, "variation": 42, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 1.1, "protocol": 2}
+{"task": "push_buttons", "episode": 13, "variation": 22, "instruction": "push the maroon button, then push the green button", "success": true, "steps": 4, "error": null, "seconds": 1.6, "protocol": 2}
+{"task": "push_buttons", "episode": 14, "variation": 30, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 0.9, "protocol": 2}
+{"task": "push_buttons", "episode": 15, "variation": 32, "instruction": "push the maroon button, then push the green button, then push the teal button", "success": true, "steps": 6, "error": null, "seconds": 2.2, "protocol": 2}
+{"task": "push_buttons", "episode": 16, "variation": 32, "instruction": "push the maroon button, then push the green button, then push the teal button", "success": true, "steps": 6, "error": null, "seconds": 2.2, "protocol": 2}
+{"task": "push_buttons", "episode": 17, "variation": 49, "instruction": "push the maroon button, then push the blue button", "success": true, "steps": 4, "error": null, "seconds": 1.3, "protocol": 2}
+{"task": "push_buttons", "episode": 18, "variation": 5, "instruction": "push the maroon button, then push the green button, then push the navy button", "success": true, "steps": 6, "error": null, "seconds": 2.6, "protocol": 2}
+{"task": "push_buttons", "episode": 19, "variation": 35, "instruction": "push the maroon button, then push the green button, then push the azure button", "success": true, "steps": 6, "error": null, "seconds": 1.9, "protocol": 2}
+{"task": "push_buttons", "episode": 20, "variation": 30, "instruction": "push the maroon button", "success": true, "steps": 2, "error": null, "seconds": 0.8, "protocol": 2}
+{"task": "push_buttons", "episode": 21, "variation": 17, "instruction": "push the maroon button, then push the green button, then push the silver button", "success": true, "steps": 6, "error": null, "seconds": 2.2, "protocol": 2}
+{"task": "push_buttons", "episode": 22, "variation": 19, "instruction": "push the maroon button, then push the green button", "success": true, "steps": 4, "error": null, "seconds": 2.0, "protocol": 2}
+{"task": "push_buttons", "episode": 23, "variation": 26, "instruction": "push the maroon button, then push the green button, then push the olive button", "success": true, "steps": 6, "error": null, "seconds": 2.3, "protocol": 2}
+{"task": "push_buttons", "episode": 24, "variation": 37, "instruction": "push the maroon button, then push the green button", "success": true, "steps": 4, "error": null, "seconds": 1.4, "protocol": 2}
+{"task": "reach_and_drag", "episode": 0, "variation": 5, "instruction": "use the stick to drag the cube onto the navy target", "success": true, "steps": 6, "error": null, "seconds": 2.1, "protocol": 2}
+{"task": "reach_and_drag", "episode": 1, "variation": 10, "instruction": "use the stick to drag the cube onto the gray target", "success": true, "steps": 6, "error": null, "seconds": 3.0, "protocol": 2}
+{"task": "reach_and_drag", "episode": 2, "variation": 0, "instruction": "use the stick to drag the cube onto the red target", "success": true, "steps": 6, "error": null, "seconds": 2.6, "protocol": 2}
+{"task": "reach_and_drag", "episode": 3, "variation": 9, "instruction": "use the stick to drag the cube onto the silver target", "success": true, "steps": 6, "error": null, "seconds": 3.0, "protocol": 2}
+{"task": "reach_and_drag", "episode": 4, "variation": 10, "instruction": "use the stick to drag the cube onto the gray target", "success": true, "steps": 6, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "reach_and_drag", "episode": 5, "variation": 16, "instruction": "use the stick to drag the cube onto the violet target", "success": true, "steps": 6, "error": null, "seconds": 2.9, "protocol": 2}
+{"task": "reach_and_drag", "episode": 6, "variation": 19, "instruction": "use the stick to drag the cube onto the white target", "success": true, "steps": 6, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "reach_and_drag", "episode": 7, "variation": 15, "instruction": "use the stick to drag the cube onto the azure target", "success": true, "steps": 6, "error": null, "seconds": 2.9, "protocol": 2}
+{"task": "reach_and_drag", "episode": 8, "variation": 18, "instruction": "use the stick to drag the cube onto the black target", "success": true, "steps": 6, "error": null, "seconds": 2.9, "protocol": 2}
+{"task": "reach_and_drag", "episode": 9, "variation": 0, "instruction": "use the stick to drag the cube onto the red target", "success": true, "steps": 6, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "reach_and_drag", "episode": 10, "variation": 17, "instruction": "use the stick to drag the cube onto the rose target", "success": true, "steps": 6, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "reach_and_drag", "episode": 11, "variation": 19, "instruction": "use the stick to drag the cube onto the white target", "success": true, "steps": 6, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "reach_and_drag", "episode": 12, "variation": 2, "instruction": "use the stick to drag the cube onto the lime target", "success": true, "steps": 6, "error": null, "seconds": 2.6, "protocol": 2}
+{"task": "reach_and_drag", "episode": 13, "variation": 1, "instruction": "use the stick to drag the cube onto the maroon target", "success": true, "steps": 6, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "reach_and_drag", "episode": 14, "variation": 10, "instruction": "use the stick to drag the cube onto the gray target", "success": true, "steps": 6, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "reach_and_drag", "episode": 15, "variation": 0, "instruction": "use the stick to drag the cube onto the red target", "success": true, "steps": 6, "error": null, "seconds": 2.4, "protocol": 2}
+{"task": "reach_and_drag", "episode": 16, "variation": 15, "instruction": "use the stick to drag the cube onto the azure target", "success": true, "steps": 6, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "reach_and_drag", "episode": 17, "variation": 18, "instruction": "use the stick to drag the cube onto the black target", "success": true, "steps": 6, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "reach_and_drag", "episode": 18, "variation": 12, "instruction": "use the stick to drag the cube onto the olive target", "success": true, "steps": 6, "error": null, "seconds": 1.9, "protocol": 2}
+{"task": "reach_and_drag", "episode": 19, "variation": 10, "instruction": "use the stick to drag the cube onto the gray target", "success": true, "steps": 6, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "reach_and_drag", "episode": 20, "variation": 17, "instruction": "use the stick to drag the cube onto the rose target", "success": true, "steps": 6, "error": null, "seconds": 9.6, "protocol": 2}
+{"task": "reach_and_drag", "episode": 21, "variation": 0, "instruction": "use the stick to drag the cube onto the red target", "success": true, "steps": 6, "error": null, "seconds": 2.9, "protocol": 2}
+{"task": "reach_and_drag", "episode": 22, "variation": 11, "instruction": "use the stick to drag the cube onto the orange target", "success": true, "steps": 6, "error": null, "seconds": 3.0, "protocol": 2}
+{"task": "reach_and_drag", "episode": 23, "variation": 4, "instruction": "use the stick to drag the cube onto the blue target", "success": true, "steps": 6, "error": null, "seconds": 2.6, "protocol": 2}
+{"task": "reach_and_drag", "episode": 24, "variation": 10, "instruction": "use the stick to drag the cube onto the gray target", "success": true, "steps": 6, "error": null, "seconds": 2.4, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 0, "variation": 1, "instruction": "sweep dirt to the short dustpan", "success": true, "steps": 5, "error": null, "seconds": 2.5, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 1, "variation": 1, "instruction": "sweep dirt to the short dustpan", "success": true, "steps": 5, "error": null, "seconds": 3.4, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 2, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 5, "error": null, "seconds": 2.9, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 3, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 5, "error": null, "seconds": 2.9, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 4, "variation": 1, "instruction": "sweep dirt to the short dustpan", "success": true, "steps": 5, "error": null, "seconds": 3.2, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 5, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 4, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 6, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 5, "error": null, "seconds": 2.6, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 7, "variation": 1, "instruction": "sweep dirt to the short dustpan", "success": true, "steps": 5, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 8, "variation": 1, "instruction": "sweep dirt to the short dustpan", "success": true, "steps": 5, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 9, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 5, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 10, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 5, "error": null, "seconds": 3.2, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 11, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 5, "error": null, "seconds": 3.1, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 12, "variation": 1, "instruction": "sweep dirt to the short dustpan", "success": true, "steps": 5, "error": null, "seconds": 3.5, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 13, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 4, "error": null, "seconds": 2.6, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 14, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 5, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 15, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 4, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 16, "variation": 1, "instruction": "sweep dirt to the short dustpan", "success": true, "steps": 5, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 17, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 5, "error": null, "seconds": 2.6, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 18, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 4, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 19, "variation": 1, "instruction": "sweep dirt to the short dustpan", "success": true, "steps": 5, "error": null, "seconds": 2.9, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 20, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 4, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 21, "variation": 1, "instruction": "sweep dirt to the short dustpan", "success": true, "steps": 5, "error": null, "seconds": 3.5, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 22, "variation": 1, "instruction": "sweep dirt to the short dustpan", "success": true, "steps": 5, "error": null, "seconds": 3.1, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 23, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 5, "error": null, "seconds": 2.3, "protocol": 2}
+{"task": "sweep_to_dustpan_of_size", "episode": 24, "variation": 0, "instruction": "sweep dirt to the tall dustpan", "success": true, "steps": 5, "error": null, "seconds": 3.2, "protocol": 2}

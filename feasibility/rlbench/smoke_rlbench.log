@@ -1,0 +1,8 @@
+qt.qpa.xkeyboard: no keyboard layouts with latin keys present
+[    7.1s] CoppeliaSim launched (headless)
+Error: signal 11:
+/mnt/d/VLA-/third_party/CoppeliaSim_Edu_V4_1_0_Ubuntu20_04/libcoppeliaSim.so.1(_Z11_segHandleri+0x30)[0x7364e4177ae0]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x736506445330]
+/lib/x86_64-linux-gnu/libgallium-25.0.7-0ubuntu0.24.04.1.so(+0xdaabfd)[0x73648a3aabfd]
+[0x7364bd0e9020]
+QMutex: destroying locked mutex

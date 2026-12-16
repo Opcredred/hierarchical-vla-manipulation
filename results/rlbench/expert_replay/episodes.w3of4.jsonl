@@ -1,0 +1,100 @@
+{"task": "meat_off_grill", "episode": 0, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "meat_off_grill", "episode": 1, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.9, "protocol": 2}
+{"task": "meat_off_grill", "episode": 2, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "meat_off_grill", "episode": 3, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.5, "protocol": 2}
+{"task": "meat_off_grill", "episode": 4, "variation": 0, "instruction": "take the chicken off the grill", "success": true, "steps": 5, "error": null, "seconds": 5.3, "protocol": 2}
+{"task": "meat_off_grill", "episode": 5, "variation": 0, "instruction": "take the chicken off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "meat_off_grill", "episode": 6, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 14.9, "protocol": 2}
+{"task": "meat_off_grill", "episode": 7, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "meat_off_grill", "episode": 8, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 9.9, "protocol": 2}
+{"task": "meat_off_grill", "episode": 9, "variation": 0, "instruction": "take the chicken off the grill", "success": true, "steps": 5, "error": null, "seconds": 10.3, "protocol": 2}
+{"task": "meat_off_grill", "episode": 10, "variation": 0, "instruction": "take the chicken off the grill", "success": true, "steps": 5, "error": null, "seconds": 10.1, "protocol": 2}
+{"task": "meat_off_grill", "episode": 11, "variation": 0, "instruction": "take the chicken off the grill", "success": true, "steps": 5, "error": null, "seconds": 7.4, "protocol": 2}
+{"task": "meat_off_grill", "episode": 12, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.5, "protocol": 2}
+{"task": "meat_off_grill", "episode": 13, "variation": 0, "instruction": "take the chicken off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "meat_off_grill", "episode": 14, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.6, "protocol": 2}
+{"task": "meat_off_grill", "episode": 15, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.4, "protocol": 2}
+{"task": "meat_off_grill", "episode": 16, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "meat_off_grill", "episode": 17, "variation": 0, "instruction": "take the chicken off the grill", "success": true, "steps": 5, "error": null, "seconds": 9.7, "protocol": 2}
+{"task": "meat_off_grill", "episode": 18, "variation": 0, "instruction": "take the chicken off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "meat_off_grill", "episode": 19, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.3, "protocol": 2}
+{"task": "meat_off_grill", "episode": 20, "variation": 0, "instruction": "take the chicken off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.9, "protocol": 2}
+{"task": "meat_off_grill", "episode": 21, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 10.5, "protocol": 2}
+{"task": "meat_off_grill", "episode": 22, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.4, "protocol": 2}
+{"task": "meat_off_grill", "episode": 23, "variation": 0, "instruction": "take the chicken off the grill", "success": true, "steps": 5, "error": null, "seconds": 2.5, "protocol": 2}
+{"task": "meat_off_grill", "episode": 24, "variation": 1, "instruction": "take the steak off the grill", "success": true, "steps": 5, "error": null, "seconds": 9.5, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 0, "variation": 1, "instruction": "stack the wine bottle to the left of the rack", "success": true, "steps": 5, "error": null, "seconds": 9.2, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 1, "variation": 0, "instruction": "stack the wine bottle to the middle of the rack", "success": true, "steps": 5, "error": null, "seconds": 8.8, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 2, "variation": 2, "instruction": "stack the wine bottle to the right of the rack", "success": true, "steps": 5, "error": null, "seconds": 8.9, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 3, "variation": 2, "instruction": "stack the wine bottle to the right of the rack", "success": true, "steps": 5, "error": null, "seconds": 22.2, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 4, "variation": 0, "instruction": "stack the wine bottle to the middle of the rack", "success": true, "steps": 5, "error": null, "seconds": 25.7, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 5, "variation": 2, "instruction": "stack the wine bottle to the right of the rack", "success": true, "steps": 5, "error": null, "seconds": 27.3, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 6, "variation": 2, "instruction": "stack the wine bottle to the right of the rack", "success": true, "steps": 5, "error": null, "seconds": 55.3, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 7, "variation": 0, "instruction": "stack the wine bottle to the middle of the rack", "success": true, "steps": 5, "error": null, "seconds": 15.4, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 8, "variation": 0, "instruction": "stack the wine bottle to the middle of the rack", "success": true, "steps": 5, "error": null, "seconds": 12.6, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 9, "variation": 0, "instruction": "stack the wine bottle to the middle of the rack", "success": true, "steps": 5, "error": null, "seconds": 11.4, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 10, "variation": 0, "instruction": "stack the wine bottle to the middle of the rack", "success": true, "steps": 5, "error": null, "seconds": 12.1, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 11, "variation": 0, "instruction": "stack the wine bottle to the middle of the rack", "success": true, "steps": 5, "error": null, "seconds": 5.6, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 12, "variation": 2, "instruction": "stack the wine bottle to the right of the rack", "success": true, "steps": 5, "error": null, "seconds": 5.9, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 13, "variation": 2, "instruction": "stack the wine bottle to the right of the rack", "success": true, "steps": 5, "error": null, "seconds": 5.4, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 14, "variation": 2, "instruction": "stack the wine bottle to the right of the rack", "success": true, "steps": 5, "error": null, "seconds": 6.4, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 15, "variation": 1, "instruction": "stack the wine bottle to the left of the rack", "success": true, "steps": 5, "error": null, "seconds": 11.3, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 16, "variation": 1, "instruction": "stack the wine bottle to the left of the rack", "success": true, "steps": 5, "error": null, "seconds": 8.8, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 17, "variation": 2, "instruction": "stack the wine bottle to the right of the rack", "success": false, "steps": 25, "error": null, "seconds": 14.0, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 18, "variation": 0, "instruction": "stack the wine bottle to the middle of the rack", "success": true, "steps": 5, "error": null, "seconds": 9.8, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 19, "variation": 2, "instruction": "stack the wine bottle to the right of the rack", "success": true, "steps": 5, "error": null, "seconds": 5.3, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 20, "variation": 0, "instruction": "stack the wine bottle to the middle of the rack", "success": true, "steps": 5, "error": null, "seconds": 10.9, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 21, "variation": 2, "instruction": "stack the wine bottle to the right of the rack", "success": true, "steps": 5, "error": null, "seconds": 4.2, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 22, "variation": 1, "instruction": "stack the wine bottle to the left of the rack", "success": true, "steps": 5, "error": null, "seconds": 12.2, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 23, "variation": 0, "instruction": "stack the wine bottle to the middle of the rack", "success": true, "steps": 5, "error": null, "seconds": 10.1, "protocol": 2}
+{"task": "place_wine_at_rack_location", "episode": 24, "variation": 2, "instruction": "stack the wine bottle to the right of the rack", "success": true, "steps": 5, "error": null, "seconds": 4.2, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 0, "variation": 2, "instruction": "put the money away in the safe on the top shelf", "success": true, "steps": 5, "error": null, "seconds": 2.9, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 1, "variation": 0, "instruction": "put the money away in the safe on the bottom shelf", "success": true, "steps": 5, "error": null, "seconds": 3.3, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 2, "variation": 2, "instruction": "put the money away in the safe on the top shelf", "success": true, "steps": 5, "error": null, "seconds": 3.9, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 3, "variation": 0, "instruction": "put the money away in the safe on the bottom shelf", "success": true, "steps": 5, "error": null, "seconds": 3.8, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 4, "variation": 1, "instruction": "put the money away in the safe on the middle shelf", "success": true, "steps": 5, "error": null, "seconds": 8.3, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 5, "variation": 0, "instruction": "put the money away in the safe on the bottom shelf", "success": true, "steps": 5, "error": null, "seconds": 3.4, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 6, "variation": 0, "instruction": "put the money away in the safe on the bottom shelf", "success": true, "steps": 5, "error": null, "seconds": 8.9, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 7, "variation": 1, "instruction": "put the money away in the safe on the middle shelf", "success": true, "steps": 5, "error": null, "seconds": 3.0, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 8, "variation": 1, "instruction": "put the money away in the safe on the middle shelf", "success": true, "steps": 5, "error": null, "seconds": 8.1, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 9, "variation": 1, "instruction": "put the money away in the safe on the middle shelf", "success": true, "steps": 5, "error": null, "seconds": 8.6, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 10, "variation": 0, "instruction": "put the money away in the safe on the bottom shelf", "success": true, "steps": 5, "error": null, "seconds": 3.8, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 11, "variation": 2, "instruction": "put the money away in the safe on the top shelf", "success": true, "steps": 5, "error": null, "seconds": 2.3, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 12, "variation": 0, "instruction": "put the money away in the safe on the bottom shelf", "success": true, "steps": 5, "error": null, "seconds": 3.3, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 13, "variation": 2, "instruction": "put the money away in the safe on the top shelf", "success": true, "steps": 5, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 14, "variation": 2, "instruction": "put the money away in the safe on the top shelf", "success": true, "steps": 5, "error": null, "seconds": 2.9, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 15, "variation": 0, "instruction": "put the money away in the safe on the bottom shelf", "success": true, "steps": 5, "error": null, "seconds": 10.2, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 16, "variation": 1, "instruction": "put the money away in the safe on the middle shelf", "success": true, "steps": 5, "error": null, "seconds": 3.4, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 17, "variation": 0, "instruction": "put the money away in the safe on the bottom shelf", "success": true, "steps": 5, "error": null, "seconds": 9.9, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 18, "variation": 1, "instruction": "put the money away in the safe on the middle shelf", "success": true, "steps": 5, "error": null, "seconds": 2.8, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 19, "variation": 0, "instruction": "put the money away in the safe on the bottom shelf", "success": true, "steps": 5, "error": null, "seconds": 3.7, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 20, "variation": 2, "instruction": "put the money away in the safe on the top shelf", "success": true, "steps": 5, "error": null, "seconds": 3.3, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 21, "variation": 0, "instruction": "put the money away in the safe on the bottom shelf", "success": true, "steps": 5, "error": null, "seconds": 3.2, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 22, "variation": 0, "instruction": "put the money away in the safe on the bottom shelf", "success": true, "steps": 5, "error": null, "seconds": 3.3, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 23, "variation": 2, "instruction": "put the money away in the safe on the top shelf", "success": true, "steps": 5, "error": null, "seconds": 2.7, "protocol": 2}
+{"task": "put_money_in_safe", "episode": 24, "variation": 1, "instruction": "put the money away in the safe on the middle shelf", "success": true, "steps": 5, "error": null, "seconds": 8.9, "protocol": 2}
+{"task": "stack_cups", "episode": 0, "variation": 1, "instruction": "stack the other cups on top of the maroon cup", "success": true, "steps": 10, "error": null, "seconds": 6.0, "protocol": 2}
+{"task": "stack_cups", "episode": 1, "variation": 1, "instruction": "stack the other cups on top of the maroon cup", "success": true, "steps": 10, "error": null, "seconds": 5.9, "protocol": 2}
+{"task": "stack_cups", "episode": 2, "variation": 10, "instruction": "stack the other cups on top of the gray cup", "success": true, "steps": 10, "error": null, "seconds": 6.5, "protocol": 2}
+{"task": "stack_cups", "episode": 3, "variation": 18, "instruction": "stack the other cups on top of the black cup", "success": true, "steps": 10, "error": null, "seconds": 6.5, "protocol": 2}
+{"task": "stack_cups", "episode": 4, "variation": 16, "instruction": "stack the other cups on top of the violet cup", "success": true, "steps": 10, "error": null, "seconds": 6.4, "protocol": 2}
+{"task": "stack_cups", "episode": 5, "variation": 4, "instruction": "stack the other cups on top of the blue cup", "success": true, "steps": 10, "error": null, "seconds": 6.2, "protocol": 2}
+{"task": "stack_cups", "episode": 6, "variation": 2, "instruction": "stack the other cups on top of the lime cup", "success": true, "steps": 10, "error": null, "seconds": 13.3, "protocol": 2}
+{"task": "stack_cups", "episode": 7, "variation": 10, "instruction": "stack the other cups on top of the gray cup", "success": true, "steps": 10, "error": null, "seconds": 22.5, "protocol": 2}
+{"task": "stack_cups", "episode": 8, "variation": 0, "instruction": "stack the other cups on top of the red cup", "success": true, "steps": 10, "error": null, "seconds": 6.6, "protocol": 2}
+{"task": "stack_cups", "episode": 9, "variation": 0, "instruction": "stack the other cups on top of the red cup", "success": true, "steps": 10, "error": null, "seconds": 12.6, "protocol": 2}
+{"task": "stack_cups", "episode": 10, "variation": 7, "instruction": "stack the other cups on top of the cyan cup", "success": true, "steps": 10, "error": null, "seconds": 5.8, "protocol": 2}
+{"task": "stack_cups", "episode": 11, "variation": 4, "instruction": "stack the other cups on top of the blue cup", "success": true, "steps": 10, "error": null, "seconds": 6.8, "protocol": 2}
+{"task": "stack_cups", "episode": 12, "variation": 10, "instruction": "stack the other cups on top of the gray cup", "success": true, "steps": 10, "error": null, "seconds": 5.9, "protocol": 2}
+{"task": "stack_cups", "episode": 13, "variation": 3, "instruction": "stack the other cups on top of the green cup", "success": true, "steps": 10, "error": null, "seconds": 5.7, "protocol": 2}
+{"task": "stack_cups", "episode": 14, "variation": 12, "instruction": "stack the other cups on top of the olive cup", "success": true, "steps": 10, "error": null, "seconds": 6.8, "protocol": 2}
+{"task": "stack_cups", "episode": 15, "variation": 9, "instruction": "stack the other cups on top of the silver cup", "success": true, "steps": 10, "error": null, "seconds": 6.1, "protocol": 2}
+{"task": "stack_cups", "episode": 16, "variation": 16, "instruction": "stack the other cups on top of the violet cup", "success": true, "steps": 10, "error": null, "seconds": 7.6, "protocol": 2}
+{"task": "stack_cups", "episode": 17, "variation": 1, "instruction": "stack the other cups on top of the maroon cup", "success": true, "steps": 10, "error": null, "seconds": 6.7, "protocol": 2}
+{"task": "stack_cups", "episode": 18, "variation": 7, "instruction": "stack the other cups on top of the cyan cup", "success": true, "steps": 10, "error": null, "seconds": 7.2, "protocol": 2}
+{"task": "stack_cups", "episode": 19, "variation": 14, "instruction": "stack the other cups on top of the teal cup", "success": true, "steps": 10, "error": null, "seconds": 6.6, "protocol": 2}
+{"task": "stack_cups", "episode": 20, "variation": 13, "instruction": "stack the other cups on top of the purple cup", "success": true, "steps": 10, "error": null, "seconds": 6.8, "protocol": 2}
+{"task": "stack_cups", "episode": 21, "variation": 8, "instruction": "stack the other cups on top of the magenta cup", "success": true, "steps": 10, "error": null, "seconds": 5.9, "protocol": 2}
+{"task": "stack_cups", "episode": 22, "variation": 6, "instruction": "stack the other cups on top of the yellow cup", "success": true, "steps": 10, "error": null, "seconds": 17.8, "protocol": 2}
+{"task": "stack_cups", "episode": 23, "variation": 17, "instruction": "stack the other cups on top of the rose cup", "success": true, "steps": 10, "error": null, "seconds": 5.9, "protocol": 2}
+{"task": "stack_cups", "episode": 24, "variation": 16, "instruction": "stack the other cups on top of the violet cup", "success": true, "steps": 10, "error": null, "seconds": 6.0, "protocol": 2}

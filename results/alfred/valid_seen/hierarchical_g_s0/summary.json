@@ -1,0 +1,135 @@
+{
+  "agent": "hierarchical",
+  "split": "valid_seen",
+  "lang": "g",
+  "language": "goal-only (g)",
+  "n_episodes": 820,
+  "n_expected": 820,
+  "complete": true,
+  "all": {
+    "success": {
+      "num_successes": 1,
+      "num_evals": 820,
+      "success_rate": 0.0012195121951219512
+    },
+    "goal_condition_success": {
+      "completed_goal_conditions": 133,
+      "total_goal_conditions": 2109,
+      "goal_condition_success_rate": 0.06306306306306306
+    },
+    "path_length_weighted_success_rate": 0.00044987210247665133,
+    "path_length_weighted_goal_condition_success_rate": 0.050739612163127945
+  },
+  "per_type": {
+    "pick_and_place_simple": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 142,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 0,
+        "total_goal_conditions": 142,
+        "goal_condition_success_rate": 0.0
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.0
+    },
+    "pick_clean_then_place_in_recep": {
+      "success": {
+        "num_successes": 1,
+        "num_evals": 112,
+        "success_rate": 0.008928571428571428
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 47,
+        "total_goal_conditions": 349,
+        "goal_condition_success_rate": 0.1346704871060172
+      },
+      "path_length_weighted_success_rate": 0.004136563575449553,
+      "path_length_weighted_goal_condition_success_rate": 0.12671756521749958
+    },
+    "pick_heat_then_place_in_recep": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 107,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 33,
+        "total_goal_conditions": 368,
+        "goal_condition_success_rate": 0.08967391304347826
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.08018473359916983
+    },
+    "pick_cool_then_place_in_recep": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 126,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 41,
+        "total_goal_conditions": 417,
+        "goal_condition_success_rate": 0.09832134292565947
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.09302452169683809
+    },
+    "pick_two_obj_and_place": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 124,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 4,
+        "total_goal_conditions": 260,
+        "goal_condition_success_rate": 0.015384615384615385
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.01642078255291854
+    },
+    "look_at_obj_in_light": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 94,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 3,
+        "total_goal_conditions": 188,
+        "goal_condition_success_rate": 0.015957446808510637
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.018158783783783782
+    },
+    "pick_and_place_with_movable_recep": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 115,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 5,
+        "total_goal_conditions": 385,
+        "goal_condition_success_rate": 0.012987012987012988
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.004443050546233861
+    }
+  },
+  "success_rate_ci95": [
+    0.0,
+    0.003658536585365854
+  ],
+  "stop_reasons": {
+    "max_fails": 711,
+    "max_steps": 2,
+    "planner_end": 107
+  },
+  "mean_steps": 27.641463414634146,
+  "initial_plan_exact": 0.3048780487804878,
+  "mean_planner_calls": 3.0012195121951217
+}

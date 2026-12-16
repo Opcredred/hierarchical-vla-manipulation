@@ -1,0 +1,265 @@
+{
+ "fetch_calvin_D": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "net",
+  "finished": 1791570898.5499086
+ },
+ "fetch_calvin_ABC": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "net",
+  "finished": 1791570898.5532975
+ },
+ "download_peract_rlbench18": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "net",
+  "finished": 1791570898.563958
+ },
+ "download_alfred_json": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "net",
+  "finished": 1791570898.5671098
+ },
+ "prep_rlbench_test": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570898.596243
+ },
+ "prep_rlbench_train": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570898.627294
+ },
+ "eval_D_planner_only_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570898.6305332
+ },
+ "eval_D_P2_hierarchical_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570898.6349323
+ },
+ "eval_D_P2_flat_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570898.6396673
+ },
+ "eval_D_P2_rt1_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570898.6448004
+ },
+ "eval_D_P1_hierarchical_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570898.6497855
+ },
+ "eval_D_P1_flat_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570898.672536
+ },
+ "eval_D_P1_rt1_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570898.683645
+ },
+ "eval_D_P1_executor_raw_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570898.6897502
+ },
+ "eval_ABC_planner_only_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570898.6935282
+ },
+ "eval_ABC_P2_hierarchical_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570898.6980863
+ },
+ "eval_ABC_P2_flat_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570899.4625576
+ },
+ "eval_ABC_P2_rt1_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570900.3280847
+ },
+ "eval_ABC_P1_hierarchical_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570901.8662643
+ },
+ "eval_ABC_P1_flat_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570902.8607213
+ },
+ "eval_ABC_P1_rt1_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570903.8283496
+ },
+ "eval_ABC_P1_executor_raw_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570904.4452248
+ },
+ "build_rlbench_store_train": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570904.4518206
+ },
+ "eval_rlbench_flat_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570905.7359984
+ },
+ "eval_rlbench_hierarchical_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570906.433581
+ },
+ "eval_rlbench_flat_r4_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570906.8099508
+ },
+ "eval_rlbench_hierarchical_r4_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570907.4622753
+ },
+ "eval_rlbench_flat_r3_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570908.2106988
+ },
+ "eval_rlbench_hierarchical_r3_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570908.7614746
+ },
+ "eval_rlbench_flat_r2_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570909.4733174
+ },
+ "eval_rlbench_hierarchical_r2_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570910.1017482
+ },
+ "eval_rlbench_expert_replay": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570910.8296773
+ },
+ "render_alfred_train": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "finished": 1791570910.8366313
+ },
+ "build_alfred_store_train": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 38160,
+  "host": "a4683d03e882",
+  "started": 1791570915.5722446,
+  "finished": 1791572601.164029,
+  "rc": 0
+ },
+ "eval_alfred_valid_seen_hierarchical_g_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_alfred_valid_seen_flat_g_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570912.645207
+ },
+ "eval_alfred_valid_unseen_hierarchical_g_s0": {
+  "status": "failed",
+  "attempts": 3,
+  "resource": "cpu",
+  "pid": 49956,
+  "host": "a4683d03e882",
+  "started": 1791572781.4146507
+ },
+ "eval_alfred_valid_unseen_flat_g_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "finished": 1791570913.3308465
+ },
+ "eval_alfred_valid_seen_hierarchical_s_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_alfred_valid_seen_flat_s_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_alfred_valid_unseen_hierarchical_s_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_alfred_valid_unseen_flat_s_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "download_calvin_full_task_D_D": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "net"
+ },
+ "download_calvin_full_task_ABC_D": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "net"
+ }
+}

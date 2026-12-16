@@ -1,0 +1,7 @@
+﻿task_D_D: 611173 zip members
+frame files per split dir: {'training': 512077, 'validation': 99022}
+frame files: 611099, total 177.1 GB compressed, mean 290 KB
+[training] annotated windows: 5124 | unique frames in windows: 195271 | tasks: 34 | est. download 56.6 GB (~1.4 h at 11 MB/s)
+  saved annotation index -> D:/VLA-/data/calvin/task_D_D_training_auto_lang_ann.npy
+[validation] annotated windows: 1011 | unique frames in windows: 36239 | tasks: 34 | est. download 10.5 GB (~0.3 h at 11 MB/s)
+  saved annotation index -> D:/VLA-/data/calvin/task_D_D_validation_auto_lang_ann.npy

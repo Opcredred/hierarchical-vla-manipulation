@@ -1,0 +1,7 @@
+﻿volume: label='' fs=NTFS type=Fixed health=Healthy size=223.6 GB free=223.5 GB
+disk:   'Mass Storage Device' bus=USB media= status=Online
+existing content of E:\VLA-DATASET:
+
+sequential write 2 GiB: 137.4s = 16 MB/s | read-back: 0.7s = 3,169 MB/s (upper bound, cache)
+small files: 500 x 290 KB written in 10.7s = 47 files/s (14 MB/s)
+uncached sequential read 1,074 MB in 27.5s = 39 MB/s

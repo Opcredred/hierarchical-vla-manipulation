@@ -1,0 +1,25 @@
+﻿===== Linux64 (X11, GL via d3d12)
+[Linux64] launched in 8.6s  version=FifoServer
+  scene=FloorPlan_Train1_1   steps/s= 32.2 frame=(224, 224, 3) mean_px=170.0 objects=44
+  scene=FloorPlan1           steps/s= 32.5 frame=(224, 224, 3) mean_px=187.7 objects=77
+  scene=FloorPlan401         steps/s= 41.0 frame=(224, 224, 3) mean_px=105.0 objects=37
+  OpenObject(Book) success=True
+  PickupObject(Apple) success=True err=''
+DONE
+===== CloudRendering (headless Vulkan)
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  94%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  95%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  95%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  96%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  96%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  96%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  97%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  97%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  97%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  97%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  98%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  98%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  99%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [  99%  10.4 MiB/s]  of 797.MB
+thor-CloudRendering-f0825767cd50d69f666c7f282e54abfe58f1e917.zip: [ 100%  10.5 MiB/s]  of 797.MB
+== missing libs for downloaded Unity players:

@@ -1,0 +1,2 @@
+{"split": "train", "step": 20, "loss": 4.38181768655777, "it_per_s": 0.08478432593016494, "gpu_mem_gb": 2.724929024}
+{"split": "val", "step": 20, "val_loss": 3.1681764125823975, "plan_exact": 0.125, "first_subgoal_acc": 0.1875}

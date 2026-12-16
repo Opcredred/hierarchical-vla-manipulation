@@ -1,0 +1,22 @@
+qt.qpa.xkeyboard: no keyboard layouts with latin keys present
+[    5.9s] CoppeliaSim launched (headless)
+[    9.1s] ReachTarget: reset OK, desc[0]='reach the red target', front_rgb=(128, 128, 3), mean_px=102.4
+[   14.9s]   live demo generated in 5.8s, length=58 steps
+[   19.8s]   random policy: 10.4 steps/s
+[   20.0s] StackBlocks: reset OK, desc[0]='stack 2 red blocks', front_rgb=(128, 128, 3), mean_px=100.0
+[   51.2s]   live demo generated in 31.2s, length=272 steps
+[   56.4s]   random policy: 10.0 steps/s
+[   57.7s] PutAllGroceriesInCupboard: reset OK, desc[0]='put all of the groceries in the cupboard', front_rgb=(128, 128, 3), mean_px=88.8
+[  442.3s]   live demo generated in 384.6s, length=1903 steps
+[  452.7s]   random policy: 4.9 steps/s
+Error: signal 11:
+/mnt/d/VLA-/third_party/CoppeliaSim_Edu_V4_1_0_Ubuntu20_04/libcoppeliaSim.so.1(_Z11_segHandleri+0x30)[0x70e1e6a3cae0]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x70e208e45330]
+/lib/x86_64-linux-gnu/libxkbcommon.so.0(xkb_keymap_unref+0x70)[0x70e1bfe2a400]
+/lib/x86_64-linux-gnu/libxkbcommon.so.0(xkb_state_unref+0x3c)[0x70e1bfe2c9dc]
+/mnt/d/VLA-/third_party/CoppeliaSim_Edu_V4_1_0_Ubuntu20_04/libQt5XcbQpa.so.5(_ZN14QXcbConnectionD1Ev+0x203)[0x70e1bea448f3]
+/mnt/d/VLA-/third_party/CoppeliaSim_Edu_V4_1_0_Ubuntu20_04/libQt5XcbQpa.so.5(_ZN14QXcbConnectionD0Ev+0x9)[0x70e1bea44ce9]
+/mnt/d/VLA-/third_party/CoppeliaSim_Edu_V4_1_0_Ubuntu20_04/libQt5XcbQpa.so.5(_ZN15QXcbIntegrationD1Ev+0x46)[0x70e1bea45d96]
+/mnt/d/VLA-/third_party/CoppeliaSim_Edu_V4_1_0_Ubuntu20_04/libQt5XcbQpa.so.5(_ZN15QXcbIntegrationD0Ev+0x9)[0x70e1bea45e99]
+/mnt/d/VLA-/third_party/CoppeliaSim_Edu_V4_1_0_Ubuntu20_04/libQt5Gui.so.5(_ZN22QGuiApplicationPrivateD1Ev+0x187)[0x70e1e4d4aa47]
+/mnt/d/VLA-/third_party/CoppeliaSim_Edu_V4_1_0_Ubuntu20_04/libQt5Widgets.so.5(_ZN19QApplicationPrivateD0Ev+0x9)[0x70e1e575f3a9]

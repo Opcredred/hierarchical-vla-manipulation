@@ -1,0 +1,38 @@
+{
+  "protocol": "P1",
+  "n_chains": 1000,
+  "success_at": [
+    0.595,
+    0.262,
+    0.131,
+    0.057,
+    0.025
+  ],
+  "avg_len": 1.07,
+  "avg_len_ci95": [
+    0.992,
+    1.147
+  ],
+  "steps_per_completed_subtask_mean": 72.6,
+  "complete": true,
+  "plan_metrics": {
+    "all_calls": {
+      "n_calls": 3074,
+      "subgoal_validity": 1.0,
+      "subgoal_recall": 0.7094990240728692,
+      "exact_plan": 0.7094990240728692,
+      "parse_rate": 1.0,
+      "action_validity": 0.9825767996331958,
+      "sequence_validity": 0.9876382563435263
+    },
+    "initial_calls": {
+      "n_calls": 2045,
+      "subgoal_validity": 1.0,
+      "subgoal_recall": 1.0,
+      "exact_plan": 1.0,
+      "parse_rate": 1.0,
+      "action_validity": 0.9931540342298288,
+      "sequence_validity": 0.9931540342298288
+    }
+  }
+}

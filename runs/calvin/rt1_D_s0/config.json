@@ -1,0 +1,33 @@
+{
+  "args": {
+    "split": "task_D_D",
+    "shards": "/content/fast/data/calvin/shards",
+    "labels": "/content/drive/MyDrive/VLA-project/data/calvin/labels",
+    "meta": "/content/drive/MyDrive/VLA-project/data/calvin/fetch_state/meta",
+    "compound_dir": "/content/drive/MyDrive/VLA-project/data/calvin/planner",
+    "out": "runs/calvin/rt1_D_s0",
+    "seed": 0,
+    "steps": 27000,
+    "batch_windows": 4,
+    "k": 2,
+    "accum": 2,
+    "lr": 0.0001,
+    "workers": 3,
+    "val_every": 2000,
+    "save_every": 10000,
+    "resume_every": 1000,
+    "pilot": 0
+  },
+  "model": {
+    "image_size": 200,
+    "history": 6,
+    "vocab_size": 256,
+    "token_embedding_size": 512,
+    "num_layers": 8,
+    "layer_size": 128,
+    "num_heads": 8,
+    "feed_forward_size": 512,
+    "dropout": 0.1,
+    "lang_dim": 512
+  }
+}

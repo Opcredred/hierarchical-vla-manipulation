@@ -1,0 +1,133 @@
+{
+  "agent": "flat",
+  "split": "valid_unseen",
+  "lang": "s",
+  "language": "step-by-step (s)",
+  "n_episodes": 821,
+  "n_expected": 821,
+  "complete": true,
+  "all": {
+    "success": {
+      "num_successes": 0,
+      "num_evals": 821,
+      "success_rate": 0.0
+    },
+    "goal_condition_success": {
+      "completed_goal_conditions": 145,
+      "total_goal_conditions": 2120,
+      "goal_condition_success_rate": 0.06839622641509434
+    },
+    "path_length_weighted_success_rate": 0.0,
+    "path_length_weighted_goal_condition_success_rate": 0.04743800924736681
+  },
+  "per_type": {
+    "pick_and_place_simple": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 100,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 0,
+        "total_goal_conditions": 100,
+        "goal_condition_success_rate": 0.0
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.0
+    },
+    "pick_clean_then_place_in_recep": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 113,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 53,
+        "total_goal_conditions": 348,
+        "goal_condition_success_rate": 0.15229885057471265
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.084145725578065
+    },
+    "pick_heat_then_place_in_recep": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 136,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 43,
+        "total_goal_conditions": 453,
+        "goal_condition_success_rate": 0.09492273730684327
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.07535021203783683
+    },
+    "pick_cool_then_place_in_recep": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 109,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 42,
+        "total_goal_conditions": 354,
+        "goal_condition_success_rate": 0.11864406779661017
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.10053673078829814
+    },
+    "pick_two_obj_and_place": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 81,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 1,
+        "total_goal_conditions": 192,
+        "goal_condition_success_rate": 0.005208333333333333
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.002857351118886216
+    },
+    "look_at_obj_in_light": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 173,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 6,
+        "total_goal_conditions": 346,
+        "goal_condition_success_rate": 0.017341040462427744
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.014965656565656566
+    },
+    "pick_and_place_with_movable_recep": {
+      "success": {
+        "num_successes": 0,
+        "num_evals": 109,
+        "success_rate": 0.0
+      },
+      "goal_condition_success": {
+        "completed_goal_conditions": 0,
+        "total_goal_conditions": 327,
+        "goal_condition_success_rate": 0.0
+      },
+      "path_length_weighted_success_rate": 0.0,
+      "path_length_weighted_goal_condition_success_rate": 0.0
+    }
+  },
+  "success_rate_ci95": [
+    0.0,
+    0.0
+  ],
+  "stop_reasons": {
+    "max_fails": 676,
+    "max_steps": 55,
+    "stop": 90
+  },
+  "mean_steps": 106.40316686967114
+}

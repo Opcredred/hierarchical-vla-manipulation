@@ -1,0 +1,908 @@
+{
+ "fetch_calvin_D": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "net",
+  "finished": 1790330385.8659127
+ },
+ "fetch_calvin_ABC": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "net",
+  "finished": 1790330386.5432494
+ },
+ "download_peract_rlbench18": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "net",
+  "finished": 1790330387.5499322
+ },
+ "download_alfred_json": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "net",
+  "finished": 1790330388.439637
+ },
+ "prep_rlbench_test": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 48556,
+  "host": "034fd36cc3b7",
+  "started": 1790333196.2872686,
+  "finished": 1790333316.412581,
+  "rc": 0
+ },
+ "prep_rlbench_train": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 49349,
+  "host": "034fd36cc3b7",
+  "started": 1790333316.4316907,
+  "finished": 1790335259.957029,
+  "rc": 0
+ },
+ "stage_calvin_D": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 18671,
+  "host": "034fd36cc3b7",
+  "started": 1790330393.0220172,
+  "finished": 1790330423.0826943,
+  "rc": 0
+ },
+ "train_executor_D_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "finished": 1790330389.4047651
+ },
+ "train_planner_full_D_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "finished": 1790330389.4091275
+ },
+ "train_flat_D_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 39878,
+  "host": "034fd36cc3b7",
+  "started": 1790331265.1097257,
+  "finished": 1790336595.1279564,
+  "rc": 0
+ },
+ "train_rt1_D_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 64341,
+  "host": "034fd36cc3b7",
+  "started": 1790336595.1420257,
+  "finished": 1790349192.0370722,
+  "rc": 0
+ },
+ "eval_D_planner_only_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 40957,
+  "host": "034fd36cc3b7",
+  "started": 1790331478.8456357,
+  "finished": 1790332230.642403,
+  "rc": 0
+ },
+ "eval_D_P2_hierarchical_s0": {
+  "status": "done",
+  "attempts": 1,
+  "resource": "cpu",
+  "pid": 50110,
+  "host": "034fd36cc3b7",
+  "started": 1790333469.986669,
+  "finished": 1790343588.8988929,
+  "rc": 0
+ },
+ "eval_D_P2_flat_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 94190,
+  "host": "034fd36cc3b7",
+  "started": 1790343588.9121144,
+  "finished": 1790352376.0573885,
+  "rc": 0
+ },
+ "eval_D_P2_rt1_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 38370,
+  "host": "16d45fb23f4b",
+  "started": 1790367351.6020718,
+  "finished": 1790367731.1500268,
+  "rc": 0
+ },
+ "eval_D_P1_hierarchical_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 40412,
+  "host": "16d45fb23f4b",
+  "started": 1790367731.1637802,
+  "finished": 1790377572.409164,
+  "rc": 0
+ },
+ "eval_D_P1_flat_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 81918,
+  "host": "16d45fb23f4b",
+  "started": 1790377572.4240477,
+  "finished": 1790387901.2490313,
+  "rc": 0
+ },
+ "eval_D_P1_rt1_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 124540,
+  "host": "16d45fb23f4b",
+  "started": 1790387901.2623084,
+  "finished": 1790400659.4958627,
+  "rc": 0
+ },
+ "eval_D_P1_executor_raw_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 217541,
+  "host": "16d45fb23f4b",
+  "started": 1790410470.8170679,
+  "finished": 1790411748.4985492
+ },
+ "stage_calvin_ABC": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 20171,
+  "host": "034fd36cc3b7",
+  "started": 1790330544.339396,
+  "finished": 1790331265.0991433,
+  "rc": 0
+ },
+ "train_executor_ABC_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 117715,
+  "host": "034fd36cc3b7",
+  "started": 1790349192.0778713,
+  "finished": 1790360543.5873127,
+  "rc": 0
+ },
+ "train_planner_full_ABC_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 38354,
+  "host": "16d45fb23f4b",
+  "started": 1790367351.0347273,
+  "finished": 1790370879.8010442,
+  "rc": 0
+ },
+ "train_flat_ABC_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 54320,
+  "host": "16d45fb23f4b",
+  "started": 1790370879.817383,
+  "finished": 1790381698.0757737,
+  "rc": 0
+ },
+ "train_rt1_ABC_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 99201,
+  "host": "16d45fb23f4b",
+  "started": 1790381698.0878513,
+  "finished": 1790401500.7867687,
+  "rc": 0
+ },
+ "eval_ABC_planner_only_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 233958,
+  "host": "16d45fb23f4b",
+  "started": 1790413464.206844,
+  "finished": 1790414094.7300649,
+  "rc": 0
+ },
+ "eval_ABC_P2_hierarchical_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 236673,
+  "host": "16d45fb23f4b",
+  "started": 1790414094.7426357,
+  "finished": 1790423451.7235034,
+  "rc": null
+ },
+ "eval_ABC_P2_flat_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 277327,
+  "host": "16d45fb23f4b",
+  "started": 1790423451.738331,
+  "finished": 1790433250.0390568,
+  "rc": null
+ },
+ "eval_ABC_P2_rt1_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 38015,
+  "host": "d1ef37707fb3",
+  "started": 1791480574.602109,
+  "finished": 1791490125.9176528,
+  "rc": 0
+ },
+ "eval_ABC_P1_hierarchical_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 38083,
+  "host": "d1ef37707fb3",
+  "started": 1791480575.7099524,
+  "finished": 1791488923.2837133,
+  "rc": 0
+ },
+ "eval_ABC_P1_flat_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 77948,
+  "host": "d1ef37707fb3",
+  "started": 1791488923.3039367,
+  "finished": 1791501637.2304764,
+  "rc": 0
+ },
+ "eval_ABC_P1_rt1_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 83325,
+  "host": "d1ef37707fb3",
+  "started": 1791490125.9317331,
+  "finished": 1791505484.221815,
+  "rc": 0
+ },
+ "eval_ABC_P1_executor_raw_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 131579,
+  "host": "d1ef37707fb3",
+  "started": 1791501637.2481413,
+  "finished": 1791511250.5859628,
+  "rc": 0
+ },
+ "download_calvin_full_task_D_D": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "net",
+  "pid": 78378,
+  "host": "d6332279f100",
+  "started": 1792174149.8839548
+ },
+ "download_calvin_full_task_ABC_D": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "net"
+ },
+ "build_rlbench_store_train": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 63686,
+  "host": "034fd36cc3b7",
+  "started": 1790336443.706969,
+  "finished": 1790336535.0473547,
+  "rc": 0
+ },
+ "stage_rlbench_store_train": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "finished": 1790336503.7688582
+ },
+ "rlbench_planner_data": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 180656,
+  "host": "16d45fb23f4b",
+  "started": 1790401500.7990422,
+  "finished": 1790401590.9347038,
+  "rc": 0
+ },
+ "train_rlbench_executor_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 181066,
+  "host": "16d45fb23f4b",
+  "started": 1790401590.9611673,
+  "finished": 1790403738.5024347,
+  "rc": 0
+ },
+ "train_rlbench_flat_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 189892,
+  "host": "16d45fb23f4b",
+  "started": 1790403738.5167575,
+  "finished": 1790405950.0089524,
+  "rc": 0
+ },
+ "train_rlbench_planner_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 198984,
+  "host": "16d45fb23f4b",
+  "started": 1790405950.0260582,
+  "finished": 1790407923.2711716,
+  "rc": 0
+ },
+ "eval_rlbench_flat_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 269062,
+  "host": "16d45fb23f4b",
+  "started": 1790421720.932674,
+  "finished": 1790423239.921641,
+  "rc": null
+ },
+ "eval_rlbench_hierarchical_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 270971,
+  "host": "16d45fb23f4b",
+  "started": 1790422083.9395874,
+  "finished": 1790423752.7970817,
+  "rc": null
+ },
+ "render_alfred_train": {
+  "status": "done",
+  "attempts": 1,
+  "resource": "prep",
+  "pid": 211587,
+  "host": "d1ef37707fb3",
+  "started": 1791520950.9269238,
+  "finished": 1791532385.5843072,
+  "rc": 0
+ },
+ "build_alfred_store_train": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 35951,
+  "host": "d6332279f100",
+  "started": 1792165603.230967,
+  "finished": 1792166573.2982824,
+  "rc": 0
+ },
+ "alfred_planner_data": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "gpu"
+ },
+ "train_alfred_executor_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 259968,
+  "host": "d1ef37707fb3",
+  "started": 1791532475.9209108,
+  "finished": 1791546107.2578127,
+  "rc": 0
+ },
+ "train_alfred_flat_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "gpu"
+ },
+ "train_alfred_planner_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "gpu"
+ },
+ "eval_alfred_valid_seen_hierarchical_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_alfred_valid_seen_flat_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_alfred_valid_unseen_hierarchical_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_alfred_valid_unseen_flat_s0": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "cpu"
+ },
+ "eval_rlbench_expert_replay": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 276154,
+  "host": "16d45fb23f4b",
+  "started": 1790423240.6079826,
+  "finished": 1790424870.4861164,
+  "rc": 0
+ },
+ "rlbench_coll_labels": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 270969,
+  "host": "16d45fb23f4b",
+  "started": 1790422083.9212334,
+  "finished": 1790423239.9143517,
+  "rc": null
+ },
+ "train_rlbench_executor_r2_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 276138,
+  "host": "16d45fb23f4b",
+  "started": 1790423239.934759,
+  "finished": 1790425686.684487,
+  "rc": 0
+ },
+ "train_rlbench_flat_r2_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 286954,
+  "host": "16d45fb23f4b",
+  "started": 1790425686.6986015,
+  "finished": 1790428250.4718306,
+  "rc": null
+ },
+ "eval_rlbench_flat_r2_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 298123,
+  "host": "16d45fb23f4b",
+  "started": 1790428250.495587,
+  "finished": 1790429464.3930993,
+  "rc": 0
+ },
+ "eval_rlbench_hierarchical_r2_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 286955,
+  "host": "16d45fb23f4b",
+  "started": 1790425686.7122126,
+  "finished": 1790427430.5337086,
+  "rc": null
+ },
+ "train_rlbench_executor_r3_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 298122,
+  "host": "16d45fb23f4b",
+  "started": 1790428250.4848633,
+  "finished": 1790430671.9623704,
+  "rc": 0
+ },
+ "train_rlbench_flat_r3_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 308613,
+  "host": "16d45fb23f4b",
+  "started": 1790430671.988217,
+  "finished": 1790433280.161067,
+  "rc": 0
+ },
+ "eval_rlbench_flat_r3_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 319796,
+  "host": "16d45fb23f4b",
+  "started": 1790433250.0603316,
+  "finished": 1790434651.4643497,
+  "rc": 0
+ },
+ "eval_rlbench_hierarchical_r3_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 308614,
+  "host": "16d45fb23f4b",
+  "started": 1790430672.0002272,
+  "finished": 1790432435.3540838,
+  "rc": 0
+ },
+ "train_rlbench_executor_r4_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 37983,
+  "host": "d1ef37707fb3",
+  "started": 1791480572.3821752,
+  "finished": 1791482148.3187466,
+  "rc": 0
+ },
+ "train_rlbench_flat_r4_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 37999,
+  "host": "d1ef37707fb3",
+  "started": 1791480573.0181534,
+  "finished": 1791482148.3599615,
+  "rc": 0
+ },
+ "eval_rlbench_flat_r4_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 47657,
+  "host": "d1ef37707fb3",
+  "started": 1791482148.387028,
+  "finished": 1791484866.161832,
+  "rc": 0
+ },
+ "eval_rlbench_hierarchical_r4_s0": {
+  "status": "done",
+  "attempts": 1,
+  "resource": "prep",
+  "pid": 62595,
+  "host": "d1ef37707fb3",
+  "started": 1791485347.1092296,
+  "finished": 1791486880.0290406,
+  "rc": 0
+ },
+ "alfred_planner_data_g": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 259969,
+  "host": "d1ef37707fb3",
+  "started": 1791532475.943011,
+  "finished": 1791532656.678409,
+  "rc": 0
+ },
+ "train_alfred_flat_g_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 260841,
+  "host": "d1ef37707fb3",
+  "started": 1791532656.6992476,
+  "finished": 1791547121.5338833,
+  "rc": 0
+ },
+ "train_alfred_planner_g_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 317334,
+  "host": "d1ef37707fb3",
+  "started": 1791546107.5791183,
+  "finished": 1791561129.682204,
+  "rc": 0
+ },
+ "alfred_planner_data_s": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 321727,
+  "host": "d1ef37707fb3",
+  "started": 1791547121.5467055,
+  "finished": 1791547271.7185123,
+  "rc": 0
+ },
+ "train_alfred_flat_s_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 70325,
+  "host": "d6332279f100",
+  "started": 1792172578.9257774,
+  "finished": 1792178744.316956,
+  "rc": 0
+ },
+ "train_alfred_planner_s_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 40963,
+  "host": "ed5bd7aa6428",
+  "started": 1792230687.9796128,
+  "finished": 1792232319.25145,
+  "rc": 0
+ },
+ "eval_alfred_valid_seen_hierarchical_g_s0": {
+  "status": "done",
+  "attempts": 1,
+  "resource": "cpu",
+  "pid": 381536,
+  "host": "d1ef37707fb3",
+  "started": 1791561099.5780833,
+  "finished": 1792158366.846256
+ },
+ "eval_alfred_valid_seen_flat_g_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 321728,
+  "host": "d1ef37707fb3",
+  "started": 1791547121.5559812,
+  "finished": 1791549500.8810806,
+  "rc": 0
+ },
+ "eval_alfred_valid_unseen_hierarchical_g_s0": {
+  "status": "done",
+  "attempts": 1,
+  "resource": "gpu",
+  "pid": 389678,
+  "host": "d1ef37707fb3",
+  "started": 1791562757.167008,
+  "finished": 1792158368.2556288
+ },
+ "eval_alfred_valid_unseen_flat_g_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 321730,
+  "host": "d1ef37707fb3",
+  "started": 1791547121.5670102,
+  "finished": 1791548519.6657212,
+  "rc": 0
+ },
+ "eval_alfred_valid_seen_hierarchical_s_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 48703,
+  "host": "ed5bd7aa6428",
+  "started": 1792232319.304387,
+  "finished": 1792243696.8402035,
+  "rc": 0
+ },
+ "eval_alfred_valid_seen_flat_s_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 40979,
+  "host": "ed5bd7aa6428",
+  "started": 1792230688.656232,
+  "finished": 1792243366.3011265,
+  "rc": 0
+ },
+ "eval_alfred_valid_unseen_hierarchical_s_s0": {
+  "status": "done",
+  "attempts": 2,
+  "resource": "gpu",
+  "pid": 36834,
+  "host": "9474d0d1c153",
+  "started": 1794603599.783871,
+  "finished": 1794618892.5187025,
+  "rc": 0
+ },
+ "eval_alfred_valid_unseen_flat_s_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 8931,
+  "host": "9474d0d1c153",
+  "started": 1794597514.0253274,
+  "finished": 1794603329.0682821,
+  "rc": null
+ },
+ "train_rlbench_planner_s1": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 37783,
+  "host": "23983a79d066",
+  "started": 1792158373.574685,
+  "finished": 1792163038.4581313,
+  "rc": 0
+ },
+ "train_rlbench_executor_r4_s1": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 35844,
+  "host": "d6332279f100",
+  "started": 1792165599.7476676,
+  "finished": 1792172577.647402,
+  "rc": 0
+ },
+ "train_rlbench_flat_r4_s1": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 76110,
+  "host": "9474d0d1c153",
+  "started": 1794612849.0869904,
+  "finished": 1794616549.9452057,
+  "rc": 0
+ },
+ "eval_rlbench_flat_r4_s1": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 103796,
+  "host": "9474d0d1c153",
+  "started": 1794619422.618253,
+  "finished": 1794620990.4644067,
+  "rc": null
+ },
+ "eval_rlbench_hierarchical_r4_s1": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 8987,
+  "host": "9474d0d1c153",
+  "started": 1794597514.8818555,
+  "finished": 1794601455.688498,
+  "rc": null
+ },
+ "train_rlbench_planner_s2": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 91662,
+  "host": "9474d0d1c153",
+  "started": 1794616549.969716,
+  "finished": 1794619362.5313997,
+  "rc": 0
+ },
+ "train_rlbench_executor_r4_s2": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 101419,
+  "host": "9474d0d1c153",
+  "started": 1794618892.5450788,
+  "finished": 1794622789.7944446,
+  "rc": null
+ },
+ "train_rlbench_flat_r4_s2": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 103431,
+  "host": "9474d0d1c153",
+  "started": 1794619362.5446932,
+  "finished": 1794623090.1802716,
+  "rc": null
+ },
+ "eval_rlbench_flat_r4_s2": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 119723,
+  "host": "9474d0d1c153",
+  "started": 1794623093.666744,
+  "finished": 1794624655.8459523,
+  "rc": 0
+ },
+ "eval_rlbench_hierarchical_r4_s2": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "prep",
+  "pid": 118099,
+  "host": "9474d0d1c153",
+  "started": 1794622789.8065476,
+  "finished": 1794624655.8390903,
+  "rc": 0
+ },
+ "train_calvin_planner_no_vision_D_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 35641,
+  "host": "9474d0d1c153",
+  "started": 1794603329.094329,
+  "finished": 1794606766.3682587,
+  "rc": 0
+ },
+ "train_calvin_planner_no_memory_D_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 50664,
+  "host": "9474d0d1c153",
+  "started": 1794606766.4032593,
+  "finished": 1794609824.3090928,
+  "rc": 0
+ },
+ "train_calvin_planner_no_plan_tokens_D_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "gpu",
+  "pid": 63548,
+  "host": "9474d0d1c153",
+  "started": 1794609824.3220396,
+  "finished": 1794612849.054722,
+  "rc": 0
+ },
+ "eval_D_P2_hierarchical_no_memory_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 35871,
+  "host": "d6332279f100",
+  "started": 1792165600.9914322,
+  "finished": 1792167992.1707587,
+  "rc": 0
+ },
+ "eval_D_P2_hierarchical_no_vision_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 50665,
+  "host": "9474d0d1c153",
+  "started": 1794606766.4157002,
+  "finished": 1794613510.6821394,
+  "rc": 0
+ },
+ "eval_D_P2_hierarchical_no_plan_tokens_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 78937,
+  "host": "9474d0d1c153",
+  "started": 1794613510.7033188,
+  "finished": 1794619422.5959692,
+  "rc": 0
+ },
+ "eval_D_P1_hierarchical_calibrated_done_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 35881,
+  "host": "d6332279f100",
+  "started": 1792165601.646076,
+  "finished": 1792193958.8662174
+ },
+ "eval_D_P2_hierarchical_calibrated_done_s0": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "cpu",
+  "pid": 50407,
+  "host": "d6332279f100",
+  "started": 1792167992.1859524,
+  "finished": 1792199542.4113042,
+  "rc": null
+ }
+}

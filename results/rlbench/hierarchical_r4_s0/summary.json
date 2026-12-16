@@ -1,0 +1,83 @@
+{
+  "agent": "hierarchical",
+  "protocol": 2,
+  "n_episodes": 450,
+  "success_mean_over_tasks": 0.16,
+  "per_task": {
+    "close_jar": {
+      "n": 25,
+      "success": 0.28
+    },
+    "insert_onto_square_peg": {
+      "n": 25,
+      "success": 0.0
+    },
+    "light_bulb_in": {
+      "n": 25,
+      "success": 0.08
+    },
+    "meat_off_grill": {
+      "n": 25,
+      "success": 0.2
+    },
+    "open_drawer": {
+      "n": 25,
+      "success": 0.04
+    },
+    "place_cups": {
+      "n": 25,
+      "success": 0.0
+    },
+    "place_shape_in_shape_sorter": {
+      "n": 25,
+      "success": 0.04
+    },
+    "place_wine_at_rack_location": {
+      "n": 25,
+      "success": 0.2
+    },
+    "push_buttons": {
+      "n": 25,
+      "success": 0.48
+    },
+    "put_groceries_in_cupboard": {
+      "n": 25,
+      "success": 0.0
+    },
+    "put_item_in_drawer": {
+      "n": 25,
+      "success": 0.0
+    },
+    "put_money_in_safe": {
+      "n": 25,
+      "success": 0.08
+    },
+    "reach_and_drag": {
+      "n": 25,
+      "success": 0.28
+    },
+    "slide_block_to_color_target": {
+      "n": 25,
+      "success": 0.48
+    },
+    "stack_blocks": {
+      "n": 25,
+      "success": 0.0
+    },
+    "stack_cups": {
+      "n": 25,
+      "success": 0.0
+    },
+    "sweep_to_dustpan_of_size": {
+      "n": 25,
+      "success": 0.0
+    },
+    "turn_tap": {
+      "n": 25,
+      "success": 0.72
+    }
+  },
+  "errors": 48,
+  "complete": true,
+  "episodes_with_expert_breakdown": 448
+}

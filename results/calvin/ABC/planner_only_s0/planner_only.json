@@ -1,0 +1,23 @@
+{
+  "n_chains": 1000,
+  "plan_metrics": {
+    "all_calls": {
+      "n_calls": 1000,
+      "subgoal_validity": 1.0,
+      "subgoal_recall": 1.0,
+      "exact_plan": 1.0,
+      "parse_rate": 1.0,
+      "action_validity": 1.0,
+      "sequence_validity": 1.0
+    },
+    "initial_calls": {
+      "n_calls": 1000,
+      "subgoal_validity": 1.0,
+      "subgoal_recall": 1.0,
+      "exact_plan": 1.0,
+      "parse_rate": 1.0,
+      "action_validity": 1.0,
+      "sequence_validity": 1.0
+    }
+  }
+}

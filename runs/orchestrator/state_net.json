@@ -1,0 +1,52 @@
+{
+ "fetch_calvin_D": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "net",
+  "pid": 12049,
+  "host": "ec642d816cc5",
+  "started": 1790317415.6518252,
+  "finished": 1790318920.2476695,
+  "rc": 0
+ },
+ "fetch_calvin_ABC": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "net",
+  "pid": 18244,
+  "host": "ec642d816cc5",
+  "started": 1790318920.2671444,
+  "finished": 1790323192.3138685,
+  "rc": 0
+ },
+ "download_peract_rlbench18": {
+  "status": "done",
+  "attempts": 2,
+  "resource": "net",
+  "pid": 46530,
+  "host": "ec642d816cc5",
+  "started": 1790325911.9097903,
+  "finished": 1790328454.9765778,
+  "rc": 0
+ },
+ "download_alfred_json": {
+  "status": "done",
+  "attempts": 0,
+  "resource": "net",
+  "pid": 57430,
+  "host": "ec642d816cc5",
+  "started": 1790328456.0914085,
+  "finished": 1790328817.328772,
+  "rc": 0
+ },
+ "download_calvin_full_task_D_D": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "net"
+ },
+ "download_calvin_full_task_ABC_D": {
+  "status": "pending",
+  "attempts": 0,
+  "resource": "net"
+ }
+}

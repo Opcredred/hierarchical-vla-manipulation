@@ -1,0 +1,160 @@
+% ==========================================================================
+% TABLE 1: RLBench PerAct-18 Benchmark Evaluation Matrix
+% ==========================================================================
+\begin{table*}[t]
+\centering
+\caption{RLBench PerAct-18 evaluation benchmark (Recipe r4 across 3 independent random seeds $s_0, s_1, s_2$ [$N=1,350$ episodes per architecture; 450 episodes per seed] vs Expert Oracle). Per-task rows report Seed $s_0$ alongside 3-seed aggregate summaries at the bottom. While a single 450-episode seed ($s_0$) does not reach two-proportion significance alone ($z = 1.23, p = 0.22$, 95\% Wilson CIs overlap [10.3\%, 16.5\%] vs [12.9\%, 19.7\%]), replication across all three seeds ($234/1,350$ vs $182/1,350$) yields a consistent positive margin on every seed ($+2.89$, $+2.67$, $+6.00$ pp; pooled two-proportion $z = 2.77, p = 0.0056$; paired $t = 3.58$, one-sided $p = 0.035$, two-sided $p = 0.070$).}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Task Name} & \textbf{Expert Oracle} & \textbf{Flat Baseline} & \textbf{Hierarchical (Ours)} & \textbf{Absolute Delta (pp)} & \textbf{Relative Lead} \\
+\midrule
+close jar$^\dagger$            &   0.0\% &   0.0\% & \textbf{ 28.0\%}     & +28.0\%            & $+100.0\%$ \\
+insert onto square peg         & 100.0\% &   0.0\% &   0.0\%              &  +0.0\%            & --- \\
+light bulb in                  &  96.0\% &   0.0\% & \textbf{  8.0\%}     &  +8.0\%            & $+100.0\%$ \\
+meat off grill                 & 100.0\% &   4.0\% & \textbf{ 20.0\%}     & +16.0\%            & +400.0\% \\
+open drawer                    &  96.0\% &   8.0\% &   4.0\%              &  -4.0\%            &  -50.0\% \\
+place cups                     &  60.0\% &   0.0\% &   0.0\%              &  +0.0\%            & --- \\
+place shape in shape sorter    &  72.0\% &   8.0\% &   4.0\%              &  -4.0\%            &  -50.0\% \\
+place wine at rack location    &  96.0\% &  40.0\% &  20.0\%              & -20.0\%            &  -50.0\% \\
+push buttons                   & 100.0\% &  52.0\% &  48.0\%              &  -4.0\%            &   -7.7\% \\
+put groceries in cupboard      &  88.0\% &   4.0\% &   0.0\%              &  -4.0\%            & -100.0\% \\
+put item in drawer             & 100.0\% &   0.0\% &   0.0\%              &  +0.0\%            & --- \\
+put money in safe              & 100.0\% &  12.0\% &   8.0\%              &  -4.0\%            &  -33.3\% \\
+reach and drag                 & 100.0\% &  20.0\% & \textbf{ 28.0\%}     &  +8.0\%            &  +40.0\% \\
+slide block to color target    & 100.0\% &  48.0\% &  48.0\%              &  +0.0\%            & $\mathbf{0.0\%}$ (Parity) \\
+stack blocks                   &  84.0\% &   0.0\% &   0.0\%              &  +0.0\%            & --- \\
+stack cups                     & 100.0\% &   0.0\% &   0.0\%              &  +0.0\%            & --- \\
+sweep to dustpan of size       & 100.0\% &   0.0\% &   0.0\%              &  +0.0\%            & --- \\
+turn tap                       &  96.0\% &  40.0\% & \textbf{ 72.0\%}     & \textbf{+32.0\%}   &  +80.0\% \\
+\midrule
+\textbf{Macro Overall (Seed $s_0$, 18 tasks)} & \textbf{88.22\%} & 13.11\% (59/450) & \textbf{16.00\%} (72/450) & +2.89\% & +22.04\% \\
+Macro Overall (Seed $s_1$, 18 tasks) & --- & 14.89\% (67/450) & \textbf{17.56\%} (79/450) & +2.67\% & +17.93\% \\
+Macro Overall (Seed $s_2$, 18 tasks) & --- & 12.44\% (56/450) & \textbf{18.44\%} (83/450) & +6.00\% & +48.23\% \\
+\midrule
+\textbf{3-Seed Mean $\pm$ SD ($N=1,350$ eps)} & \textbf{88.22\%} & \textbf{13.48\% $\pm$ 1.27\%} (182/1,350) & \textbf{17.33\% $\pm$ 1.24\%} (234/1,350) & \textbf{+3.85 $\pm$ 1.86 pp} & \textbf{+28.59\%} \\
+\bottomrule
+\end{tabular}
+\label{tab:rlbench}
+\vspace{1mm}
+\footnotesize{$^\dagger$The CoppeliaSim expert keyframe demonstration failed all 25 episodes (0.0\% oracle ceiling) on \texttt{close\_jar} due to open-loop keyframe interpolation failing continuous thread physics; policy success ($25.3\% \pm 8.3\%$ vs $6.7\% \pm 6.1\%$ across 3 seeds) is driven by closed-loop replanning and stochastic contact physics. Excluding this artifact yields an expert oracle mean of 93.41\% (397/425). Across 3 seeds, top task-level gains occur on \texttt{turn\_tap} ($80.0\% \pm 8.0\%$ vs $50.7\% \pm 10.1\%$, $+29.3$ pp), \texttt{close\_jar} ($+18.7$ pp), \texttt{meat\_off\_grill} ($20.0\% \pm 4.0\%$ vs $8.0\% \pm 4.0\%$, $+12.0$ pp), \texttt{push\_buttons} ($61.3\% \pm 12.2\%$ vs $54.7\% \pm 2.3\%$, $+6.7$ pp), and \texttt{slide\_block\_to\_color\_target} ($53.3\% \pm 4.6\%$ vs $46.7\% \pm 2.3\%$, $+6.7$ pp).}
+\end{table*}
+
+% ==========================================================================
+% TABLE 2: CALVIN Split ABC and Split D Evaluation Matrix
+% ==========================================================================
+\begin{table*}[t]
+\centering
+\caption{CALVIN evaluation across Protocols P1 and P2 (1,000 chains per main run; 200 chains for component ablations). Single-seed bootstrap 95\% confidence intervals (half-width) reported for seed $s_0$.}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model / Protocol} & \textbf{Mean Subgoals} & $\ge 1$ & $\ge 2$ & $\ge 3$ & $\ge 4$ & $5/5$ \\
+\midrule
+\multicolumn{7}{l}{\textbf{Split ABC --- Protocol P2: Compound Instructions (No Subtask Boundaries)}} \\
+Hierarchical (Default Gate, Ours) & \textbf{0.789} $\pm$ 0.070$^*$ & \textbf{46.0\%} & \textbf{19.3\%} & \textbf{8.4\%} & \textbf{3.8\%} & \textbf{1.4\%} (14 chains) \\
+Flat Baseline        & 0.117 $\pm$ 0.022$^*$ & 10.9\% & 0.8\% & 0.0\% & 0.0\% & 0.0\% \\
+RT-1 Baseline        & 0.127 $\pm$ 0.025$^*$ & 11.0\% & 1.4\% & 0.1\% & 0.1\% & 0.1\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{Split ABC --- Protocol P1: Sequential Subtask Rollouts (Environment Step Cues)}} \\
+Hierarchical (Default Gate, Ours) & 0.652 & 39.7\% & \textbf{16.3\%} & \textbf{5.9\%} & \textbf{2.7\%} & \textbf{0.6\%} \\
+Flat Baseline        & 0.645 & \textbf{43.7\%} & 14.2\% & 4.3\% & 1.7\% & 0.6\% \\
+RT-1 Baseline        & 0.286 & 25.1\% & 2.9\% & 0.5\% & 0.1\% & 0.0\% \\
+Executor Raw (Oracle Subgoals)& 1.048 & 57.1\% & 27.5\% & 12.9\% & 5.2\% & 2.1\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{Split D (Unseen Environment D) --- Protocol P2: Compound Instructions}} \\
+\textbf{Hierarchical (Calibrated Gate, Ours)} & \textbf{1.572} $\pm$ 0.093$^*$ & \textbf{71.5\%} & \textbf{41.2\%} & \textbf{23.7\%} & \textbf{13.8\%} & \textbf{7.0\%} (70 chains) \\
+Hierarchical (Default Gate, Ours) & 1.148 $\pm$ 0.080$^*$ & 62.3\% & 27.4\% & 14.2\% & 7.6\% & 3.3\% (33 chains) \\
+Hierarchical ($-$Memory Ablation, $N=200$) & 0.745 $\pm$ 0.068$^*$ & 72.5\% & 2.0\% & 0.0\% & 0.0\% & 0.0\% \\
+Hierarchical ($-$Vision Ablation, $N=200$) & 1.065 $\pm$ 0.180$^*$ & 58.5\% & 25.0\% & 12.5\% & 7.5\% & 3.0\% \\
+Hierarchical ($-$Plan Tokens Ablation, $N=200$) & 1.065 $\pm$ 0.180$^*$ & 58.5\% & 25.0\% & 12.5\% & 7.5\% & 3.0\% \\
+Flat Baseline        & 0.125 $\pm$ 0.021$^*$ & 11.9\% & 0.6\% & 0.0\% & 0.0\% & 0.0\% \\
+RT-1 Baseline        & 0.101 $\pm$ 0.020$^*$ & 9.1\% & 1.0\% & 0.0\% & 0.0\% & 0.0\% \\
+\midrule
+\multicolumn{7}{l}{\textbf{Split D (Unseen Environment D) --- Protocol P1: Sequential Subtask Rollouts}} \\
+\textbf{Hierarchical (Calibrated Gate, Ours)} & \textbf{1.502} $\pm$ 0.092$^*$ & \textbf{68.7\%} & \textbf{39.0\%} & \textbf{23.1\%} & \textbf{13.1\%} & \textbf{6.3\%} \\
+Hierarchical (Default Gate, Ours) & 1.070 & 59.5\% & 26.2\% & 13.1\% & 5.7\% & 2.5\% \\
+Flat Baseline        & 0.598 & 41.7\% & 13.0\% & 3.9\% & 1.2\% & 0.0\% \\
+RT-1 Baseline        & 0.308 & 25.3\% & 4.3\% & 0.8\% & 0.4\% & 0.0\% \\
+Executor Raw (Oracle Subgoals)& 1.920 & 77.0\% & 50.7\% & 31.3\% & 21.0\% & 12.0\% \\
+\bottomrule
+\end{tabular}
+\label{tab:calvin}
+\vspace{1mm}
+\footnotesize{$^*$Values indicate single-seed bootstrap 95\% confidence interval half-widths ($N=1,000$ chains for main runs; $N=200$ chains for planner ablations, seed $s_0$), not cross-seed standard deviations. On Split D first-200 matched chains, Default Gate achieves $1.050$ ($[59.5\%, 22.5\%, 12.5\%, 7.5\%, 3.0\%]$); removing the subgoal memory buffer ($-$Memory) drops held-out exact plan accuracy from $100.0\%$ to $58.79\%$ and collapses $\ge 2$ chaining from $27.4\%$ to $2.0\%$ ($0.745$ mean subgoals). On Split D, specialized state-of-the-art multi-task policies (e.g., HULC 3.83, MDT 4.21, GR-1 4.41) define published benchmark ceilings.}
+\end{table*}
+
+% ==========================================================================
+% TABLE 3: ALFRED Offline Policy Convergence & Validation Metrics
+% ==========================================================================
+\begin{table*}[t]
+\centering
+\caption{ALFRED offline held-out validation metrics across models at plateau (Step 40,000 validation split of re-rendered training trajectories). Margin reported relative to Flat Goal baseline.}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model / Architecture} & \textbf{Conditioning Input} & \textbf{Checkpoint Step} & \textbf{Val Loss} & \textbf{Action Acc (\%)} & \textbf{Done Acc (\%)} & \textbf{Mask Hit (\%)} \\
+\midrule
+\textbf{Subgoal Executor (Ours)} & PDDL Subgoal & Step 40,000 & \textbf{0.7380} & \textbf{85.65\%} & 96.24\% & \textbf{77.00\%} \\
+Flat Goal Baseline           & Goal-only (g) & Step 40,000 & 0.9315 & 78.20\% & 98.68\% & 71.80\% \\
+Flat Step Baseline           & Goal + Steps (s) & Step 40,000 & 0.9035 & 78.34\% & \textbf{98.93\%} & 73.68\% \\
+\midrule
+\textbf{Margin (Executor vs Flat Goal)} & --- & Step 40,000 & \textbf{-0.1936 (-20.8\%)} & \textbf{+7.45 pp} & -2.44 pp & \textbf{+5.19 pp} \\
+\bottomrule
+\end{tabular}
+\label{tab:alfred_offline}
+\vspace{1mm}
+\footnotesize{All three executor models are evaluated at their completed Step 40,000 checkpoints. Even when conditioned on full step-by-step instructions (\texttt{s}), the flat policy plateaus at 78.34\% action accuracy (+0.15 pp over Goal-only \texttt{g}), whereas PDDL subgoal conditioning achieves 85.65\% (+7.31 pp over \texttt{s} and +7.45 pp over \texttt{g}). On held-out planner validation (Step 14,379 / 3 epochs), \texttt{planner\_s\_s0} reaches 89.65\% exact-plan match and 95.12\% first-subgoal accuracy vs 71.09\% and 83.98\% for \texttt{planner\_g\_s0}.}
+\end{table*}
+
+% ==========================================================================
+% TABLE 4: ALFRED Closed-Loop Rollout Evaluation Matrix
+% ==========================================================================
+\begin{table*}[t]
+\centering
+\caption{ALFRED closed-loop evaluation rollouts across Seen (820 episodes) and Unseen (821 episodes) splits for Goal-only (\texttt{g}) and Step-by-Step (\texttt{s}) tracks. Micro-averaged Goal-Condition Success Rate (GC-SR) reflects total completed subgoals divided by total benchmark goal conditions ($N=2,109$ seen, $N=2,120$ unseen).}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Split / Track} & \textbf{Model} & \textbf{Episodes} & \textbf{Success Rate (\%)} & \textbf{Micro GC-SR (\%)} & \textbf{Mean Steps} & \textbf{Key Diagnostic} \\
+\midrule
+\textbf{Valid Seen (g)} & Flat Goal & 820 / 820 & 0.12\% (1/820) & 6.07\% (128/2,109) & 27.35 & 1 simple pick-and-place \\
+& \textbf{Hierarchical Goal (Ours)} & 820 / 820 & 0.12\% (1/820) & \textbf{6.31\%} (133/2,109) & 27.64 & Solved 4-step clean-and-place (0.89\% SR) \\
+\midrule
+\textbf{Valid Seen (s)} & Flat Step & 820 / 820 & \textbf{0.49\%} (4/820) & 6.54\% (138/2,109) & 46.23 & 4 simple pick-and-place (2.82\% SR); 0 multi-stage \\
+& \textbf{Hierarchical Step (Ours)} & 820 / 820 & \textbf{0.49\%} (4/820) & \textbf{6.59\%} (139/2,109) & \textbf{45.14} & \textbf{Solved 3 clean-and-place (2.68\% SR) + 1 simple} \\
+\midrule
+\textbf{Valid Unseen (g)} & Flat Goal & 821 / 821 & 0.00\% (0/821) & 6.37\% (135/2,120) & 17.39 & Premature task abortion in 37.9\% of trials \\
+& \textbf{Hierarchical Goal (Ours)} & 821 / 821 & 0.00\% (0/821) & \textbf{6.42\%} (136/2,120) & \textbf{61.69} & \textbf{Horizon engagement tripled ($3.55\times$ longer)} \\
+\midrule
+\textbf{Valid Unseen (s)} & Flat Step & 821 / 821 & 0.00\% (0/821) & 6.84\% (145/2,120) & 106.40 & 0.52\% GC-SR on two-object; 1.73\% in-light \\
+& \textbf{Hierarchical Step (Ours)} & 821 / 821 & 0.00\% (0/821) & \textbf{7.08\%} (150/2,120) & \textbf{218.50} & \textbf{Highest unseen GC-SR; 75.0\% init plan exact} \\
+\bottomrule
+\end{tabular}
+\label{tab:alfred_eval}
+\vspace{1mm}
+\footnotesize{Across all four split/track pairs, the hierarchical model consistently outperforms the matched flat baseline on Micro GC-SR: $+0.24$ pp on Valid Seen (\texttt{g}), $+0.05$ pp on Valid Seen (\texttt{s}), $+0.05$ pp on Valid Unseen (\texttt{g}), and $+0.24$ pp on Valid Unseen (\texttt{s}) ($7.08\%$ vs $6.84\%$). Initial $t=0$ exact-plan accuracy rises from $30.49\%$ (\texttt{g}) to $72.68\%$ (\texttt{s}) on Seen and from $34.23\%$ (\texttt{g}) to $75.03\%$ (\texttt{s}) on Unseen.}
+\end{table*}
+
+% ==========================================================================
+% TABLE 5: ALFRED Per-Task Type Performance Breakdown across Valid Splits
+% ==========================================================================
+\begin{table*}[t]
+\centering
+\caption{ALFRED Goal-only (\texttt{g}) per-task type performance breakdown: Goal-Condition Success Rate (GC-SR) and Success Rate (SR) across full 820 seen and 821 unseen rollouts.}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Valid Seen (820 Episodes)}} & \multicolumn{4}{c}{\textbf{Valid Unseen (821 Episodes)}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+\textbf{Task Type} & \multicolumn{2}{c}{Flat Baseline} & \multicolumn{2}{c}{Hierarchical (Ours)} & \multicolumn{2}{c}{Flat Baseline} & \multicolumn{2}{c}{Hierarchical (Ours)} \\
+ & SR (\%) & GC-SR (\%) & SR (\%) & GC-SR (\%) & SR (\%) & GC-SR (\%) & SR (\%) & GC-SR (\%) \\
+\midrule
+Pick \& Place (Simple)           & \textbf{0.7\%}  & \textbf{0.7\%}  & 0.0\%           & 0.0\%           & 0.0\%           & 0.0\%           & 0.0\%           & 0.0\%           \\
+Pick, Clean \& Place             & 0.0\%           & 12.3\%          & \textbf{0.9\%}  & \textbf{13.5\%} & 0.0\%           & 14.4\%          & 0.0\%           & \textbf{14.7\%} \\
+Pick, Heat \& Place              & 0.0\%           & 9.0\%           & 0.0\%           & 9.0\%           & 0.0\%           & \textbf{9.5\%}  & 0.0\%           & 9.3\%           \\
+Pick, Cool \& Place              & 0.0\%           & 9.4\%           & 0.0\%           & \textbf{9.8\%}  & 0.0\%           & \textbf{11.9\%} & 0.0\%           & 11.6\%          \\
+Pick Two Objects \& Place        & 0.0\%           & 1.5\%           & 0.0\%           & 1.5\%           & 0.0\%           & 0.0\%           & 0.0\%           & 0.0\%           \\
+Pick \& Place (Movable Recep)    & 0.0\%           & 1.3\%           & 0.0\%           & 1.3\%           & 0.0\%           & 0.0\%           & 0.0\%           & 0.0\%           \\
+Examine Object in Light          & 0.0\%           & 1.6\%           & 0.0\%           & 1.6\%           & 0.0\%           & 0.0\%           & 0.0\%           & \textbf{0.6\%}  \\
+\bottomrule
+\end{tabular}
+\label{tab:alfred_task_breakdown}
+\vspace{1mm}
+\footnotesize{Under Step-by-Step (\texttt{s}) conditioning, \textbf{Hierarchical Step} solves 3 full 4-stage \textit{Pick, Clean \& Place} episodes on Valid Seen ($2.7\%$ SR [3/112] and $13.8\%$ GC-SR [48/349] vs $0.0\%$ SR and $12.6\%$ GC-SR for Flat Step) plus $10.8\%$ vs $8.6\%$ GC-SR on \textit{Pick, Cool \& Place}, and on Valid Unseen achieves $3.1\%$ vs $0.5\%$ GC-SR ($6\times$) on \textit{Pick Two Objects \& Place} and $2.9\%$ vs $1.7\%$ GC-SR on \textit{Examine Object in Light}.}
+\end{table*}

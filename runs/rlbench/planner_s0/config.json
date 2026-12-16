@@ -1,0 +1,35 @@
+{
+  "args": {
+    "split": "rlbench",
+    "train_part": "training",
+    "val_part": "validation",
+    "planner_dir": "/content/drive/MyDrive/VLA-project/data/rlbench/planner",
+    "out": "runs/rlbench/planner_s0",
+    "seed": 0,
+    "epochs": 3.0,
+    "batch": 32,
+    "lr": 0.0005,
+    "vis_lr": 0.001,
+    "warmup": 300,
+    "eval_every": 1000,
+    "no_vision": false,
+    "no_memory": false,
+    "no_plan_tokens": false,
+    "t5": "google/flan-t5-base",
+    "max_steps": 0,
+    "cpu": false,
+    "save_every": 250,
+    "grad_ckpt": true
+  },
+  "model": {
+    "t5_name": "google/flan-t5-base",
+    "vit_name": "facebook/dinov2-small",
+    "vis_tokens": 17,
+    "vis_dim": 384,
+    "use_vision": true,
+    "use_memory": true,
+    "plan_tokens": true,
+    "max_src_len": 192,
+    "max_tgt_len": 80
+  }
+}

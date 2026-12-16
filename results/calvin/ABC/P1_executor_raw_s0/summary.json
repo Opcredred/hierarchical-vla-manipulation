@@ -1,0 +1,18 @@
+{
+  "protocol": "P1",
+  "n_chains": 1000,
+  "success_at": [
+    0.571,
+    0.275,
+    0.129,
+    0.052,
+    0.021
+  ],
+  "avg_len": 1.048,
+  "avg_len_ci95": [
+    0.973,
+    1.125
+  ],
+  "steps_per_completed_subtask_mean": 83.6,
+  "complete": true
+}

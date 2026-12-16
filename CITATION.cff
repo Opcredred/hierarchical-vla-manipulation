@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this codebase, audit scripts, or rollout evaluation data, please cite the accompanying manuscript."
+type: software
+title: "Hierarchical Planner-Executor Vision-Language-Action (H-VLA) Architecture: Codebase and Audited Rollout Dataset"
+authors:
+  - family-names: "Bhandari"
+    given-names: "Dhruvin"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0001-6706-5795"
+version: 1.0.0
+date-released: 2026-12-16
+license: Apache-2.0
+repository-code: "https://github.com/Opcredred/hierarchical-vla-manipulation"
+keywords:
+  - autonomous-intelligent-systems
+  - vision-language-action
+  - hierarchical-planning
+  - robotic-manipulation
+  - embodied-ai
+  - rlbench
+  - calvin
+  - alfred

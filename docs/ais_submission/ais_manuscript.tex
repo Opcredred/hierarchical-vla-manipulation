@@ -1,0 +1,447 @@
+%Version 3.1 December 2024 - Springer Nature Journal Article Template
+%Target Journal: Autonomous Intelligent Systems (Springer Nature, ISSN 2730-616X)
+
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+%%%% Standard Packages
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+
+\raggedbottom
+
+\begin{document}
+
+\title[Hierarchical Planner--Executor Factorization for Long-Horizon VLA Manipulation]{Long-Horizon Robotic Manipulation via Hierarchical Planner--Executor Factorization: A Controlled Multi-Benchmark Evaluation of Vision--Language--Action Architectures}
+
+%% Author metadata (ORCID: https://orcid.org/0009-0001-6706-5795)
+
+\author*[1]{\fnm{Dhruvin} \sur{Bhandari}}\email{bhandaridhruvin7@gmail.com}
+
+\affil*[1]{\orgname{Independent Researcher}, \orgaddress{\city{Ahmedabad}, \state{Gujarat}, \country{India}}}
+
+%%==================================%%
+%% Unstructured Abstract (<=250 w)  %%
+%%==================================%%
+
+\abstract{Monolithic vision--language--action (VLA) models map natural language instructions and visual observations directly to robot actions. While effective for short-horizon primitives, feedforward monolithic policies degrade on multi-stage tasks due to compounding spatial drift, linguistic interference from distal goal clauses, and the absence of explicit execution memory. This paper presents a controlled, compute-matched empirical and diagnostic evaluation of a modular hierarchical planner--executor VLA architecture separating high-level multimodal semantic planning (Flan-T5-base with frozen DINOv2 visual prefix tokens and a completed-subgoal memory buffer) from low-level closed-loop visuomotor control (DINOv2, MiniLM, and a four-layer multimodal fusion transformer with a calibrated subtask termination gate). Across 28,564 audited closed-loop rollouts (31,014 total evaluated episodes) spanning three robotics benchmarks under single-GPU constraints, hierarchical factorization yields consistent gains over capacity-matched monolithic baselines. On RLBench PerAct-18 across three random seeds, hierarchical execution improves macro success from 13.48\% to 17.33\% (+3.85 percentage points, +28.59\% relative, $p = 0.0056$). On CALVIN compound instructions without stage cues, hierarchical control achieves $6.74\times$ higher completion on Split ABC (0.789 vs. 0.117 subgoals) and, with termination-gate calibration, reaches 1.572 mean subgoals on Split D ($12.58\times$ over flat; 70 full 5/5 chains), whereas ablating execution memory collapses multi-stage chaining from 27.4\% to 2.0\%. On ALFRED, subgoal conditioning improves offline action accuracy by +7.45 percentage points (85.65\% vs. 78.20\%) and consistently raises closed-loop Goal-Condition Success Rate across all four seen and unseen tracks (up to 7.08\% unseen), while identifying physical affordance grounding as the primary remaining bottleneck.}
+
+\keywords{Autonomous intelligent systems, Vision--language--action models, Hierarchical task planning, Long-horizon robotic manipulation, Embodied artificial intelligence, Closed-loop visuomotor control}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Autonomous robotic systems operating in unstructured household and industrial environments must translate free-form natural language goals into extended sequences of physically grounded motor actions. Recent progress in vision--language--action (VLA) models---including RT-1~\cite{brohan2023rt1}, RT-2~\cite{brohan2023rt2}, OpenVLA~\cite{kim2024openvla}, and Octo~\cite{octo2024}---has demonstrated that multimodal transformers trained on paired visual, linguistic, and action demonstrations can generalize across diverse short-horizon manipulation primitives. Within the broader literature on autonomous intelligent systems, however, a recurring architectural tension persists between end-to-end monolithic policies and modular, hierarchical control pipelines~\cite{morgado2025evaluating,wang2021hierarchical}. Recent studies in this journal have highlighted that separating high-level language-driven reasoning from deterministic or low-level control execution improves adaptability, interpretability, and reliability in safety- and horizon-critical domains~\cite{xu2025chatmpc,schall2026safe}.
+
+In robotic manipulation, predominantly monolithic VLA architectures require a single feedforward policy $\pi_{\text{mono}}(\mathbf{a}_t \mid \mathcal{I}, \mathcal{O}_t)$ to simultaneously parse compound multi-clause instructions $\mathcal{I}$ (for example, \emph{``pick up the mug, wash it in the sink, and place it inside the cabinet''}) and emit high-frequency spatial control actions $\mathbf{a}_t$ from current sensory observations $\mathcal{O}_t$. Empirical evaluations across long-horizon benchmarks reveal three coupled structural failure modes in this monolithic formulation: (i)~\emph{compounding spatial--temporal drift}, wherein small kinematic or perceptual errors in early manipulation stages accumulate across unsegmented trajectories; (ii)~\emph{linguistic distractor interference}, wherein distal goal clauses compete with active affordance cues inside low-level cross-attention heads; and (iii)~\emph{the absence of execution state registers}, leaving feedforward networks unable to distinguish completed subtasks from active or pending stages, thereby inducing premature termination or repetitive looping.
+
+While recent hierarchical VLA frameworks such as RT-H~\cite{belkhale2024rth}, Hi Robot~\cite{shi2025hirobot}, and CoT-VLA~\cite{zhao2025cotvla} demonstrate the promise of multi-level language-action decomposition at large scale, controlled comparisons that isolate architectural factorization under identical executor capacity, identical demonstration budgets, and heterogeneous simulator dynamics remain scarce. In particular, when models are trained on realistic, constrained compute budgets without multi-million-frame play pretraining, it is essential to disentangle how much performance stems from semantic decomposition itself, how much is lost to poorly calibrated subtask termination boundaries, which planner inputs (explicit memory vs. visual tokens vs. structured delimiters) actually drive chaining stability, and why supplying detailed step-by-step text directly to flat policies often fails to bridge the horizon gap.
+
+To address these gaps systematically, this study investigates four research questions through a controlled, reproducible multi-benchmark evaluation:
+\begin{itemize}
+    \item \textbf{RQ1 (Cross-Benchmark Factorization Gain):} Under matched executor parameter count and demonstration data, does explicit hierarchical planner--executor factorization improve closed-loop long-horizon manipulation across continuous 7-DoF control (CALVIN), 3D keyframe manipulation (RLBench), and discrete household mobile manipulation (ALFRED)?
+    \item \textbf{RQ2 (Termination Boundary Calibration):} How severely does premature firing of a learned subtask termination head ($\mathtt{done}$) degrade closed-loop hierarchical chaining, and what fraction of the oracle-subgoal ceiling can be recovered solely through inference-time temporal gate calibration?
+    \item \textbf{RQ3 (Mechanistic Role of Planner Components):} Among the planner's completed-subgoal memory buffer ($\mathcal{M}_t$), visual scene prefix tokens ($\mathbf{v}_{\text{scene}}$), and structured plan delimiters ($\mathtt{[PLAN]}/\mathtt{[END]}$), which components are empirically indispensable for sustaining multi-stage closed-loop chaining?
+    \item \textbf{RQ4 (Step-Level Language Parity and Physical Bottlenecks):} Does conditioning a feedforward monolithic policy on human step-by-step descriptions recover hierarchical performance, and where do the remaining closed-loop failures originate once semantic planning reaches high accuracy?
+\end{itemize}
+
+The principal contributions of this work are fourfold:
+\begin{enumerate}
+    \item \textbf{Modular Hierarchical VLA Architecture:} We implement and evaluate a lightweight two-tier architecture pairing a fine-tuned Flan-T5-base multimodal semantic planner (248M parameters with 17 projected DINOv2 visual prefix tokens and an explicit completed-subgoal memory buffer) with a compact low-level visuomotor executor (DINOv2 ViT-S/14, frozen MiniLM-L6-v2, and a 4-layer bidirectional fusion trunk) unified across three distinct robotic action representations.
+    \item \textbf{Audited Tri-Benchmark Controlled Evaluation:} We report 28,564 audited closed-loop policy rollouts (31,014 total evaluated episodes including recipe progressions, expert replays, and symbolic planner checks) across 3-seed RLBench PerAct-18 ($N=1,350$ episodes per architecture), CALVIN Splits ABC$\to$D and D$\to$D (16,600 closed-loop chains), and all eight Seen/Unseen Goal-only (\texttt{g}) and Step-by-Step (\texttt{s}) arms of ALFRED (6,564 episodes), establishing statistically verified advantages over capacity-matched flat and RT-1 baselines under constrained single-GPU compute.
+    \item \textbf{Diagnostic Mechanistic Findings:} We quantify (a) a $+36.9\%$ to $+40.4\%$ closed-loop chaining gain on CALVIN Split D from zero-retraining termination-gate calibration (closing 50.8\% of the gap to the oracle-subgoal ceiling), (b) a catastrophic collapse in $\ge 2$-stage chaining (from 27.4\% to 2.0\%) upon ablating the planner's explicit memory buffer, and (c) the \emph{Natural Language Step Parity} phenomenon on ALFRED, where step-by-step human text yields only $+0.15$ percentage points (pp) offline accuracy gain for a monolithic policy at 40,000 steps versus $+18.56$ pp exact-plan gain when routed through the modular planner.
+    \item \textbf{Transparent Reproducibility and Forensic Verification:} All source code, hyperparameter configurations, training logs, and 31,014 raw rollout records are released openly together with an automated CPU-only audit suite that independently re-derives every table entry and statistical test in under 30 seconds without requiring GPUs or physics simulators.
+\end{enumerate}
+
+\section{Related Work}\label{sec:related}
+
+\subsection{Monolithic Visuomotor and Vision--Language--Action Policies}\label{subsec:rw_vla}
+
+Early deep visuomotor control demonstrated end-to-end mappings from raw camera observations to joint torques or Cartesian velocities via behavioral cloning and guided policy search~\cite{levine2016endtoend,zhang2018deep}. Subsequent scaling with transformer architectures unified multimodal perception and language conditioning in generalist policies. RT-1~\cite{brohan2023rt1} combined a FiLM-conditioned EfficientNet backbone with a TokenLearner transformer to predict 256-bin discretized 7-DoF actions, while RT-2~\cite{brohan2023rt2} co-fine-tuned large vision--language models to emit robot actions directly as text tokens. Open-source successors such as OpenVLA~\cite{kim2024openvla} and Octo~\cite{octo2024} expanded cross-embodiment transfer across large demonstration corpora.
+
+In 3D tabletop manipulation, voxelized and multi-view transformer architectures including PerAct~\cite{shridhar2022peract}, RVT-2~\cite{goyal2024rvt2}, and 3D Diffuser Actor~\cite{ke2024diffuser3d} achieved strong keyframe accuracy on RLBench~\cite{james2020rlbench} by exploiting explicit 3D spatial structure. Similarly, on CALVIN~\cite{mees2022calvin}, play-pretrained policies such as HULC~\cite{mees2022hulc}, Multimodal Diffusion Transformer (MDT)~\cite{reuss2024mdt}, and video-pretrained GR-1~\cite{wu2024gr1} established high multi-subgoal chaining ceilings by leveraging millions of unannotated play transitions. However, these monolithic systems either operate at large pretraining scale or receive externally segmented single-subtask instructions at test time; when confronted with unsegmented compound multi-stage goals under limited labeled demonstrations, feedforward policies lack explicit mechanisms to isolate active subgoals and track completion state.
+
+\subsection{Hierarchical Control, Language Planners, and Separation of Concerns}\label{subsec:rw_hier}
+
+Temporal abstraction in sequential decision-making has a long foundation in hierarchical reinforcement learning, including the options framework~\cite{sutton1999between}, option-critic architectures~\cite{bacon2017option}, and feudal networks~\cite{vezhnevets2017feudal}. Despite strong theoretical appeal, discovering semantically meaningful subgoals directly from high-dimensional RGB streams remained sample-inefficient.
+
+The advent of pretrained language and vision--language models revitalized hierarchical embodied control by casting natural language subgoals as an interpretable interface between strategic planning and motor execution. SayCan~\cite{ahn2022saycan}, Inner Monologue~\cite{huang2022inner}, Code as Policies~\cite{liang2023code}, and PaLM-E~\cite{driess2023palme} coupled large language planners with affordance scoring or scripted skill libraries. More recently, end-to-end hierarchical VLA architectures have emerged: RT-H~\cite{belkhale2024rth} introduced intermediate language-motion hierarchies to enable data sharing and corrective feedback; Hi Robot~\cite{shi2025hirobot} paired a deliberate VLM reasoning layer with a reactive low-level policy for open-ended instruction following; CoT-VLA~\cite{zhao2025cotvla} inserted visual subgoal generation as chain-of-thought reasoning; and VLA-OS~\cite{chi2025vlaos} systematically surveyed planning paradigms in VLA models, building on structured planning tokens for language model reasoning~\cite{wang2023planningtokens}.
+
+Parallel investigations within autonomous intelligent systems reinforce the same principle of architectural separation of concerns. Wang et al.~\cite{wang2021hierarchical} demonstrated hierarchical finite-state decomposition for complex autonomous driving decisions; Morgado et al.~\cite{morgado2025evaluating} contrasted end-to-end reinforcement learning against modular driving pipelines in simulation and noted persistent scalability limits of purely monolithic control; Xu et al.~\cite{xu2025chatmpc} decoupled natural language intent parsing (Sentence-BERT) from low-level Model Predictive Control optimization in ChatMPC; and Schall~\cite{schall2026safe} showed in industrial process automation that confining LLM inference to an advisory reasoning layer separated from deterministic verification and execution layers mitigates hallucination risks. Our study brings an analogous controlled, diagnostic perspective to embodied VLA manipulation, isolating the exact contributions of subgoal decomposition, explicit execution memory, and calibrated termination gating under matched low-level policy capacity.
+
+\subsection{Long-Horizon Embodied Benchmarks}\label{subsec:rw_bench}
+
+Evaluating long-horizon reasoning requires benchmarks spanning distinct kinematics, observation spaces, and task horizons. RLBench~\cite{james2020rlbench} provides 3D multi-view tabletop manipulation tasks with keyframe motion planning; CALVIN~\cite{mees2022calvin} tests continuous 7-DoF chaining of up to five sequential subtasks across unseen environments; and ALFRED~\cite{shridhar2020alfred} evaluates egocentric navigation and object state transitions inside AI2-THOR~\cite{kolve2017ai2thor}, where modular semantic-mapping methods such as FILM~\cite{min2022film} and HLSM~\cite{blukis2022hlsm} historically outperformed monolithic sequence-to-sequence baselines. Evaluating a single hierarchical VLA framework across all three benchmarks enables cross-domain verification of both semantic planning gains and physical execution bottlenecks.
+
+\section{Methodology}\label{sec:method}
+
+\subsection{Problem Formulation}\label{subsec:formulation}
+
+Consider an embodied robotic agent operating in a partially observable environment governed by visual observations $\mathcal{O}_t$, optional proprioceptive state $\mathbf{q}_t$, and a high-level natural language instruction $\mathcal{I}$ describing a multi-stage task composed of $K$ latent sequential subtasks. A monolithic VLA policy directly approximates the conditional action distribution:
+\begin{equation}\label{eq:mono}
+    \mathbf{a}_t \sim \pi_{\text{mono}}(\mathbf{a}_t \mid \mathcal{I}, \mathcal{O}_t, \mathbf{q}_t).
+\end{equation}
+When $\mathcal{I}$ spans multiple sequential stages, $\pi_{\text{mono}}$ must implicitly infer task progress from the instantaneous observation $\mathcal{O}_t$ alone. In non-Markovian or visually subtle stages (such as pressing a button, verifying a completed toggle, or navigating between identical rooms), $\mathcal{O}_t$ does not uniquely determine which clause of $\mathcal{I}$ is currently active.
+
+To resolve this ambiguity, we factorize the long-horizon control policy into a two-level temporal hierarchy comprising a high-level multimodal semantic planner $\pi_{\text{plan}}$ and a low-level closed-loop visuomotor executor $\pi_{\text{exec}}$:
+\begin{equation}\label{eq:hier}
+    \pi_{\text{hier}}(\mathbf{a}_t \mid \mathcal{I}, \mathcal{O}_t, \mathbf{q}_t, \mathcal{M}_t)
+    = \sum_{s_k \in \mathcal{S}}
+    \underbrace{\pi_{\text{exec}}(\mathbf{a}_t, \mathbf{M}_t, p_t^{\text{done}} \mid s_k, \mathcal{O}_t, \mathbf{q}_t)}_{\text{Low-Level Affordance Control}}
+    \cdot
+    \underbrace{\pi_{\text{plan}}(s_k \mid \mathcal{I}, \mathcal{O}_t, \mathcal{M}_t)}_{\text{High-Level Semantic Planning}},
+\end{equation}
+where $s_k$ denotes the active atomic subgoal directive and $\mathcal{M}_t = [s_1, s_2, \dots, s_{k-1}]$ is an explicit execution memory buffer recording all subgoals verified as completed prior to timestep $t$. Figure~\ref{fig:arch} illustrates the complete two-tier architecture and inter-tier communication loop.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_architecture.pdf}
+\caption{Overview of the modular Hierarchical Planner--Executor VLA architecture. \textbf{Tier 1} ($\pi_{\text{plan}}$) combines a fine-tuned Flan-T5-base encoder--decoder with $N_{\text{vis}}=17$ projected visual prefix tokens from a frozen DINOv2 ViT-S/14 encoder and an explicit completed-subgoal memory buffer $\mathcal{M}_t$, emitting structured plans delimited by \texttt{[PLAN]} and \texttt{[END]} tokens. \textbf{Tier 2} ($\pi_{\text{exec}}$) conditions solely on the isolated active subgoal $s_k$ via a frozen MiniLM-L6-v2 encoder and a 4-layer bidirectional multimodal fusion transformer, outputting benchmark-specific actions, spatial affordance masks (ALFRED), and a subtask completion probability $p_t^{\text{done}}$ filtered by a calibrated temporal termination gate.}\label{fig:arch}
+\end{figure}
+
+\subsection{High-Level Multimodal Semantic Planner}\label{subsec:planner}
+
+The semantic planner $\pi_{\text{plan}}$ maps the compound task instruction $\mathcal{I}$, current visual observation $\mathcal{O}_t$, and completed-subgoal memory $\mathcal{M}_t$ to an ordered sequence of remaining subgoals $[s_k, s_{k+1}, \dots, s_K]$. We instantiate $\pi_{\text{plan}}$ using Flan-T5-base~\cite{chung2024flant5} (248M parameters). To inject scene-level visual grounding while keeping single-GPU training tractable, we extract spatial patch embeddings from a frozen DINOv2 ViT-S/14 encoder~\cite{oquab2024dinov2} ($d_{\text{vis}} = 384$) and map them through a trainable linear projection layer into $N_{\text{vis}} = 17$ continuous visual prefix embeddings $\mathbf{v}_{\text{scene}} \in \mathbb{R}^{17 \times d_{\text{T5}}}$.
+
+The encoder receives the concatenated multimodal sequence:
+\begin{equation}\label{eq:planner_in}
+    \mathbf{x}_{\text{enc}} = \left[\mathbf{v}_{\text{scene}} \,;\, \mathtt{instruction:}\ \mathcal{I} \,;\, \mathtt{completed:}\ \mathcal{M}_t \,;\, \mathtt{plan:}\right],
+\end{equation}
+and the autoregressive decoder is trained via teacher-forced cross-entropy loss to generate the structured target string:
+\begin{equation}\label{eq:planner_out}
+    \mathbf{y}_{\text{tgt}} = \mathtt{[PLAN]}\ s_k\ \mathtt{[PLAN]}\ s_{k+1}\ \dots\ \mathtt{[PLAN]}\ s_K\ \mathtt{[END]}.
+\end{equation}
+During closed-loop deployment, deterministic parsing extracts the first subgoal $s_k$ following the leading $\mathtt{[PLAN]}$ token and dispatches it to the executor. Structured delimiter tokens prevent ambiguity when natural language subgoals contain internal commas or conjunctions, and we directly ablate $\mathcal{M}_t$, $\mathbf{v}_{\text{scene}}$, and $\mathtt{[PLAN]}/\mathtt{[END]}$ delimiters in Section~\ref{subsec:res_calvin}.
+
+\subsection{Low-Level Closed-Loop Visuomotor Executor}\label{subsec:executor}
+
+The executor $\pi_{\text{exec}}$ operates at every control step $t$, conditioned exclusively on the active subgoal $s_k$, visual observation $\mathcal{O}_t$, and (where available) robot proprioception $\mathbf{q}_t$. Restricting language input to $s_k$ prevents distal clauses of $\mathcal{I}$ from competing for spatial attention capacity.
+
+\textbf{Multimodal Backbone:} Visual observations are encoded via DINOv2 ViT-S/14~\cite{oquab2024dinov2} with the first 8 of 12 transformer blocks frozen and the top 4 blocks fine-tuned at a $10\times$ lower learning rate ($3 \times 10^{-5}$ vs. $3 \times 10^{-4}$). The active subgoal $s_k$ is encoded using a frozen MiniLM-L6-v2 text encoder~\cite{wang2020minilm}. Visual tokens $\mathbf{E}_{\text{vis}}$, language tokens $\mathbf{E}_{\text{lang}}$, and projected proprioception tokens are concatenated and fused through a 4-layer bidirectional Transformer encoder ($d_{\text{model}}=384$, 6 attention heads, dropout 0.1).
+
+\textbf{Benchmark-Specific Output Heads:} The fused representation feeds three lightweight task heads adapted to each simulator's native action space:
+\begin{enumerate}
+    \item \emph{CALVIN Continuous Control:} An action-chunking regression head predicts a $C=10$ step chunk of 7-DoF relative end-effector displacements and binary gripper commands $\mathbf{a}_{t:t+C-1} \in \mathbb{R}^{10 \times 7}$ from $224\times 224$ static RGB ($8\times 8$ pooled grid), $112\times 112$ gripper RGB ($4\times 4$ pooled grid), and 15-dimensional proprioception, paired with a binary subtask completion head $p_t^{\text{done}} \in [0, 1]$.
+    \item \emph{RLBench 3D Keyframe Control (Recipe \texttt{r4}):} Front RGB-D observations ($224\times 224$, $16\times 16$ patch grid augmented with per-patch world-frame XYZ coordinates from depth unprojection), wrist RGB ($112\times 112$, $4\times 4$ grid), and 8-dimensional proprioception feed patch-conditioned heads predicting 3D target translation (discrete patch + continuous sub-patch offset + depth relative to patch center, decoded within workspace bounds), discretized Euler rotation bins, gripper open/close, and collision-avoidance flag.
+    \item \emph{ALFRED Discrete Embodied Control:} Egocentric $224\times 224$ RGB observations feed a 12-way discrete action classification head, a spatial interaction affordance head emitting a $16\times 16$ probability grid $\mathbf{M}_t \in [0,1]^{16\times 16}$ (unprojected to simulator interaction masks), and a binary termination head $p_t^{\text{done}}$.
+\end{enumerate}
+
+\subsection{Closed-Loop Interaction and Calibrated Termination Gating}\label{subsec:loop}
+
+A central failure mode in learned hierarchical policies is \emph{premature subtask switching}: if the executor's binary termination classifier fires transiently before a physical grasp, slide, or drawer pull completes, the planner advances $\mathcal{M}_t$ prematurely and subsequent subgoals fail from an invalid physical state. Rather than retraining the executor, we decouple termination detection from state transition via a three-parameter temporal hysteresis gate parameterized by probability threshold $\tau_{\text{done}}$, consecutive-step patience $P_{\text{done}}$, and minimum execution guard $t_{\min}$ (Algorithm~\ref{alg:loop}).
+
+\begin{algorithm}[t]
+\caption{Closed-Loop Hierarchical Planner--Executor Rollout with Calibrated Termination Gate}\label{alg:loop}
+\begin{algorithmic}[1]
+\Require Compound instruction $\mathcal{I}$; planner $\pi_{\text{plan}}$; executor $\pi_{\text{exec}}$; gate parameters $(\tau_{\text{done}}, P_{\text{done}}, t_{\min})$; per-subgoal timeout $T_{\text{sub}}$; horizon limit $T_{\max}$.
+\State Initialize completed-subgoal memory $\mathcal{M}_0 \gets [\ ]$, global step $t \gets 0$, observe $\mathcal{O}_0$.
+\While{$t < T_{\max}$}
+    \State Query planner: $\hat{\mathcal{S}} = [s_k, \dots, s_K] \gets \pi_{\text{plan}}(\mathcal{I}, \mathcal{O}_t, \mathcal{M}_t)$.
+    \If{$\hat{\mathcal{S}}$ is empty or $\mathtt{[END]}$ emitted}
+        \State \textbf{break} \Comment{Planner declares task complete}
+    \EndIf
+    \State Set active subgoal $s_{\text{act}} \gets s_k$, local step $\ell \gets 0$, consecutive done counter $c \gets 0$.
+    \While{$\ell < T_{\text{sub}}$ and $t < T_{\max}$}
+        \State $(\mathbf{a}_t, \mathbf{M}_t, p_t^{\text{done}}) \gets \pi_{\text{exec}}(s_{\text{act}}, \mathcal{O}_t, \mathbf{q}_t)$.
+        \State Execute $(\mathbf{a}_t, \mathbf{M}_t)$ in environment; observe $\mathcal{O}_{t+1}, \mathbf{q}_{t+1}$; $t \gets t+1$, $\ell \gets \ell+1$.
+        \If{$\ell \ge t_{\min}$ and $p_t^{\text{done}} > \tau_{\text{done}}$}
+            \State $c \gets c + 1$
+        \Else
+            \State $c \gets 0$
+        \EndIf
+        \If{$c \ge P_{\text{done}}$}
+            \State \textbf{break} \Comment{Calibrated termination gate triggered}
+        \EndIf
+    \EndWhile
+    \State Append $s_{\text{act}}$ to memory buffer: $\mathcal{M}_t \gets \mathcal{M}_t \oplus [s_{\text{act}}]$.
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+Under CALVIN default gating ($\tau_{\text{done}}=0.50$, $P_{\text{done}}=2$, $t_{\min}=10$), transient high-confidence spikes frequently triggered handoff around median step 41 before object displacement finished. Raising the gate to $\tau_{\text{done}}=0.85$, $P_{\text{done}}=5$, and $t_{\min}=25$ enforces sustained completion evidence without altering any model weights.
+
+\subsection{Implementation Details and Compute Discipline}\label{subsec:impl}
+
+All models were trained on a single NVIDIA L4 GPU (24~GB VRAM) using AdamW with linear warmup and cosine learning-rate decay. Table~\ref{tab:hyperparams} summarizes the exact architectural and optimization configurations extracted directly from the archived run configurations across all three benchmarks. Crucially, every Flat baseline shares the identical vision encoder, text encoder, fusion trunk width/depth, batch size, learning rate schedule, and step count as its paired Hierarchical executor.
+
+\begin{table}[t]
+\caption{Exact model architecture and optimization hyperparameters across all three benchmarks (verified against archived \texttt{config.json} files in \texttt{runs/}).}\label{tab:hyperparams}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llll}
+\toprule
+\textbf{Component / Setting} & \textbf{RLBench (PerAct-18 r4)} & \textbf{CALVIN (ABC \& D)} & \textbf{ALFRED (g \& s)} \\
+\midrule
+Planner backbone & Flan-T5-base (248M) & Flan-T5-base (248M) & Flan-T5-base (248M) \\
+Planner visual prefix & 17 DINOv2 ViT-S tokens & 17 DINOv2 ViT-S tokens & 17 DINOv2 ViT-S tokens \\
+Planner training & 3 epochs (3,786 steps) & 3 epochs (3,453 steps, D) & 3 epochs (14,379 steps) \\
+Planner lr / vis lr & $5\times 10^{-4}$ / $1\times 10^{-3}$ & $5\times 10^{-4}$ / $1\times 10^{-3}$ & $5\times 10^{-4}$ / $1\times 10^{-3}$ \\
+Executor vision & DINOv2 ViT-S (8/12 frozen) & DINOv2 ViT-S (8/12 frozen) & DINOv2 ViT-S (8/12 frozen) \\
+Executor text & MiniLM-L6-v2 (frozen) & MiniLM-L6-v2 (frozen) & MiniLM-L6-v2 (frozen) \\
+Fusion trunk & 4 layers, $d=384$, 6 heads & 4 layers, $d=384$, 6 heads & 4 layers, $d=384$, 6 heads \\
+Executor inputs & Front $224^2$ + XYZ, Wrist $112^2$ & Static $224^2$, Gripper $112^2$ & Ego RGB $224^2$ ($16^2$ mask) \\
+Executor steps / batch & 20,000 / 32 & 60k (ABC) / 40k (D) / 16$\times$4 & 40,000 / 64 \\
+Executor lr / ViT lr & $3\times 10^{-4}$ / $3\times 10^{-5}$ & $3\times 10^{-4}$ / $3\times 10^{-5}$ & $3\times 10^{-4}$ / $3\times 10^{-5}$ \\
+Random seeds evaluated & 3 seeds ($s_0, s_1, s_2$) & 1 seed ($s_0$) & 1 seed ($s_0$) \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\section{Experimental Setup}\label{sec:exp}
+
+\subsection{Simulation Benchmarks and Protocols}\label{subsec:benchmarks}
+
+\textbf{RLBench PerAct-18 (CoppeliaSim / PyRep):} We evaluate on the standardized 18-task tabletop manipulation suite of Shridhar et al.~\cite{shridhar2022peract} (25 test episodes per task, 450 episodes per seed). To quantify seed variance rigorously, both the Hierarchical pipeline (planner + subgoal executor) and the capacity-matched Flat baseline were trained and evaluated across three independent random seeds ($s_0, s_1, s_2$; $N=1,350$ closed-loop episodes per architecture under Recipe~\texttt{r4}), supplemented by recipe progression runs (\texttt{r1}--\texttt{r3}, 2,700 episodes) and a 450-episode CoppeliaSim expert keyframe replay oracle.
+
+\textbf{CALVIN Splits ABC$\to$D and D$\to$D (PyBullet):} We evaluate 5-subtask sequential manipulation across 34 tabletop skills using only the language-annotated demonstration windows ($\sim$34k annotated windows, excluding the 2.4M unannotated play frames used by play-pretrained models). Two evaluation protocols are tested over 1,000 closed-loop chains per primary arm (plus 200 chains per planner ablation, totaling 16,600 chains):
+\begin{itemize}
+    \item \emph{Protocol P1 (Environment-Segmented Subtasks):} The simulator releases one atomic subtask instruction at a time upon ground-truth completion.
+    \item \emph{Protocol P2 (Unsegmented Compound Instructions):} The agent receives a single concatenated 5-subtask sentence at $t=0$ with zero intermediate environment cues, requiring the policy itself to parse, sequence, and terminate each stage.
+\end{itemize}
+
+\textbf{ALFRED (AI2-THOR 2.1.0):} Using 332k re-rendered trajectory frames from the official ALFRED dataset~\cite{shridhar2020alfred}, we train the PDDL-conditioned Subgoal Executor (\texttt{executor\_s0}), Flat Goal baseline (\texttt{flat\_g\_s0}), and Flat Step baseline (\texttt{flat\_s\_s0}) to full Step 40,000 convergence, alongside Goal-only (\texttt{planner\_g\_s0}) and Step-by-Step (\texttt{planner\_s\_s0}) planners (3 epochs, Step 14,379). We evaluate 100\% of the official Valid Seen (820 episodes) and Valid Unseen (821 episodes) splits across both Goal-only (\texttt{g}) and Step-by-Step (\texttt{s}) language tracks (8 closed-loop arms, 6,564 completed episodes).
+
+\subsection{Baselines and Statistical Methodology}\label{subsec:baselines}
+
+Across all benchmarks, we benchmark against capacity-matched monolithic baselines: \textbf{Flat Goal (\texttt{flat\_g})} (identical executor conditioned on the full compound goal), \textbf{Flat Step (\texttt{flat\_s})} (conditioned on concatenated human step-by-step instructions on ALFRED), a direct reimplementation of \textbf{RT-1}~\cite{brohan2023rt1} (FiLM-EfficientNet-B3 + TokenLearner + 256-bin actions on CALVIN), \textbf{Executor Raw} (subgoal executor given oracle subtask prompts on CALVIN P1 to measure the upper bound of low-level motor skill), and \textbf{Expert Keyframe Oracle} (CoppeliaSim open-loop keyframe replay on RLBench).
+
+To ensure statistical transparency, we explicitly distinguish cross-seed standard deviations (reported on 3-seed RLBench with pooled two-proportion $z$-tests, 95\% Wilson confidence intervals, and paired $t$-tests across seeds) from single-seed bootstrap 95\% confidence interval half-widths (reported on CALVIN $s_0$ over $N=1,000$ or $N=200$ chains). On ALFRED, we report both binary Task Success Rate (SR) and Micro-averaged Goal-Condition Success Rate (GC-SR, computed over $N=2,109$ seen and $N=2,120$ unseen goal conditions).
+
+\section{Results and Mechanistic Analysis}\label{sec:results}
+
+\subsection{RLBench PerAct-18 Multi-Seed Evaluation (RQ1)}\label{subsec:res_rlbench}
+
+Table~\ref{tab:rlbench} and Figure~\ref{fig:rlbench} summarize RLBench PerAct-18 Recipe~\texttt{r4} performance across three independent seeds ($s_0, s_1, s_2$). On held-out validation, the semantic planner reaches $99.61\% \pm 0.34\%$ exact-plan match ($s_0$: 99.41\%, $s_1$: 100.00\%, $s_2$: 99.41\%), and the subgoal-conditioned executor outperforms the flat policy on both spatial patch localization ($72.27\% \pm 1.34\%$ vs. $70.74\% \pm 0.82\%$) and 3D rotation-bin accuracy ($27.44\% \pm 1.92\%$ vs. $25.91\% \pm 1.62\%$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_rlbench_performance.png}
+\caption{RLBench PerAct-18 Recipe \texttt{r4} per-task 3-seed mean $\pm$ SD success rates across 18 manipulation tasks ($N=1,350$ episodes per architecture across seeds $s_0, s_1, s_2$; 25 episodes per task per seed) compared against the CoppeliaSim Expert Keyframe Oracle (88.22\% 18-task mean; 93.41\% excluding the open-loop \texttt{close\_jar} threading artifact).}\label{fig:rlbench}
+\end{figure}
+
+\begin{table}[t]
+\caption{RLBench PerAct-18 evaluation (Recipe \texttt{r4} across 3 independent random seeds $s_0, s_1, s_2$, $N=1,350$ episodes/architecture) versus CoppeliaSim Expert Oracle. Per-task rows report Seed $s_0$ ($N=25$/task) and 3-seed means $\pm$ SD ($N=75$/task).}\label{tab:rlbench}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccccc}
+\toprule
+\textbf{Task Name} & \textbf{Oracle} & \textbf{Flat ($s_0$)} & \textbf{Hier. ($s_0$)} & \textbf{3-Seed Flat} & \textbf{3-Seed Hier. (Ours)} \\
+\midrule
+close jar\footnotemark[1]         &   0.0\% &  0.0\% & \textbf{28.0\%} &  6.7\% $\pm$ 6.1\% & \textbf{25.3\% $\pm$ 8.3\%} \\
+insert onto square peg            & 100.0\% &  0.0\% &  0.0\% &  0.0\% $\pm$ 0.0\% &  0.0\% $\pm$ 0.0\% \\
+light bulb in                     &  96.0\% &  0.0\% &  \textbf{8.0\%} &  2.7\% $\pm$ 2.3\% &  2.7\% $\pm$ 4.6\% \\
+meat off grill                    & 100.0\% &  4.0\% & \textbf{20.0\%} &  8.0\% $\pm$ 4.0\% & \textbf{20.0\% $\pm$ 4.0\%} \\
+open drawer                       &  96.0\% &  8.0\% &  4.0\% &  5.3\% $\pm$ 2.3\% &  1.3\% $\pm$ 2.3\% \\
+place cups                        &  60.0\% &  0.0\% &  0.0\% &  0.0\% $\pm$ 0.0\% &  \textbf{1.3\% $\pm$ 2.3\%} \\
+place shape in shape sorter       &  72.0\% &  8.0\% &  4.0\% &  4.0\% $\pm$ 4.0\% &  2.7\% $\pm$ 2.3\% \\
+place wine at rack location       &  96.0\% & 40.0\% & 20.0\% & 22.7\% $\pm$ 18.0\% & 18.7\% $\pm$ 2.3\% \\
+push buttons                      & 100.0\% & 52.0\% & 48.0\% & 54.7\% $\pm$ 2.3\% & \textbf{61.3\% $\pm$ 12.2\%} \\
+put groceries in cupboard         &  88.0\% &  4.0\% &  0.0\% &  2.7\% $\pm$ 2.3\% &  1.3\% $\pm$ 2.3\% \\
+put item in drawer                & 100.0\% &  0.0\% &  0.0\% &  0.0\% $\pm$ 0.0\% &  0.0\% $\pm$ 0.0\% \\
+put money in safe                 & 100.0\% & 12.0\% &  8.0\% &  6.7\% $\pm$ 4.6\% &  \textbf{9.3\% $\pm$ 6.1\%} \\
+reach and drag                    & 100.0\% & 20.0\% & \textbf{28.0\%} & 20.0\% $\pm$ 4.0\% & 20.0\% $\pm$ 8.0\% \\
+slide block to color target       & 100.0\% & 48.0\% & 48.0\% & 46.7\% $\pm$ 2.3\% & \textbf{53.3\% $\pm$ 4.6\%} \\
+stack blocks                      &  84.0\% &  0.0\% &  0.0\% &  0.0\% $\pm$ 0.0\% &  0.0\% $\pm$ 0.0\% \\
+stack cups                        &  84.0\% &  0.0\% &  0.0\% &  0.0\% $\pm$ 0.0\% &  0.0\% $\pm$ 0.0\% \\
+sweep to dustpan of size          & 100.0\% &  0.0\% &  0.0\% &  2.7\% $\pm$ 2.3\% &  \textbf{6.7\% $\pm$ 6.1\%} \\
+turn tap                          &  96.0\% & 40.0\% & \textbf{72.0\%} & 50.7\% $\pm$ 10.1\% & \textbf{80.0\% $\pm$ 8.0\%} \\
+\midrule
+Seed $s_0$ Macro (450 eps)        & 88.22\% & 13.11\% & \textbf{16.00\%} & \multicolumn{2}{c}{$\Delta = +2.89$ pp ($z=1.23, p=0.22$)} \\
+Seed $s_1$ Macro (450 eps)        & ---     & 14.89\% & \textbf{17.56\%} & \multicolumn{2}{c}{$\Delta = +2.67$ pp ($+17.93\%$ rel.)} \\
+Seed $s_2$ Macro (450 eps)        & ---     & 12.44\% & \textbf{18.44\%} & \multicolumn{2}{c}{$\Delta = +6.00$ pp ($+48.23\%$ rel.)} \\
+\midrule
+\textbf{3-Seed Aggregate ($N=1,350$)} & \textbf{88.22\%} & \multicolumn{2}{c}{182/1,350 vs. \textbf{234/1,350}} & 13.48\% $\pm$ 1.27\% & \textbf{17.33\% $\pm$ 1.24\%} \\
+\botrule
+\end{tabular*}
+\footnotetext{Pooled 3-seed two-proportion test: $z = 2.772, p = 0.0056$ ($+3.85 \pm 1.86$ pp, $+28.59\%$ relative); paired $t$-test across seed means: $t = 3.58$, one-sided $p = 0.035$, two-sided $p = 0.070$.}
+\footnotetext[1]{Open-loop keyframe replay failed all 25 episodes (0.0\%) on \texttt{close\_jar} because linear waypoint interpolation fails continuous helical lid-threading physics in CoppeliaSim; excluding this artifact gives an expert oracle mean of 93.41\% (397/425). Closed-loop hierarchical replanning achieves $25.3\% \pm 8.3\%$ across 3 seeds.}
+\end{table}
+
+Crucially, while a single 450-episode seed ($s_0$: 16.00\% vs. 13.11\%, $+2.89$ pp) is underpowered on its own (overlapping 95\% Wilson intervals $[12.90\%, 19.67\%]$ vs. $[10.30\%, 16.54\%]$, $z = 1.23, p = 0.22$), replicating the full training and rollout pipeline across three random seeds confirms a positive margin on every seed ($+2.89$, $+2.67$, and $+6.00$ pp), yielding a 3-seed macro mean of \textbf{17.33\% $\pm$ 1.24\% (234/1,350)} versus \textbf{13.48\% $\pm$ 1.27\% (182/1,350)} for Flat ($+3.85 \pm 1.86$ pp, $+28.59\%$ relative; pooled $z = 2.772, p = 0.0056$).
+
+Disaggregating by task structure reveals a clear behavioral trade-off: gains concentrate on multi-stage sequential manipulation tasks such as \texttt{turn\_tap} ($80.0\% \pm 8.0\%$ vs. $50.7\% \pm 10.1\%$, $+29.3$ pp), \texttt{close\_jar} ($25.3\% \pm 8.3\%$ vs. $6.7\% \pm 6.1\%$, $+18.7$ pp), and \texttt{meat\_off\_grill} ($20.0\% \pm 4.0\%$ vs. $8.0\% \pm 4.0\%$, $+12.0$ pp). On Seed $s_0$, the five sequential tasks show a $+18.4$ pp advantage (31.2\% [39/125] vs. 12.8\% [16/125], $z=3.51, p=0.00045$), whereas on the remaining 13 tasks Flat leads slightly (13.23\% vs. 10.15\%, $-3.08$ pp), and precision-insertion tasks (\texttt{insert\_onto\_square\_peg}, \texttt{stack\_blocks}, \texttt{stack\_cups}) remain at 0\% for both lightweight architectures due to single-view 3D geometric precision limits.
+
+\subsection{CALVIN Chaining, Gate Calibration, and Planner Ablations (RQ1, RQ2, RQ3)}\label{subsec:res_calvin}
+
+Table~\ref{tab:calvin} and Figure~\ref{fig:calvin} present the 16,600 closed-loop CALVIN chains across Splits ABC$\to$D and D$\to$D. Under Protocol~P2 (compound 5-stage instructions with zero environmental stage cues), monolithic policies collapse immediately after the first subtask:
+\begin{itemize}
+    \item \textbf{Split ABC$\to$D (P2):} Flat completes only 0.117 mean subgoals (0.8\% reaching $\ge 2$, 0.0\% reaching $\ge 3$) and RT-1 completes 0.127 mean subgoals. The Hierarchical model achieves \textbf{0.789 $\pm$ 0.070} mean subgoals---\textbf{$6.74\times$ over Flat} and \textbf{$6.21\times$ over RT-1} ($p \ll 10^{-15}$), with a \textbf{$24.1\times$ higher rate at $\ge 2$ subgoals} (19.3\% vs. 0.8\%) and 14 full 5/5 chains. Under Protocol~P1 on Split ABC, Hierarchical also completes subtasks $2.1\times$ faster than Flat (73.4 vs. 154.6 mean steps).
+    \item \textbf{Split D$\to$D and Termination-Gate Calibration (RQ2):} With the default gate ($\tau_{\text{done}}=0.50$, $P_{\text{done}}=2$, $t_{\min}=10$), Hierarchical achieves 1.148 mean subgoals under P2 ($9.18\times$ over Flat's 0.125) and 1.070 under P1 (below the 1.920 oracle-subgoal Executor Raw ceiling). Inspecting episode logs confirmed premature $\mathtt{done}$ firing before physical manipulation completed. Calibrating the gate ($\tau_{\text{done}}=0.85$, $P_{\text{done}}=5$, $t_{\min}=25$, zero weight retraining) lifts Split D P2 performance by \textbf{+36.9\% to 1.572 $\pm$ 0.093 mean subgoals} (\textbf{$12.58\times$ over Flat}, \textbf{$68.7\times$ at $\ge 2$} [41.2\% vs. 0.6\%], and \textbf{70 full 5/5 chains} vs. 33 default and 0 Flat/RT-1) and lifts P1 performance by \textbf{+40.4\% to 1.502 $\pm$ 0.092}, closing \textbf{50.8\% of the gap} to the 1.920 oracle-subgoal ceiling.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_calvin_p2_chaining.png}
+\caption{CALVIN Protocol P2 cumulative multi-subgoal chaining curves under compound instructions without subtask boundary cues ($N=1,000$ chains per main arm; $N=200$ chains for planner ablations, seed $s_0$). (a)~Split ABC$\to$D: Hierarchical achieves a $24.1\times$ advantage over Flat at $\ge 2$ subgoals. (b)~Split D$\to$D: termination-gate calibration lifts mean chain length from 1.148 to 1.572 ($68.7\times$ over Flat at $\ge 2$, 70 full 5/5 chains), whereas removing the completed-subgoal memory buffer ($-$Memory) collapses $\ge 2$ chaining to 2.0\%.}\label{fig:calvin}
+\end{figure}
+
+\begin{table}[t]
+\caption{CALVIN closed-loop evaluation across Protocols P1 and P2 ($N=1,000$ chains per primary arm; $N=200$ chains per planner ablation, seed $s_0$).}\label{tab:calvin}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc}
+\toprule
+\textbf{Model / Protocol} & \textbf{Mean Subgoals} & $\ge 1$ & $\ge 2$ & $\ge 3$ & $\ge 4$ & $5/5$ \\
+\midrule
+\multicolumn{7}{l}{\emph{Split ABC$\to$D --- Protocol P2 (Compound Instructions, No Stage Cues)}} \\
+Hierarchical (Default Gate) & \textbf{0.789 $\pm$ 0.070}\footnotemark[1] & \textbf{46.0\%} & \textbf{19.3\%} & \textbf{8.4\%} & \textbf{3.8\%} & \textbf{1.4\%} (14) \\
+Flat Baseline               & 0.117 $\pm$ 0.022\footnotemark[1] & 10.9\% &  0.8\% & 0.0\% & 0.0\% & 0.0\% \\
+RT-1 Baseline               & 0.127 $\pm$ 0.025\footnotemark[1] & 11.0\% &  1.4\% & 0.1\% & 0.1\% & 0.1\% \\
+\midrule
+\multicolumn{7}{l}{\emph{Split ABC$\to$D --- Protocol P1 (Environment-Segmented Subtasks)}} \\
+Hierarchical (Default Gate) & 0.652 & 39.7\% & \textbf{16.3\%} & \textbf{5.9\%} & \textbf{2.7\%} & \textbf{0.6\%} \\
+Flat Baseline               & 0.645 & \textbf{43.7\%} & 14.2\% & 4.3\% & 1.7\% & 0.6\% \\
+RT-1 Baseline               & 0.286 & 25.1\% &  2.9\% & 0.5\% & 0.1\% & 0.0\% \\
+Executor Raw (Oracle Subgoals) & 1.048 & 57.1\% & 27.5\% & 12.9\% & 5.2\% & 2.1\% \\
+\midrule
+\multicolumn{7}{l}{\emph{Split D$\to$D --- Protocol P2 (Compound Instructions \& Planner Ablations)}} \\
+\textbf{Hierarchical (Calibrated Gate)} & \textbf{1.572 $\pm$ 0.093}\footnotemark[1] & \textbf{71.5\%} & \textbf{41.2\%} & \textbf{23.7\%} & \textbf{13.8\%} & \textbf{7.0\%} (70) \\
+Hierarchical (Default Gate) & 1.148 $\pm$ 0.080\footnotemark[1] & 62.3\% & 27.4\% & 14.2\% & 7.6\% & 3.3\% (33) \\
+Hierarchical ($-$Memory, $N=200$) & 0.745 $\pm$ 0.068\footnotemark[1] & 72.5\% &  2.0\% & 0.0\% & 0.0\% & 0.0\% \\
+Hierarchical ($-$Vision, $N=200$) & 1.065 $\pm$ 0.180\footnotemark[1] & 58.5\% & 25.0\% & 12.5\% & 7.5\% & 3.0\% \\
+Hierarchical ($-$Plan Tokens, $N=200$) & 1.065 $\pm$ 0.180\footnotemark[1] & 58.5\% & 25.0\% & 12.5\% & 7.5\% & 3.0\% \\
+Flat Baseline               & 0.125 $\pm$ 0.021\footnotemark[1] & 11.9\% &  0.6\% & 0.0\% & 0.0\% & 0.0\% \\
+RT-1 Baseline               & 0.101 $\pm$ 0.020\footnotemark[1] &  9.1\% &  1.0\% & 0.0\% & 0.0\% & 0.0\% \\
+\midrule
+\multicolumn{7}{l}{\emph{Split D$\to$D --- Protocol P1 (Environment-Segmented Subtasks)}} \\
+\textbf{Hierarchical (Calibrated Gate)} & \textbf{1.502 $\pm$ 0.092}\footnotemark[1] & \textbf{68.7\%} & \textbf{39.0\%} & \textbf{23.1\%} & \textbf{13.1\%} & \textbf{6.3\%} \\
+Hierarchical (Default Gate) & 1.070 & 59.5\% & 26.2\% & 13.1\% & 5.7\% & 2.5\% \\
+Flat Baseline               & 0.598 & 41.7\% & 13.0\% & 3.9\% & 1.2\% & 0.0\% \\
+RT-1 Baseline               & 0.308 & 25.3\% &  4.3\% & 0.8\% & 0.4\% & 0.0\% \\
+Executor Raw (Oracle Subgoals) & 1.920 & 77.0\% & 50.7\% & 31.3\% & 21.0\% & 12.0\% \\
+\botrule
+\end{tabular*}
+\footnotetext{For benchmark context, play-pretrained SOTA systems trained on 2.4M unannotated play frames reach 3.83 (HULC~\cite{mees2022hulc}), 4.21 (MDT~\cite{reuss2024mdt}), and 4.41 (GR-1~\cite{wu2024gr1}) on Split D under P1; our models train strictly on $\sim$34k language-annotated windows to isolate architectural factorization.}
+\footnotetext[1]{Single-seed ($s_0$) bootstrap 95\% confidence interval half-widths, not cross-seed standard deviations.}
+\end{table}
+
+\textbf{Planner Component Ablations (RQ3):} On Split D, the full planner achieves 100.0\% initial ($t=0$) exact-plan match across all 1,000 chains, while dynamic closed-loop replanning across all planner invocations reaches 51.15\% on ABC (P2) and improves from 45.35\% (default gate) to 61.43\% (calibrated gate) on Split D (P2)---and from 70.95\% to 79.37\% under P1. Training three ablated planners on Split D (3,453 steps each; evaluated over 200 P2 chains where the matched first 200 full-planner chains average 1.050 subgoals) reveals a stark asymmetry:
+\begin{itemize}
+    \item \emph{Omitting Memory Buffer ($-$Memory):} Held-out offline exact-plan accuracy drops by $-41.21$ pp (from 100.00\% to 58.79\%; validation loss $0.1151$ vs. $7.34\times 10^{-8}$). In closed-loop P2 rollouts, although step-1 success remains high (72.5\%), multi-stage chaining collapses: only \textbf{2.0\% reach $\ge 2$} and \textbf{0.0\% reach $\ge 3$} (0.745 $\pm$ 0.068 mean subgoals; dynamic exact-plan accuracy drops to 31.57\% and sequence validity from 89.5\% to 35.4\%). Visual frames alone cannot reliably disambiguate completed subtle transitions (e.g., button toggles or rotations).
+    \item \emph{Omitting Visual Prefix ($-$Vision) or Delimiters ($-$Plan Tokens):} Both retain 100.00\% offline exact-plan accuracy and 1.065 $\pm$ 0.180 mean subgoals on CALVIN P2, because CALVIN P2 text explicitly enumerates all five subtasks in order; visual tokens become necessary in environments such as RLBench and ALFRED (\texttt{g}) where intermediate subgoals must be inferred from scene state rather than extracted from an enumerated prompt.
+\end{itemize}
+
+\subsection{ALFRED Representation and Closed-Loop Rollouts (RQ1, RQ4)}\label{subsec:res_alfred}
+
+On 18,774 held-out ALFRED validation frames at Step 40,000 (Table~\ref{tab:alfred_offline} and Figure~\ref{fig:alfred}), PDDL subgoal conditioning achieves \textbf{85.65\% discrete action accuracy} ($+7.45$ pp over Flat Goal's 78.20\% and $+7.31$ pp over Flat Step's 78.34\%), \textbf{77.00\% spatial mask top-cell hit rate} ($+5.19$ pp over Flat Goal), and a \textbf{20.8\% validation loss reduction} (0.7380 vs. 0.9315). Remarkably, feeding concatenated human step-by-step instructions (\texttt{s}) directly into the monolithic policy improves action accuracy by only \textbf{+0.15 pp} (78.34\% vs. 78.20\%). By contrast, routing the exact same step-by-step text to the high-level Flan-T5 planner (\texttt{planner\_s\_s0} vs. \texttt{planner\_g\_s0} at Step 14,379) boosts held-out exact-plan accuracy by \textbf{+18.56 pp} (89.65\% vs. 71.09\%) and first-subgoal accuracy by \textbf{+11.14 pp} (95.12\% vs. 83.98\%).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig4_alfred_parity_curves.png}
+\caption{ALFRED offline validation action classification accuracy across 40,000 training steps (18,774 held-out frames). Despite receiving full human step-by-step descriptions, Flat Step plateaus within +0.15 pp of Flat Goal (78.34\% vs. 78.20\%), whereas the PDDL-conditioned Subgoal Executor reaches 85.65\% (+7.31 pp over Flat Step), illustrating the Natural Language Step Parity phenomenon.}\label{fig:alfred}
+\end{figure}
+
+\begin{table}[t]
+\caption{ALFRED offline held-out validation metrics at completed Step 40,000 checkpoints (18,774 validation frames from re-rendered trajectories).}\label{tab:alfred_offline}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc}
+\toprule
+\textbf{Model} & \textbf{Text Input} & \textbf{Step} & \textbf{Val Loss} & \textbf{Action Acc} & \textbf{Done Acc} & \textbf{Mask Hit} \\
+\midrule
+\textbf{Subgoal Executor (Ours)} & PDDL Subgoal & 40,000 & \textbf{0.7380} & \textbf{85.65\%} & 96.24\% & \textbf{77.00\%} \\
+Flat Goal Baseline (\texttt{flat\_g}) & Goal-only (\texttt{g}) & 40,000 & 0.9315 & 78.20\% & 98.68\% & 71.80\% \\
+Flat Step Baseline (\texttt{flat\_s}) & Goal + Steps (\texttt{s}) & 40,000 & 0.9035 & 78.34\% & \textbf{98.93\%} & 73.68\% \\
+\midrule
+\textbf{Delta (Exec. vs. Flat Goal)} & --- & 40,000 & \textbf{$-$0.1936} & \textbf{+7.45 pp} & $-$2.44 pp & \textbf{+5.19 pp} \\
+\botrule
+\end{tabular*}
+\footnotetext{At 3 epochs (Step 14,379), \texttt{planner\_s\_s0} reaches 89.65\% exact-plan and 95.12\% first-subgoal accuracy versus 71.09\% and 83.98\% for \texttt{planner\_g\_s0}.}
+\end{table}
+
+In closed-loop AI2-THOR rollouts across all 6,564 episodes (Tables~\ref{tab:alfred_eval} and~\ref{tab:alfred_tasks}), Hierarchical outperforms the matched Flat baseline on Micro Goal-Condition Success Rate (GC-SR) across all four split/track pairs: 6.31\% vs. 6.07\% on Valid Seen (\texttt{g}), 6.59\% vs. 6.54\% on Valid Seen (\texttt{s}), 6.42\% vs. 6.37\% on Valid Unseen (\texttt{g}), and \textbf{7.08\% vs. 6.84\%} on Valid Unseen (\texttt{s}). Although overall binary task SR is tied at low absolute levels (0.12\% Seen \texttt{g}, 0.49\% Seen \texttt{s}, 0.00\% Unseen), qualitative inspection reveals a sharp compositional distinction: on Valid Seen (\texttt{s}), all four Flat Step successes occur on 2-stage \texttt{pick\_and\_place\_simple} episodes (0\% on 4-stage tasks), whereas Hierarchical Step solves \textbf{three full 4-stage \texttt{pick\_clean\_then\_place\_in\_recep} episodes} (2.68\% SR [3/112], 13.75\% GC-SR vs. 12.61\% Flat) plus one simple pick-and-place in fewer average steps (45.14 vs. 46.23). On Valid Unseen (\texttt{g}), Flat Goal aborts prematurely in 37.9\% of episodes (17.39 mean steps), whereas Hierarchical triples active horizon engagement ($3.55\times$, 61.69 steps); on Valid Unseen (\texttt{s}), initial $t=0$ exact-plan accuracy reaches 75.03\% and Hierarchical achieves a $6\times$ GC-SR lead on \texttt{pick\_two\_obj\_and\_place} (3.12\% vs. 0.52\%).
+
+\begin{table}[t]
+\caption{ALFRED closed-loop evaluation across 100\% of Valid Seen (820 episodes, $N=2,109$ goal conditions) and Valid Unseen (821 episodes, $N=2,120$ goal conditions) across Goal-only (\texttt{g}) and Step-by-Step (\texttt{s}) tracks (6,564 total completed episodes).}\label{tab:alfred_eval}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llcccc}
+\toprule
+\textbf{Split / Track} & \textbf{Model} & \textbf{Episodes} & \textbf{Task SR} & \textbf{Micro GC-SR} & \textbf{Mean Steps} \\
+\midrule
+Valid Seen (\texttt{g}) & Flat Goal & 820 / 820 & 0.12\% (1/820) & 6.07\% (128/2,109) & 27.35 \\
+& \textbf{Hierarchical Goal} & 820 / 820 & 0.12\% (1/820) & \textbf{6.31\%} (133/2,109) & 27.64 \\
+\midrule
+Valid Seen (\texttt{s}) & Flat Step & 820 / 820 & 0.49\% (4/820) & 6.54\% (138/2,109) & 46.23 \\
+& \textbf{Hierarchical Step} & 820 / 820 & 0.49\% (4/820) & \textbf{6.59\%} (139/2,109) & \textbf{45.14} \\
+\midrule
+Valid Unseen (\texttt{g}) & Flat Goal & 821 / 821 & 0.00\% (0/821) & 6.37\% (135/2,120) & 17.39 \\
+& \textbf{Hierarchical Goal} & 821 / 821 & 0.00\% (0/821) & \textbf{6.42\%} (136/2,120) & 61.69 \\
+\midrule
+Valid Unseen (\texttt{s}) & Flat Step & 821 / 821 & 0.00\% (0/821) & 6.84\% (145/2,120) & 106.40 \\
+& \textbf{Hierarchical Step} & 821 / 821 & 0.00\% (0/821) & \textbf{7.08\%} (150/2,120) & 218.50 \\
+\botrule
+\end{tabular*}
+\footnotetext{Initial $t=0$ exact-plan accuracy rises from 30.49\% (\texttt{g}) to 72.68\% (\texttt{s}) on Valid Seen and from 34.23\% (\texttt{g}) to 75.03\% (\texttt{s}) on Valid Unseen.}
+\end{table}
+
+\begin{table}[t]
+\caption{ALFRED Goal-only (\texttt{g}) per-task breakdown across all 820 Valid Seen and 821 Valid Unseen episodes.}\label{tab:alfred_tasks}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccccc}
+\toprule
+& \multicolumn{4}{c}{\textbf{Valid Seen (820 Episodes)}} & \multicolumn{4}{c}{\textbf{Valid Unseen (821 Episodes)}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\textbf{Task Category} & \multicolumn{2}{c}{Flat (\texttt{g})} & \multicolumn{2}{c}{Hier. (\texttt{g})} & \multicolumn{2}{c}{Flat (\texttt{g})} & \multicolumn{2}{c}{Hier. (\texttt{g})} \\
+& SR & GC-SR & SR & GC-SR & SR & GC-SR & SR & GC-SR \\
+\midrule
+Pick \& Place (Simple)        & \textbf{0.7\%} & \textbf{0.7\%} & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% \\
+Pick, Clean \& Place          & 0.0\% & 12.3\% & \textbf{0.9\%} & \textbf{13.5\%} & 0.0\% & 14.4\% & 0.0\% & \textbf{14.7\%} \\
+Pick, Heat \& Place           & 0.0\% &  9.0\% & 0.0\% &  9.0\% & 0.0\% &  \textbf{9.5\%} & 0.0\% &  9.3\% \\
+Pick, Cool \& Place           & 0.0\% &  9.4\% & 0.0\% &  \textbf{9.8\%} & 0.0\% & \textbf{11.9\%} & 0.0\% & 11.6\% \\
+Pick Two Objects \& Place     & 0.0\% &  1.5\% & 0.0\% &  1.5\% & 0.0\% &  0.0\% & 0.0\% &  0.0\% \\
+Pick \& Place (Movable Rec.)  & 0.0\% &  1.3\% & 0.0\% &  1.3\% & 0.0\% &  0.0\% & 0.0\% &  0.0\% \\
+Examine Object in Light       & 0.0\% &  1.6\% & 0.0\% &  1.6\% & 0.0\% &  0.0\% & 0.0\% &  \textbf{0.6\%} \\
+\botrule
+\end{tabular*}
+\footnotetext{Under Step-by-Step (\texttt{s}) conditioning, Hierarchical Step solves 3 full 4-stage \emph{Pick, Clean \& Place} episodes on Valid Seen (2.7\% SR [3/112], 13.8\% GC-SR vs. 0.0\% SR and 12.6\% GC-SR for Flat Step) and achieves 3.1\% vs. 0.5\% GC-SR ($6\times$) on Unseen \emph{Pick Two Objects \& Place}.}
+\end{table}
+
+\subsection{Mechanistic Synthesis (RQ4)}\label{subsec:mechanistic}
+
+Taken together, the three benchmarks expose two governing mechanisms in hierarchical VLA systems:
+\begin{enumerate}
+    \item \textbf{Natural Language Step Parity in Monolithic Policies:} Supplying detailed step-by-step instructions does not rescue a feedforward monolithic policy (only $+0.15$ pp action accuracy gain on ALFRED at 40k steps) because the network lacks a state register to index which step in the concatenated text is currently active. Once the exact same step-level descriptions are routed into a stateful planner ($\mathcal{M}_t$) that dispatches isolated atomic subgoals $s_k$, offline exact-plan accuracy rises by $+18.56$ pp and executor accuracy jumps by $+7.31$ pp.
+    \item \textbf{Physical Affordance Interaction Bottleneck:} Across AI2-THOR closed-loop rollouts, over 84\% of episode terminations occur due to $\mathtt{max\_fails}$ (10 consecutive simulator interaction rejections triggered by 2D $16\times 16$ mask unprojection errors and rigid receptacle collision bounds), rather than semantic planning errors. Similarly, on RLBench precision-insertion tasks, subgoal accuracy exceeds 99.6\% while 3D keyframe alignment limits execution. Thus, once high-level planning is factorized and memory-stabilized, physical affordance grounding and fine-grained spatial compliance emerge as the dominant bottlenecks.
+\end{enumerate}
+
+\section{Discussion and Limitations}\label{sec:limitations}
+
+In keeping with transparent reporting of performance boundaries in autonomous systems research~\cite{morgado2025evaluating,schall2026safe}, we highlight five explicit limitations and threats to validity:
+\begin{enumerate}
+    \item \textbf{Controlled Compute Scale vs. Published SOTA Ceilings:} Our experiments intentionally isolate hierarchical factorization under a single-GPU budget ($\sim$40--45 GPU hours on one NVIDIA L4) using annotated demonstrations only. Consequently, absolute success rates sit substantially below large-scale play-pretrained or 3D-specialized SOTA models (e.g., HULC 3.83, MDT 4.21, GR-1 4.41 on CALVIN; RVT-2 and 3D Diffuser Actor on RLBench; semantic-map pipelines such as FILM~\cite{min2022film} and HLSM~\cite{blukis2022hlsm} on ALFRED). Our claims strictly concern the \emph{controlled structural margin} between capacity-matched hierarchical and monolithic architectures rather than leaderboard dominance.
+    \item \textbf{Simulation-Only Validation:} All 31,014 episodes were evaluated in CoppeliaSim, PyBullet, and AI2-THOR. Physical deployment on real manipulators introduces sensor noise, latency, compliant contact dynamics, and sim-to-real appearance shifts not captured here.
+    \item \textbf{Seed Replication Coverage:} While RLBench Recipe~\texttt{r4} was replicated across three independent random seeds ($s_0, s_1, s_2$), CALVIN and ALFRED closed-loop evaluations were executed on Seed $s_0$ due to compute constraints; CALVIN error bars reflect within-seed bootstrap 95\% confidence intervals rather than cross-seed variance.
+    \item \textbf{Fixed Heuristic Termination Gate:} Although calibrating $(\tau_{\text{done}}, P_{\text{done}}, t_{\min})$ recovered 50.8\% of the oracle-subgoal gap on CALVIN Split D without retraining, fixed global thresholds remain sensitive to task duration heterogeneity; learned or uncertainty-aware termination criteria are an important extension.
+    \item \textbf{Low-Level Interaction Grounding in Mobile Manipulation:} Purely 2D $16\times 16$ mask heads without explicit 3D semantic maps (as used in FILM/HLSM) struggle with strict AI2-THOR collision preconditions, capping binary ALFRED task completion despite 75\%--90\% semantic plan accuracy.
+\end{enumerate}
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+
+This paper presented a controlled, reproducible multi-benchmark evaluation of hierarchical planner--executor factorization for long-horizon vision--language--action manipulation across 28,564 audited closed-loop policy rollouts (31,014 total evaluated episodes) in RLBench, CALVIN, and ALFRED. Separating multimodal semantic planning (Flan-T5-base with DINOv2 visual prefixes and an explicit completed-subgoal memory buffer) from capacity-matched low-level visuomotor execution yields statistically significant multi-seed gains on RLBench ($+3.85$ pp macro, $+28.59\%$ relative, $p=0.0056$), $6.74\times$ to $12.58\times$ improvements on CALVIN compound instructions (reaching 1.572 mean subgoals and 70 full 5/5 chains with calibrated termination gating), and consistent Goal-Condition Success Rate improvements across all four seen and unseen ALFRED tracks (up to 7.08\% unseen). Mechanistic ablations further demonstrated that explicit execution memory is indispensable for multi-stage chaining (omitting $\mathcal{M}_t$ collapses $\ge 2$ completion from 27.4\% to 2.0\%) and that step-level natural language requires modular state isolation to benefit low-level control.
+
+Future work will focus on three directions directly motivated by our diagnostic findings: (i) integrating 3D object-centric semantic maps or point-cloud diffusion heads~\cite{ke2024diffuser3d} into the low-level executor to overcome the AI2-THOR and RLBench precision affordance bottleneck; (ii) replacing fixed termination-gate hyperparameters with learned, visual-feedback-verified completion critics; and (iii) validating the lightweight 248M planner + 38M executor stack on physical tabletop manipulators under real-time closed-loop latency constraints.
+
+\backmatter
+
+\bmhead{Acknowledgements}
+The author thanks the developers and maintainers of the open-source RLBench, PerAct, CALVIN, ALFRED, AI2-THOR, DINOv2, MiniLM, and Flan-T5 ecosystems whose publicly released benchmarks and pretrained checkpoints enabled this controlled empirical study.
+
+\section*{Declarations}
+
+\begin{itemize}
+\item \textbf{Funding:} The author declares that no funds, grants, or other external financial support were received during the preparation of this manuscript. Compute was self-funded within a standard consumer cloud-GPU budget.
+\item \textbf{Competing interests:} The author has no relevant financial or non-financial competing interests to disclose.
+\item \textbf{Ethics approval and consent to participate:} Not applicable. All experiments were conducted exclusively in physics simulation environments without human or animal subjects.
+\item \textbf{Consent for publication:} Not applicable.
+\item \textbf{Data availability:} All 31,014 raw closed-loop rollout evaluation records (\texttt{results/}), training metric trajectories (\texttt{runs/}), and summary tables supporting the findings of this study are openly available in the public repository at \url{https://github.com/Opcredred/hierarchical-vla-manipulation}. Underlying raw simulation demonstration datasets are publicly available from the official RLBench, CALVIN, and ALFRED repositories.
+\item \textbf{Materials availability:} Not applicable.
+\item \textbf{Code availability:} The complete training, evaluation, figure-generation, and automated CPU audit codebase (Apache-2.0 license) is openly available at \url{https://github.com/Opcredred/hierarchical-vla-manipulation}. Every quantitative claim in Tables~\ref{tab:rlbench}--\ref{tab:alfred_tasks} can be independently re-derived on a standard CPU via \texttt{python scripts/audit/run\_all\_audits.py}.
+\item \textbf{Author contribution:} D.B.: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization.
+\item \textbf{Use of artificial intelligence tools:} Generative AI coding and writing assistants were used during software engineering, reproducibility auditing, and editorial/LaTeX formatting refinement. All experimental code, statistical re-derivations, numerical claims, and manuscript revisions were independently audited against raw simulation outputs and verified by the author, who assumes full responsibility for the scientific integrity of the work.
+\end{itemize}
+
+\bibliography{sn-bibliography}
+
+\end{document}

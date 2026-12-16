@@ -1,0 +1,63 @@
+# Environments & caches
+.venv/
+.venv_tf/
+.hf_cache/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large local datasets, simulators, third-party clones, and temporary renders
+data/
+tmp_alfred/
+third_party/
+colab_bridge/
+.agents/
+.claude/
+
+# Exclude large model checkpoints & raw logs inside runs/, keeping lightweight configs & metrics
+runs/*
+!runs/alfred/
+!runs/calvin/
+!runs/rlbench/
+!runs/orchestrator/
+runs/*/*
+!runs/*/*/
+runs/*/*/*
+!runs/*/*/config.json
+!runs/*/*/metrics.jsonl
+!runs/orchestrator/*.json
+
+# Exclude verbose worker logs inside results/, keeping all ground-truth JSON & JSONL rollouts
+results/**/*.log
+results/**/_dev_*
+results/**/_harness_*
+results/**/_set_aside_*
+
+# Exclude binaries, archives, videos, and non-public draft/proposal files
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.zip
+*.tar
+*.tar.gz
+*.mp4
+*.avi
+Copy of VLA_Hierarchial Proposal.pdf
+RESEARCH_LOG.md
+PROJECT.md
+docs/CHAT.md
+docs/vla_hierarchical_paper_bundle.zip
+docs/ais_submission/ais_vla_submission_bundle.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

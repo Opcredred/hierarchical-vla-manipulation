@@ -1,0 +1,9 @@
+RLBench(peract) commit: ad991951bc53e4f3b73b803a75cf4b7d55295cf7
+cuting package scripts (pre/post-link/unlink) if present. These scripts can contain arbitrary code. Please ensure you trust the package sources.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/dhruvin/mamba/envs/rlbench_peract/lib/python3.8/site-packages/rlbench/__init__.py", line 12, in <module>
+    from rlbench.environment import Environment
+  File "/home/dhruvin/mamba/envs/rlbench_peract/lib/python3.8/site-packages/rlbench/environment.py", line 11, in <module>
+    from rlbench.action_modes.action_mode import ActionMode
+ModuleNotFoundError: No module named 'rlbench.action_modes'
