@@ -1,0 +1,724 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{37}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Brohan et~al.}{2023a}]{brohan2023rt1}
+\begin{bchapter}
+\bauthor{\bsnm{Brohan}, \binits{A.}},
+\bauthor{\bsnm{Brown}, \binits{N.}},
+\bauthor{\bsnm{Carbajal}, \binits{J.}},
+\bauthor{\bsnm{Chebotar}, \binits{Y.}},
+\bauthor{\bsnm{Dabis}, \binits{J.}},
+\bauthor{\bsnm{Finn}, \binits{C.}},
+\bauthor{\bsnm{Gopalakrishnan}, \binits{K.}},
+\bauthor{\bsnm{Hausman}, \binits{K.}},
+\bauthor{\bsnm{Herzog}, \binits{A.}},
+\bauthor{\bsnm{Hsu}, \binits{J.}}, \betal:
+\bctitle{{RT-1}: Robotics transformer for real-world control at scale}.
+In: \bbtitle{Proceedings of Robotics: Science and Systems (RSS)}
+(\byear{2023})
+\end{bchapter}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Brohan et~al.}{2023b}]{brohan2023rt2}
+\begin{bchapter}
+\bauthor{\bsnm{Brohan}, \binits{A.}},
+\bauthor{\bsnm{Brown}, \binits{N.}},
+\bauthor{\bsnm{Carbajal}, \binits{J.}},
+\bauthor{\bsnm{Chebotar}, \binits{Y.}},
+\bauthor{\bsnm{Chen}, \binits{X.}},
+\bauthor{\bsnm{Choromanski}, \binits{K.}},
+\bauthor{\bsnm{Ding}, \binits{T.}},
+\bauthor{\bsnm{Driess}, \binits{D.}},
+\bauthor{\bsnm{Dubey}, \binits{A.}},
+\bauthor{\bsnm{Finn}, \binits{C.}}, \betal:
+\bctitle{{RT-2}: Vision-language-action models transfer web knowledge to
+  robotic control}.
+In: \bbtitle{Proceedings of the Conference on Robot Learning (CoRL)},
+pp. \bfpage{2165}--\blpage{2183}
+(\byear{2023})
+\end{bchapter}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Kim et~al.}{2024}]{kim2024openvla}
+\begin{bchapter}
+\bauthor{\bsnm{Kim}, \binits{M.J.}},
+\bauthor{\bsnm{Pertsch}, \binits{K.}},
+\bauthor{\bsnm{Karamcheti}, \binits{S.}},
+\bauthor{\bsnm{Xiao}, \binits{T.}},
+\bauthor{\bsnm{Balakrishna}, \binits{A.}},
+\bauthor{\bsnm{Nair}, \binits{S.}},
+\bauthor{\bsnm{Rafailov}, \binits{R.}},
+\bauthor{\bsnm{Foster}, \binits{E.}},
+\bauthor{\bsnm{Lam}, \binits{G.}},
+\bauthor{\bsnm{Sanketi}, \binits{P.}},
+\bauthor{\bsnm{Vuong}, \binits{Q.}},
+\bauthor{\bsnm{Kollar}, \binits{T.}},
+\bauthor{\bsnm{Burchfiel}, \binits{B.}},
+\bauthor{\bsnm{Tedrake}, \binits{R.}},
+\bauthor{\bsnm{Sadigh}, \binits{D.}},
+\bauthor{\bsnm{Levine}, \binits{S.}},
+\bauthor{\bsnm{Liang}, \binits{P.}},
+\bauthor{\bsnm{Finn}, \binits{C.}}:
+\bctitle{{OpenVLA}: An open-source vision-language-action model}.
+In: \bbtitle{Proceedings of the Conference on Robot Learning (CoRL)}
+(\byear{2024}).
+\bcomment{arXiv:2406.09246}
+\end{bchapter}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{{Octo Model Team} et~al.}{2024}]{octo2024}
+\begin{bchapter}
+\bauthor{\bsnm{{Octo Model Team}}},
+\bauthor{\bsnm{Ghosh}, \binits{D.}},
+\bauthor{\bsnm{Walke}, \binits{H.}},
+\bauthor{\bsnm{Pertsch}, \binits{K.}},
+\bauthor{\bsnm{Black}, \binits{K.}},
+\bauthor{\bsnm{Mees}, \binits{O.}},
+\bauthor{\bsnm{Dasari}, \binits{S.}},
+\bauthor{\bsnm{Hejna}, \binits{J.}},
+\bauthor{\bsnm{Kreiman}, \binits{T.}},
+\bauthor{\bsnm{Xu}, \binits{C.}}, \betal:
+\bctitle{Octo: An open-source generalist robot policy}.
+In: \bbtitle{Proceedings of Robotics: Science and Systems (RSS)}
+(\byear{2024}).
+\bcomment{arXiv:2405.12213}
+\end{bchapter}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Passos~Morgado
+  et~al.}{2025}]{morgado2025evaluating}
+\begin{botherref}
+\oauthor{\bsnm{Passos~Morgado}, \binits{A.H.}},
+\oauthor{\bsnm{Ota}, \binits{K.}},
+\oauthor{\bsnm{Dong}, \binits{M.}},
+\oauthor{\bsnm{Pombo}, \binits{N.G.C.C.}}:
+Evaluating end-to-end autonomous driving architectures: a proximal policy
+  optimization approach in simulated environments.
+Autonomous Intelligent Systems
+\textbf{5}
+(2025)
+\doiurl{10.1007/s43684-025-00102-3}
+\end{botherref}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2021}]{wang2021hierarchical}
+\begin{barticle}
+\bauthor{\bsnm{Wang}, \binits{X.}},
+\bauthor{\bsnm{Qi}, \binits{X.}},
+\bauthor{\bsnm{Wang}, \binits{P.}},
+\bauthor{\bsnm{Yang}, \binits{J.}}:
+\batitle{Decision making framework for autonomous vehicles driving behavior in
+  complex scenarios via hierarchical state machine}.
+\bjtitle{Autonomous Intelligent Systems}
+\bvolume{1},
+\bfpage{10}
+(\byear{2021})
+\doiurl{10.1007/s43684-021-00015-x}
+\end{barticle}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Xu et~al.}{2025}]{xu2025chatmpc}
+\begin{botherref}
+\oauthor{\bsnm{Xu}, \binits{W.}},
+\oauthor{\bsnm{Yin}, \binits{Z.}},
+\oauthor{\bsnm{Zhou}, \binits{Y.}},
+\oauthor{\bsnm{Zhu}, \binits{Y.}}:
+{ChatMPC}: a language-driven model predictive control framework for adaptive
+  and personalized autonomous driving.
+Autonomous Intelligent Systems
+\textbf{5}
+(2025)
+\doiurl{10.1007/s43684-025-00116-x}
+\end{botherref}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Schall}{2026}]{schall2026safe}
+\begin{botherref}
+\oauthor{\bsnm{Schall}, \binits{D.}}:
+Safe integration of large language models into industrial process control: a
+  multi-agent architecture with {P\&ID}-grounded validation.
+Autonomous Intelligent Systems
+\textbf{6}
+(2026)
+\doiurl{10.1007/s43684-026-00136-1}
+\end{botherref}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Belkhale et~al.}{2024}]{belkhale2024rth}
+\begin{bchapter}
+\bauthor{\bsnm{Belkhale}, \binits{S.}},
+\bauthor{\bsnm{Ding}, \binits{T.}},
+\bauthor{\bsnm{Xiao}, \binits{T.}},
+\bauthor{\bsnm{Sermanet}, \binits{P.}},
+\bauthor{\bsnm{Vuong}, \binits{Q.}},
+\bauthor{\bsnm{Tompson}, \binits{J.}},
+\bauthor{\bsnm{Chebotar}, \binits{Y.}},
+\bauthor{\bsnm{Dwibedi}, \binits{D.}},
+\bauthor{\bsnm{Sadigh}, \binits{D.}}:
+\bctitle{{RT-H}: Action hierarchies using language}.
+In: \bbtitle{Proceedings of Robotics: Science and Systems (RSS)}
+(\byear{2024}).
+\bcomment{arXiv:2403.01823}
+\end{bchapter}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Shi et~al.}{2025}]{shi2025hirobot}
+\begin{bchapter}
+\bauthor{\bsnm{Shi}, \binits{L.X.}},
+\bauthor{\bsnm{Ichter}, \binits{B.}},
+\bauthor{\bsnm{Equi}, \binits{M.}},
+\bauthor{\bsnm{Ke}, \binits{L.}},
+\bauthor{\bsnm{Pertsch}, \binits{K.}},
+\bauthor{\bsnm{Vuong}, \binits{Q.}},
+\bauthor{\bsnm{Tanner}, \binits{J.}},
+\bauthor{\bsnm{Walling}, \binits{A.}},
+\bauthor{\bsnm{Wang}, \binits{H.}},
+\bauthor{\bsnm{Fusai}, \binits{N.}},
+\bauthor{\bsnm{Li-Bell}, \binits{A.}},
+\bauthor{\bsnm{Driess}, \binits{D.}},
+\bauthor{\bsnm{Hausman}, \binits{K.}},
+\bauthor{\bsnm{Levine}, \binits{S.}},
+\bauthor{\bsnm{Finn}, \binits{C.}}:
+\bctitle{{Hi Robot}: Open-ended instruction following with hierarchical
+  vision-language-action models}.
+In: \bbtitle{Proceedings of the International Conference on Machine Learning
+  (ICML)}
+(\byear{2025}).
+\bcomment{arXiv:2502.19417}
+\end{bchapter}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Zhao et~al.}{2025}]{zhao2025cotvla}
+\begin{bchapter}
+\bauthor{\bsnm{Zhao}, \binits{Q.}},
+\bauthor{\bsnm{Lu}, \binits{Y.}},
+\bauthor{\bsnm{Kim}, \binits{M.J.}},
+\bauthor{\bsnm{Fu}, \binits{Z.}},
+\bauthor{\bsnm{Zhang}, \binits{Z.}},
+\bauthor{\bsnm{Wu}, \binits{Y.}},
+\bauthor{\bsnm{Li}, \binits{Z.}},
+\bauthor{\bsnm{Ma}, \binits{Q.}},
+\bauthor{\bsnm{Han}, \binits{S.}},
+\bauthor{\bsnm{Finn}, \binits{C.}},
+\bauthor{\bsnm{Handa}, \binits{A.}},
+\bauthor{\bsnm{Liu}, \binits{M.-Y.}},
+\bauthor{\bsnm{Xiang}, \binits{D.}},
+\bauthor{\bsnm{Wetzstein}, \binits{G.}},
+\bauthor{\bsnm{Lin}, \binits{T.-Y.}}:
+\bctitle{{CoT-VLA}: Visual chain-of-thought reasoning for
+  vision-language-action models}.
+In: \bbtitle{Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR)}
+(\byear{2025}).
+\bcomment{arXiv:2503.22020}
+\end{bchapter}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Levine et~al.}{2016}]{levine2016endtoend}
+\begin{barticle}
+\bauthor{\bsnm{Levine}, \binits{S.}},
+\bauthor{\bsnm{Finn}, \binits{C.}},
+\bauthor{\bsnm{Darrell}, \binits{T.}},
+\bauthor{\bsnm{Abbeel}, \binits{P.}}:
+\batitle{End-to-end training of deep visuomotor policies}.
+\bjtitle{Journal of Machine Learning Research}
+\bvolume{17}(\bissue{39}),
+\bfpage{1}--\blpage{40}
+(\byear{2016})
+\end{barticle}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Zhang et~al.}{2018}]{zhang2018deep}
+\begin{bchapter}
+\bauthor{\bsnm{Zhang}, \binits{T.}},
+\bauthor{\bsnm{McCarthy}, \binits{Z.}},
+\bauthor{\bsnm{Jow}, \binits{O.}},
+\bauthor{\bsnm{Lee}, \binits{D.}},
+\bauthor{\bsnm{Chen}, \binits{X.}},
+\bauthor{\bsnm{Goldberg}, \binits{K.}},
+\bauthor{\bsnm{Abbeel}, \binits{P.}}:
+\bctitle{Deep imitation learning for complex manipulation tasks from virtual
+  reality teleoperation}.
+In: \bbtitle{Proceedings of the IEEE International Conference on Robotics and
+  Automation (ICRA)},
+pp. \bfpage{5628}--\blpage{5635}
+(\byear{2018}).
+\doiurl{10.1109/ICRA.2018.8461249}
+\end{bchapter}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Shridhar et~al.}{2022}]{shridhar2022peract}
+\begin{bchapter}
+\bauthor{\bsnm{Shridhar}, \binits{M.}},
+\bauthor{\bsnm{Manuelli}, \binits{L.}},
+\bauthor{\bsnm{Fox}, \binits{D.}}:
+\bctitle{{PerAct}: Perceiver-actor for multi-task robotic manipulation}.
+In: \bbtitle{Proceedings of the Conference on Robot Learning (CoRL)},
+pp. \bfpage{785}--\blpage{799}
+(\byear{2022})
+\end{bchapter}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Goyal et~al.}{2024}]{goyal2024rvt2}
+\begin{bchapter}
+\bauthor{\bsnm{Goyal}, \binits{A.}},
+\bauthor{\bsnm{Blukis}, \binits{V.}},
+\bauthor{\bsnm{Xu}, \binits{J.}},
+\bauthor{\bsnm{Guo}, \binits{Y.}},
+\bauthor{\bsnm{Chao}, \binits{Y.-W.}},
+\bauthor{\bsnm{Fox}, \binits{D.}}:
+\bctitle{{RVT-2}: Learning precise manipulation from few demonstrations}.
+In: \bbtitle{Proceedings of Robotics: Science and Systems (RSS)}
+(\byear{2024})
+\end{bchapter}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Ke et~al.}{2024}]{ke2024diffuser3d}
+\begin{bchapter}
+\bauthor{\bsnm{Ke}, \binits{T.-W.}},
+\bauthor{\bsnm{Gkanatsios}, \binits{N.}},
+\bauthor{\bsnm{Fragkiadaki}, \binits{K.}}:
+\bctitle{{3D Diffuser Actor}: Policy diffusion with 3d scene representations}.
+In: \bbtitle{Proceedings of the Conference on Robot Learning (CoRL)}
+(\byear{2024})
+\end{bchapter}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{James et~al.}{2020}]{james2020rlbench}
+\begin{barticle}
+\bauthor{\bsnm{James}, \binits{S.}},
+\bauthor{\bsnm{Ma}, \binits{Z.}},
+\bauthor{\bsnm{Arrojo}, \binits{D.R.}},
+\bauthor{\bsnm{Davison}, \binits{A.J.}}:
+\batitle{{RLBench}: The robot learning benchmark \& learning environment}.
+\bjtitle{IEEE Robotics and Automation Letters}
+\bvolume{5}(\bissue{2}),
+\bfpage{3019}--\blpage{3026}
+(\byear{2020})
+\doiurl{10.1109/LRA.2020.2974707}
+\end{barticle}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Mees et~al.}{2022a}]{mees2022calvin}
+\begin{barticle}
+\bauthor{\bsnm{Mees}, \binits{O.}},
+\bauthor{\bsnm{Hermann}, \binits{L.}},
+\bauthor{\bsnm{Rosete-Beas}, \binits{E.}},
+\bauthor{\bsnm{Burgard}, \binits{W.}}:
+\batitle{{CALVIN}: A benchmark for language-conditioned policy learning for
+  long-horizon robot manipulation tasks}.
+\bjtitle{IEEE Robotics and Automation Letters}
+\bvolume{7}(\bissue{3}),
+\bfpage{7327}--\blpage{7334}
+(\byear{2022})
+\doiurl{10.1109/LRA.2022.3180108}
+\end{barticle}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Mees et~al.}{2022b}]{mees2022hulc}
+\begin{barticle}
+\bauthor{\bsnm{Mees}, \binits{O.}},
+\bauthor{\bsnm{Hermann}, \binits{L.}},
+\bauthor{\bsnm{Burgard}, \binits{W.}}:
+\batitle{What matters in language-conditioned robotic imitation learning over
+  unstructured data}.
+\bjtitle{IEEE Robotics and Automation Letters}
+\bvolume{7}(\bissue{4}),
+\bfpage{11205}--\blpage{11212}
+(\byear{2022})
+\doiurl{10.1109/LRA.2022.3196123}
+\end{barticle}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Reuss et~al.}{2024}]{reuss2024mdt}
+\begin{bchapter}
+\bauthor{\bsnm{Reuss}, \binits{M.}},
+\bauthor{\bsnm{Ya\u{g}murlu}, \binits{O.E.}},
+\bauthor{\bsnm{Wenzel}, \binits{F.}},
+\bauthor{\bsnm{Lioutikov}, \binits{R.}}:
+\bctitle{Multimodal diffusion transformer: Learning versatile behavior from
+  multimodal goals}.
+In: \bbtitle{Proceedings of Robotics: Science and Systems (RSS)}
+(\byear{2024})
+\end{bchapter}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Wu et~al.}{2024}]{wu2024gr1}
+\begin{bchapter}
+\bauthor{\bsnm{Wu}, \binits{H.}},
+\bauthor{\bsnm{Jing}, \binits{Y.}},
+\bauthor{\bsnm{Cheang}, \binits{C.}},
+\bauthor{\bsnm{Chen}, \binits{G.}},
+\bauthor{\bsnm{Xu}, \binits{J.}},
+\bauthor{\bsnm{Li}, \binits{X.}},
+\bauthor{\bsnm{Liu}, \binits{M.}},
+\bauthor{\bsnm{Li}, \binits{H.}},
+\bauthor{\bsnm{Kong}, \binits{T.}}:
+\bctitle{Unleashing large-scale video generative pre-training for visual robot
+  manipulation}.
+In: \bbtitle{Proceedings of the International Conference on Learning
+  Representations (ICLR)}
+(\byear{2024})
+\end{bchapter}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{Sutton et~al.}{1999}]{sutton1999between}
+\begin{barticle}
+\bauthor{\bsnm{Sutton}, \binits{R.S.}},
+\bauthor{\bsnm{Precup}, \binits{D.}},
+\bauthor{\bsnm{Singh}, \binits{S.}}:
+\batitle{Between {MDPs} and semi-{MDPs}: A framework for temporal abstraction
+  in reinforcement learning}.
+\bjtitle{Artificial Intelligence}
+\bvolume{112}(\bissue{1--2}),
+\bfpage{181}--\blpage{211}
+(\byear{1999})
+\doiurl{10.1016/S0004-3702(99)00052-1}
+\end{barticle}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Bacon et~al.}{2017}]{bacon2017option}
+\begin{bchapter}
+\bauthor{\bsnm{Bacon}, \binits{P.-L.}},
+\bauthor{\bsnm{Harb}, \binits{J.}},
+\bauthor{\bsnm{Precup}, \binits{D.}}:
+\bctitle{The option-critic architecture}.
+In: \bbtitle{Proceedings of the AAAI Conference on Artificial Intelligence},
+vol. \bseriesno{31},
+pp. \bfpage{1726}--\blpage{1734}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Vezhnevets
+  et~al.}{2017}]{vezhnevets2017feudal}
+\begin{bchapter}
+\bauthor{\bsnm{Vezhnevets}, \binits{A.S.}},
+\bauthor{\bsnm{Osindero}, \binits{S.}},
+\bauthor{\bsnm{Schaul}, \binits{T.}},
+\bauthor{\bsnm{Heess}, \binits{N.}},
+\bauthor{\bsnm{Jaderberg}, \binits{M.}},
+\bauthor{\bsnm{Silver}, \binits{D.}},
+\bauthor{\bsnm{Kavukcuoglu}, \binits{K.}}:
+\bctitle{{FeUdal} networks for hierarchical reinforcement learning}.
+In: \bbtitle{Proceedings of the International Conference on Machine Learning
+  (ICML)},
+pp. \bfpage{3540}--\blpage{3549}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Ahn et~al.}{2022}]{ahn2022saycan}
+\begin{bchapter}
+\bauthor{\bsnm{Ahn}, \binits{M.}},
+\bauthor{\bsnm{Brohan}, \binits{A.}},
+\bauthor{\bsnm{Brown}, \binits{N.}},
+\bauthor{\bsnm{Chebotar}, \binits{Y.}},
+\bauthor{\bsnm{Cortes}, \binits{O.}},
+\bauthor{\bsnm{David}, \binits{B.}},
+\bauthor{\bsnm{Finn}, \binits{C.}},
+\bauthor{\bsnm{Fu}, \binits{C.}},
+\bauthor{\bsnm{Gopalakrishnan}, \binits{K.}},
+\bauthor{\bsnm{Hausman}, \binits{K.}}, \betal:
+\bctitle{Do as {I} can, not as {I} say: Grounding language in robotic
+  affordances}.
+In: \bbtitle{Proceedings of the Conference on Robot Learning (CoRL)},
+pp. \bfpage{287}--\blpage{318}
+(\byear{2022})
+\end{bchapter}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Huang et~al.}{2022}]{huang2022inner}
+\begin{bchapter}
+\bauthor{\bsnm{Huang}, \binits{W.}},
+\bauthor{\bsnm{Xia}, \binits{F.}},
+\bauthor{\bsnm{Xiao}, \binits{T.}},
+\bauthor{\bsnm{Chan}, \binits{H.}},
+\bauthor{\bsnm{Liang}, \binits{J.}},
+\bauthor{\bsnm{Florence}, \binits{P.}},
+\bauthor{\bsnm{Zeng}, \binits{A.}},
+\bauthor{\bsnm{Tompson}, \binits{J.}},
+\bauthor{\bsnm{Mordatch}, \binits{I.}},
+\bauthor{\bsnm{Chebotar}, \binits{Y.}}, \betal:
+\bctitle{Inner monologue: Embodied reasoning through planning with language
+  models}.
+In: \bbtitle{Proceedings of the Conference on Robot Learning (CoRL)},
+pp. \bfpage{1769}--\blpage{1782}
+(\byear{2022})
+\end{bchapter}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{Liang et~al.}{2023}]{liang2023code}
+\begin{bchapter}
+\bauthor{\bsnm{Liang}, \binits{J.}},
+\bauthor{\bsnm{Huang}, \binits{W.}},
+\bauthor{\bsnm{Xia}, \binits{F.}},
+\bauthor{\bsnm{Xu}, \binits{P.}},
+\bauthor{\bsnm{Hausman}, \binits{K.}},
+\bauthor{\bsnm{Ichter}, \binits{B.}},
+\bauthor{\bsnm{Florence}, \binits{P.}},
+\bauthor{\bsnm{Zeng}, \binits{A.}}:
+\bctitle{Code as policies: Language model programs for embodied control}.
+In: \bbtitle{Proceedings of the IEEE International Conference on Robotics and
+  Automation (ICRA)},
+pp. \bfpage{9493}--\blpage{9500}
+(\byear{2023}).
+\doiurl{10.1109/ICRA48891.2023.10160591}
+\end{bchapter}
+\endbibitem
+
+%%% 28
+\bibitem[\protect\citeauthoryear{Driess et~al.}{2023}]{driess2023palme}
+\begin{bchapter}
+\bauthor{\bsnm{Driess}, \binits{D.}},
+\bauthor{\bsnm{Xia}, \binits{F.}},
+\bauthor{\bsnm{Sajjadi}, \binits{M.S.M.}},
+\bauthor{\bsnm{Lynch}, \binits{C.}},
+\bauthor{\bsnm{Chowdhery}, \binits{A.}},
+\bauthor{\bsnm{Ichter}, \binits{B.}},
+\bauthor{\bsnm{Wahid}, \binits{A.}},
+\bauthor{\bsnm{Tompson}, \binits{J.}},
+\bauthor{\bsnm{Vuong}, \binits{Q.}},
+\bauthor{\bsnm{Yu}, \binits{T.}}, \betal:
+\bctitle{{PaLM-E}: An embodied multimodal language model}.
+In: \bbtitle{Proceedings of the International Conference on Machine Learning
+  (ICML)},
+pp. \bfpage{8469}--\blpage{8488}
+(\byear{2023})
+\end{bchapter}
+\endbibitem
+
+%%% 29
+\bibitem[\protect\citeauthoryear{Chi et~al.}{2025}]{chi2025vlaos}
+\begin{botherref}
+\oauthor{\bsnm{Chi}, \binits{Z.}},
+\oauthor{\bsnm{Zhang}, \binits{T.}},
+\oauthor{\bsnm{Li}, \binits{Y.}},
+\oauthor{\bsnm{Liu}, \binits{X.}},
+\oauthor{\bsnm{Geng}, \binits{Y.}},
+\oauthor{\bsnm{Wu}, \binits{Y.}},
+\oauthor{\bsnm{Qin}, \binits{Y.}},
+\oauthor{\bsnm{Song}, \binits{S.}},
+\oauthor{\bsnm{Zhu}, \binits{Y.}},
+\oauthor{\bsnm{Shao}, \binits{L.}}:
+{VLA-OS}: Structuring and dissecting planning representations and paradigms in
+  vision-language-action models.
+arXiv preprint arXiv:2506.17561
+(2025)
+\end{botherref}
+\endbibitem
+
+%%% 30
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2023}]{wang2023planningtokens}
+\begin{botherref}
+\oauthor{\bsnm{Wang}, \binits{X.}},
+\oauthor{\bsnm{Caccia}, \binits{L.}},
+\oauthor{\bsnm{Ostapenko}, \binits{O.}},
+\oauthor{\bsnm{Yuan}, \binits{X.}},
+\oauthor{\bsnm{Wang}, \binits{W.Y.}},
+\oauthor{\bsnm{Sordoni}, \binits{A.}}:
+Guiding language model reasoning with planning tokens.
+arXiv preprint arXiv:2310.05707
+(2023)
+\end{botherref}
+\endbibitem
+
+%%% 31
+\bibitem[\protect\citeauthoryear{Shridhar et~al.}{2020}]{shridhar2020alfred}
+\begin{bchapter}
+\bauthor{\bsnm{Shridhar}, \binits{M.}},
+\bauthor{\bsnm{Thomason}, \binits{J.}},
+\bauthor{\bsnm{Gordon}, \binits{D.}},
+\bauthor{\bsnm{Bisk}, \binits{Y.}},
+\bauthor{\bsnm{Han}, \binits{W.}},
+\bauthor{\bsnm{Mottaghi}, \binits{R.}},
+\bauthor{\bsnm{Zettlemoyer}, \binits{L.}},
+\bauthor{\bsnm{Fox}, \binits{D.}}:
+\bctitle{{ALFRED}: A benchmark for interpreting grounded language for everyday
+  tasks}.
+In: \bbtitle{Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR)},
+pp. \bfpage{10740}--\blpage{10749}
+(\byear{2020}).
+\doiurl{10.1109/CVPR42600.2020.01075}
+\end{bchapter}
+\endbibitem
+
+%%% 32
+\bibitem[\protect\citeauthoryear{Kolve et~al.}{2017}]{kolve2017ai2thor}
+\begin{botherref}
+\oauthor{\bsnm{Kolve}, \binits{E.}},
+\oauthor{\bsnm{Mottaghi}, \binits{R.}},
+\oauthor{\bsnm{Han}, \binits{W.}},
+\oauthor{\bsnm{VanderBilt}, \binits{E.}},
+\oauthor{\bsnm{Weihs}, \binits{L.}},
+\oauthor{\bsnm{Herrasti}, \binits{A.}},
+\oauthor{\bsnm{Deitke}, \binits{M.}},
+\oauthor{\bsnm{Ehsani}, \binits{K.}},
+\oauthor{\bsnm{Gordon}, \binits{D.}},
+\oauthor{\bsnm{Zhu}, \binits{Y.}}, et al.:
+{AI2-THOR}: An interactive 3d environment for visual {AI}.
+arXiv preprint arXiv:1712.05474
+(2017)
+\end{botherref}
+\endbibitem
+
+%%% 33
+\bibitem[\protect\citeauthoryear{Min et~al.}{2022}]{min2022film}
+\begin{bchapter}
+\bauthor{\bsnm{Min}, \binits{S.Y.}},
+\bauthor{\bsnm{Chaplot}, \binits{D.S.}},
+\bauthor{\bsnm{Ravikumar}, \binits{P.}},
+\bauthor{\bsnm{Bisk}, \binits{Y.}},
+\bauthor{\bsnm{Salakhutdinov}, \binits{R.}}:
+\bctitle{{FILM}: Following instructions in language with modular methods}.
+In: \bbtitle{Proceedings of the International Conference on Learning
+  Representations (ICLR)}
+(\byear{2022})
+\end{bchapter}
+\endbibitem
+
+%%% 34
+\bibitem[\protect\citeauthoryear{Blukis et~al.}{2022}]{blukis2022hlsm}
+\begin{bchapter}
+\bauthor{\bsnm{Blukis}, \binits{V.}},
+\bauthor{\bsnm{Paxton}, \binits{C.}},
+\bauthor{\bsnm{Fox}, \binits{D.}},
+\bauthor{\bsnm{Garg}, \binits{A.}},
+\bauthor{\bsnm{Artzi}, \binits{Y.}}:
+\bctitle{A persistent spatial semantic representation for high-level natural
+  language instruction execution}.
+In: \bbtitle{Proceedings of the Conference on Robot Learning (CoRL)},
+pp. \bfpage{706}--\blpage{717}
+(\byear{2022})
+\end{bchapter}
+\endbibitem
+
+%%% 35
+\bibitem[\protect\citeauthoryear{Chung et~al.}{2024}]{chung2024flant5}
+\begin{barticle}
+\bauthor{\bsnm{Chung}, \binits{H.W.}},
+\bauthor{\bsnm{Hou}, \binits{L.}},
+\bauthor{\bsnm{Longpre}, \binits{S.}},
+\bauthor{\bsnm{Zoph}, \binits{B.}},
+\bauthor{\bsnm{Tay}, \binits{Y.}},
+\bauthor{\bsnm{Fedus}, \binits{W.}},
+\bauthor{\bsnm{Li}, \binits{Y.}},
+\bauthor{\bsnm{Wang}, \binits{X.}},
+\bauthor{\bsnm{Dehghani}, \binits{M.}},
+\bauthor{\bsnm{Brahma}, \binits{S.}}, \betal:
+\batitle{Scaling instruction-finetuned language models}.
+\bjtitle{Journal of Machine Learning Research}
+\bvolume{25}(\bissue{70}),
+\bfpage{1}--\blpage{53}
+(\byear{2024})
+\end{barticle}
+\endbibitem
+
+%%% 36
+\bibitem[\protect\citeauthoryear{Oquab et~al.}{2024}]{oquab2024dinov2}
+\begin{botherref}
+\oauthor{\bsnm{Oquab}, \binits{M.}},
+\oauthor{\bsnm{Darcet}, \binits{T.}},
+\oauthor{\bsnm{Moutakanni}, \binits{T.}},
+\oauthor{\bsnm{Vo}, \binits{H.}},
+\oauthor{\bsnm{Szafraniec}, \binits{M.}},
+\oauthor{\bsnm{Khalidov}, \binits{V.}},
+\oauthor{\bsnm{Fernandez}, \binits{P.}},
+\oauthor{\bsnm{Haziza}, \binits{D.}},
+\oauthor{\bsnm{Massa}, \binits{F.}},
+\oauthor{\bsnm{El-Nouby}, \binits{A.}}, et al.:
+{DINOv2}: Learning robust visual features without supervision.
+Transactions on Machine Learning Research
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 37
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2020}]{wang2020minilm}
+\begin{bchapter}
+\bauthor{\bsnm{Wang}, \binits{W.}},
+\bauthor{\bsnm{Wei}, \binits{F.}},
+\bauthor{\bsnm{Dong}, \binits{L.}},
+\bauthor{\bsnm{Bao}, \binits{H.}},
+\bauthor{\bsnm{Yang}, \binits{N.}},
+\bauthor{\bsnm{Zhou}, \binits{M.}}:
+\bctitle{{MiniLM}: Deep self-attention distillation for task-agnostic
+  compression of pre-trained transformers}.
+In: \bbtitle{Advances in Neural Information Processing Systems (NeurIPS)},
+vol. \bseriesno{33},
+pp. \bfpage{5776}--\blpage{5788}
+(\byear{2020})
+\end{bchapter}
+\endbibitem
+
+\end{thebibliography}

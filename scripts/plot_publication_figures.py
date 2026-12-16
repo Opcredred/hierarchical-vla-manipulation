@@ -171,20 +171,21 @@ def main():
     ax.set_xlabel('Training Steps (x 1,000)')
     ax.set_ylabel('Held-Out Action Accuracy (%)')
     ax.set_title('ALFRED Offline Policy Learning Curves Across 40,000 Training Steps')
-    ax.legend(loc='lower right')
+    ax.set_ylim(71.5, 88.5)
+    ax.legend(loc='lower right', framealpha=0.95)
     ax.grid(True, linestyle='--', alpha=0.5)
     
-    # Annotate final executor margin
+    # Annotate final executor margin (inside upper plot area)
     if s_ex and a_ex and s_fg and a_fg:
         ax.annotate(f'+{a_ex[-1] - a_fg[-1]:.2f} pp Advantage\n({a_ex[-1]:.2f}% vs {a_fg[-1]:.2f}%)',
-                    xy=(s_ex[-1], a_ex[-1]), xytext=(s_ex[-1] - 12, a_ex[-1] + 2),
+                    xy=(s_ex[-1], a_ex[-1]), xytext=(s_ex[-1] - 18, 86.3),
                     arrowprops=dict(facecolor='black', shrink=0.05, width=1, headwidth=6),
                     fontsize=10, fontweight='bold', color='#0D47A1')
     
-    # Annotate plateau at step 40k
+    # Annotate plateau at step 40k (inside clean gap between curves)
     if s_fs and a_fs:
         ax.annotate(f'Flat Plateau at 40k:\n{a_fs[-1]:.2f}% (s) vs {a_fg[-1]:.2f}% (g)',
-                    xy=(s_fs[-1], a_fs[-1]), xytext=(s_fs[-1] - 14, a_fs[-1] - 8),
+                    xy=(s_fs[-1], a_fs[-1]), xytext=(s_fs[-1] - 18.5, 80.8),
                     arrowprops=dict(facecolor='#2E7D32', shrink=0.05, width=1, headwidth=6),
                     fontsize=10, fontweight='bold', color='#1B5E20')
         

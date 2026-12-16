@@ -97,11 +97,13 @@ When $\mathcal{I}$ spans multiple sequential stages, $\pi_{\text{mono}}$ must im
 
 To resolve this ambiguity, we factorize the long-horizon control policy into a two-level temporal hierarchy comprising a high-level multimodal semantic planner $\pi_{\text{plan}}$ and a low-level closed-loop visuomotor executor $\pi_{\text{exec}}$:
 \begin{equation}\label{eq:hier}
+\begin{aligned}
     \pi_{\text{hier}}(\mathbf{a}_t \mid \mathcal{I}, \mathcal{O}_t, \mathbf{q}_t, \mathcal{M}_t)
-    = \sum_{s_k \in \mathcal{S}}
-    \underbrace{\pi_{\text{exec}}(\mathbf{a}_t, \mathbf{M}_t, p_t^{\text{done}} \mid s_k, \mathcal{O}_t, \mathbf{q}_t)}_{\text{Low-Level Affordance Control}}
-    \cdot
+    &= \sum_{s_k \in \mathcal{S}}
+    \underbrace{\pi_{\text{exec}}(\mathbf{a}_t, \mathbf{M}_t, p_t^{\text{done}} \mid s_k, \mathcal{O}_t, \mathbf{q}_t)}_{\text{Low-Level Affordance Control}} \\
+    &\qquad\quad \cdot
     \underbrace{\pi_{\text{plan}}(s_k \mid \mathcal{I}, \mathcal{O}_t, \mathcal{M}_t)}_{\text{High-Level Semantic Planning}},
+\end{aligned}
 \end{equation}
 where $s_k$ denotes the active atomic subgoal directive and $\mathcal{M}_t = [s_1, s_2, \dots, s_{k-1}]$ is an explicit execution memory buffer recording all subgoals verified as completed prior to timestep $t$. Figure~\ref{fig:arch} illustrates the complete two-tier architecture and inter-tier communication loop.
 
@@ -178,21 +180,23 @@ All models were trained on a single NVIDIA L4 GPU (24~GB VRAM) using AdamW with 
 
 \begin{table}[t]
 \caption{Exact model architecture and optimization hyperparameters across all three benchmarks (verified against archived \texttt{config.json} files in \texttt{runs/}).}\label{tab:hyperparams}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}llll}
 \toprule
-\textbf{Component / Setting} & \textbf{RLBench (PerAct-18 r4)} & \textbf{CALVIN (ABC \& D)} & \textbf{ALFRED (g \& s)} \\
+\textbf{Setting} & \textbf{RLBench (r4)} & \textbf{CALVIN (ABC \& D)} & \textbf{ALFRED (g \& s)} \\
 \midrule
 Planner backbone & Flan-T5-base (248M) & Flan-T5-base (248M) & Flan-T5-base (248M) \\
-Planner visual prefix & 17 DINOv2 ViT-S tokens & 17 DINOv2 ViT-S tokens & 17 DINOv2 ViT-S tokens \\
-Planner training & 3 epochs (3,786 steps) & 3 epochs (3,453 steps, D) & 3 epochs (14,379 steps) \\
-Planner lr / vis lr & $5\times 10^{-4}$ / $1\times 10^{-3}$ & $5\times 10^{-4}$ / $1\times 10^{-3}$ & $5\times 10^{-4}$ / $1\times 10^{-3}$ \\
-Executor vision & DINOv2 ViT-S (8/12 frozen) & DINOv2 ViT-S (8/12 frozen) & DINOv2 ViT-S (8/12 frozen) \\
-Executor text & MiniLM-L6-v2 (frozen) & MiniLM-L6-v2 (frozen) & MiniLM-L6-v2 (frozen) \\
-Fusion trunk & 4 layers, $d=384$, 6 heads & 4 layers, $d=384$, 6 heads & 4 layers, $d=384$, 6 heads \\
-Executor inputs & Front $224^2$ + XYZ, Wrist $112^2$ & Static $224^2$, Gripper $112^2$ & Ego RGB $224^2$ ($16^2$ mask) \\
-Executor steps / batch & 20,000 / 32 & 60k (ABC) / 40k (D) / 16$\times$4 & 40,000 / 64 \\
-Executor lr / ViT lr & $3\times 10^{-4}$ / $3\times 10^{-5}$ & $3\times 10^{-4}$ / $3\times 10^{-5}$ & $3\times 10^{-4}$ / $3\times 10^{-5}$ \\
-Random seeds evaluated & 3 seeds ($s_0, s_1, s_2$) & 1 seed ($s_0$) & 1 seed ($s_0$) \\
+Visual prefix & 17 DINOv2 tokens & 17 DINOv2 tokens & 17 DINOv2 tokens \\
+Planner epochs & 3 (3,786 steps) & 3 (3,453 steps, D) & 3 (14,379 steps) \\
+Planner lr / vis lr & $5{\times}10^{-4}$ / $10^{-3}$ & $5{\times}10^{-4}$ / $10^{-3}$ & $5{\times}10^{-4}$ / $10^{-3}$ \\
+Executor vision & DINOv2-S (8/12 froz.) & DINOv2-S (8/12 froz.) & DINOv2-S (8/12 froz.) \\
+Executor text & MiniLM-L6-v2 (froz.) & MiniLM-L6-v2 (froz.) & MiniLM-L6-v2 (froz.) \\
+Fusion trunk & 4L, $d{=}384$, 6H & 4L, $d{=}384$, 6H & 4L, $d{=}384$, 6H \\
+Visual inputs & Frt $224^2$+XYZ, Wr $112^2$ & Stat $224^2$, Grip $112^2$ & Ego $224^2$ ($16^2$ mask) \\
+Steps / batch & 20,000 / 32 & 60k/40k / 16$\times$4 & 40,000 / 64 \\
+Exec. lr / ViT lr & $3{\times}10^{-4}$ / $3{\times}10^{-5}$ & $3{\times}10^{-4}$ / $3{\times}10^{-5}$ & $3{\times}10^{-4}$ / $3{\times}10^{-5}$ \\
+Random seeds & 3 ($s_0, s_1, s_2$) & 1 ($s_0$) & 1 ($s_0$) \\
 \botrule
 \end{tabular*}
 \end{table}
@@ -231,9 +235,11 @@ Table~\ref{tab:rlbench} and Figure~\ref{fig:rlbench} summarize RLBench PerAct-18
 
 \begin{table}[t]
 \caption{RLBench PerAct-18 evaluation (Recipe \texttt{r4} across 3 independent random seeds $s_0, s_1, s_2$, $N=1,350$ episodes/architecture) versus CoppeliaSim Expert Oracle. Per-task rows report Seed $s_0$ ($N=25$/task) and 3-seed means $\pm$ SD ($N=75$/task).}\label{tab:rlbench}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccccc}
 \toprule
-\textbf{Task Name} & \textbf{Oracle} & \textbf{Flat ($s_0$)} & \textbf{Hier. ($s_0$)} & \textbf{3-Seed Flat} & \textbf{3-Seed Hier. (Ours)} \\
+\textbf{Task Name} & \textbf{Oracle} & \textbf{Flat ($s_0$)} & \textbf{Hier. ($s_0$)} & \textbf{3-Seed Flat} & \textbf{3-Seed Hier.} \\
 \midrule
 close jar\footnotemark[1]         &   0.0\% &  0.0\% & \textbf{28.0\%} &  6.7\% $\pm$ 6.1\% & \textbf{25.3\% $\pm$ 8.3\%} \\
 insert onto square peg            & 100.0\% &  0.0\% &  0.0\% &  0.0\% $\pm$ 0.0\% &  0.0\% $\pm$ 0.0\% \\
@@ -258,7 +264,7 @@ Seed $s_0$ Macro (450 eps)        & 88.22\% & 13.11\% & \textbf{16.00\%} & \mult
 Seed $s_1$ Macro (450 eps)        & ---     & 14.89\% & \textbf{17.56\%} & \multicolumn{2}{c}{$\Delta = +2.67$ pp ($+17.93\%$ rel.)} \\
 Seed $s_2$ Macro (450 eps)        & ---     & 12.44\% & \textbf{18.44\%} & \multicolumn{2}{c}{$\Delta = +6.00$ pp ($+48.23\%$ rel.)} \\
 \midrule
-\textbf{3-Seed Aggregate ($N=1,350$)} & \textbf{88.22\%} & \multicolumn{2}{c}{182/1,350 vs. \textbf{234/1,350}} & 13.48\% $\pm$ 1.27\% & \textbf{17.33\% $\pm$ 1.24\%} \\
+\textbf{3-Seed Aggregate ($N{=}1,350$)} & \textbf{88.22\%} & \multicolumn{2}{c}{182/1,350 vs. \textbf{234/1,350}} & 13.48\% $\pm$ 1.27\% & \textbf{17.33\% $\pm$ 1.24\%} \\
 \botrule
 \end{tabular*}
 \footnotetext{Pooled 3-seed two-proportion test: $z = 2.772, p = 0.0056$ ($+3.85 \pm 1.86$ pp, $+28.59\%$ relative); paired $t$-test across seed means: $t = 3.58$, one-sided $p = 0.035$, two-sided $p = 0.070$.}
@@ -285,9 +291,11 @@ Table~\ref{tab:calvin} and Figure~\ref{fig:calvin} present the 16,600 closed-loo
 
 \begin{table}[t]
 \caption{CALVIN closed-loop evaluation across Protocols P1 and P2 ($N=1,000$ chains per primary arm; $N=200$ chains per planner ablation, seed $s_0$).}\label{tab:calvin}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc}
 \toprule
-\textbf{Model / Protocol} & \textbf{Mean Subgoals} & $\ge 1$ & $\ge 2$ & $\ge 3$ & $\ge 4$ & $5/5$ \\
+\textbf{Model / Protocol} & \textbf{Mean} & $\ge 1$ & $\ge 2$ & $\ge 3$ & $\ge 4$ & $5/5$ \\
 \midrule
 \multicolumn{7}{l}{\emph{Split ABC$\to$D --- Protocol P2 (Compound Instructions, No Stage Cues)}} \\
 Hierarchical (Default Gate) & \textbf{0.789 $\pm$ 0.070}\footnotemark[1] & \textbf{46.0\%} & \textbf{19.3\%} & \textbf{8.4\%} & \textbf{3.8\%} & \textbf{1.4\%} (14) \\
@@ -298,23 +306,23 @@ RT-1 Baseline               & 0.127 $\pm$ 0.025\footnotemark[1] & 11.0\% &  1.4\
 Hierarchical (Default Gate) & 0.652 & 39.7\% & \textbf{16.3\%} & \textbf{5.9\%} & \textbf{2.7\%} & \textbf{0.6\%} \\
 Flat Baseline               & 0.645 & \textbf{43.7\%} & 14.2\% & 4.3\% & 1.7\% & 0.6\% \\
 RT-1 Baseline               & 0.286 & 25.1\% &  2.9\% & 0.5\% & 0.1\% & 0.0\% \\
-Executor Raw (Oracle Subgoals) & 1.048 & 57.1\% & 27.5\% & 12.9\% & 5.2\% & 2.1\% \\
+Executor Raw (Oracle)       & 1.048 & 57.1\% & 27.5\% & 12.9\% & 5.2\% & 2.1\% \\
 \midrule
 \multicolumn{7}{l}{\emph{Split D$\to$D --- Protocol P2 (Compound Instructions \& Planner Ablations)}} \\
-\textbf{Hierarchical (Calibrated Gate)} & \textbf{1.572 $\pm$ 0.093}\footnotemark[1] & \textbf{71.5\%} & \textbf{41.2\%} & \textbf{23.7\%} & \textbf{13.8\%} & \textbf{7.0\%} (70) \\
+\textbf{Hierarchical (Calibrated)} & \textbf{1.572 $\pm$ 0.093}\footnotemark[1] & \textbf{71.5\%} & \textbf{41.2\%} & \textbf{23.7\%} & \textbf{13.8\%} & \textbf{7.0\%} (70) \\
 Hierarchical (Default Gate) & 1.148 $\pm$ 0.080\footnotemark[1] & 62.3\% & 27.4\% & 14.2\% & 7.6\% & 3.3\% (33) \\
-Hierarchical ($-$Memory, $N=200$) & 0.745 $\pm$ 0.068\footnotemark[1] & 72.5\% &  2.0\% & 0.0\% & 0.0\% & 0.0\% \\
-Hierarchical ($-$Vision, $N=200$) & 1.065 $\pm$ 0.180\footnotemark[1] & 58.5\% & 25.0\% & 12.5\% & 7.5\% & 3.0\% \\
-Hierarchical ($-$Plan Tokens, $N=200$) & 1.065 $\pm$ 0.180\footnotemark[1] & 58.5\% & 25.0\% & 12.5\% & 7.5\% & 3.0\% \\
+Hier. ($-$Memory, $N{=}200$) & 0.745 $\pm$ 0.068\footnotemark[1] & 72.5\% &  2.0\% & 0.0\% & 0.0\% & 0.0\% \\
+Hier. ($-$Vision, $N{=}200$) & 1.065 $\pm$ 0.180\footnotemark[1] & 58.5\% & 25.0\% & 12.5\% & 7.5\% & 3.0\% \\
+Hier. ($-$Plan Tok., $N{=}200$) & 1.065 $\pm$ 0.180\footnotemark[1] & 58.5\% & 25.0\% & 12.5\% & 7.5\% & 3.0\% \\
 Flat Baseline               & 0.125 $\pm$ 0.021\footnotemark[1] & 11.9\% &  0.6\% & 0.0\% & 0.0\% & 0.0\% \\
 RT-1 Baseline               & 0.101 $\pm$ 0.020\footnotemark[1] &  9.1\% &  1.0\% & 0.0\% & 0.0\% & 0.0\% \\
 \midrule
 \multicolumn{7}{l}{\emph{Split D$\to$D --- Protocol P1 (Environment-Segmented Subtasks)}} \\
-\textbf{Hierarchical (Calibrated Gate)} & \textbf{1.502 $\pm$ 0.092}\footnotemark[1] & \textbf{68.7\%} & \textbf{39.0\%} & \textbf{23.1\%} & \textbf{13.1\%} & \textbf{6.3\%} \\
+\textbf{Hierarchical (Calibrated)} & \textbf{1.502 $\pm$ 0.092}\footnotemark[1] & \textbf{68.7\%} & \textbf{39.0\%} & \textbf{23.1\%} & \textbf{13.1\%} & \textbf{6.3\%} \\
 Hierarchical (Default Gate) & 1.070 & 59.5\% & 26.2\% & 13.1\% & 5.7\% & 2.5\% \\
 Flat Baseline               & 0.598 & 41.7\% & 13.0\% & 3.9\% & 1.2\% & 0.0\% \\
 RT-1 Baseline               & 0.308 & 25.3\% &  4.3\% & 0.8\% & 0.4\% & 0.0\% \\
-Executor Raw (Oracle Subgoals) & 1.920 & 77.0\% & 50.7\% & 31.3\% & 21.0\% & 12.0\% \\
+Executor Raw (Oracle)       & 1.920 & 77.0\% & 50.7\% & 31.3\% & 21.0\% & 12.0\% \\
 \botrule
 \end{tabular*}
 \footnotetext{For benchmark context, play-pretrained SOTA systems trained on 2.4M unannotated play frames reach 3.83 (HULC~\cite{mees2022hulc}), 4.21 (MDT~\cite{reuss2024mdt}), and 4.41 (GR-1~\cite{wu2024gr1}) on Split D under P1; our models train strictly on $\sim$34k language-annotated windows to isolate architectural factorization.}
@@ -339,15 +347,17 @@ On 18,774 held-out ALFRED validation frames at Step 40,000 (Table~\ref{tab:alfre
 
 \begin{table}[t]
 \caption{ALFRED offline held-out validation metrics at completed Step 40,000 checkpoints (18,774 validation frames from re-rendered trajectories).}\label{tab:alfred_offline}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc}
 \toprule
-\textbf{Model} & \textbf{Text Input} & \textbf{Step} & \textbf{Val Loss} & \textbf{Action Acc} & \textbf{Done Acc} & \textbf{Mask Hit} \\
+\textbf{Model} & \textbf{Input} & \textbf{Step} & \textbf{Val Loss} & \textbf{Action} & \textbf{Done} & \textbf{Mask} \\
 \midrule
-\textbf{Subgoal Executor (Ours)} & PDDL Subgoal & 40,000 & \textbf{0.7380} & \textbf{85.65\%} & 96.24\% & \textbf{77.00\%} \\
-Flat Goal Baseline (\texttt{flat\_g}) & Goal-only (\texttt{g}) & 40,000 & 0.9315 & 78.20\% & 98.68\% & 71.80\% \\
-Flat Step Baseline (\texttt{flat\_s}) & Goal + Steps (\texttt{s}) & 40,000 & 0.9035 & 78.34\% & \textbf{98.93\%} & 73.68\% \\
+\textbf{Subgoal Executor} & PDDL & 40k & \textbf{0.7380} & \textbf{85.65\%} & 96.24\% & \textbf{77.00\%} \\
+Flat Goal (\texttt{flat\_g}) & Goal (\texttt{g}) & 40k & 0.9315 & 78.20\% & 98.68\% & 71.80\% \\
+Flat Step (\texttt{flat\_s}) & Steps (\texttt{s}) & 40k & 0.9035 & 78.34\% & \textbf{98.93\%} & 73.68\% \\
 \midrule
-\textbf{Delta (Exec. vs. Flat Goal)} & --- & 40,000 & \textbf{$-$0.1936} & \textbf{+7.45 pp} & $-$2.44 pp & \textbf{+5.19 pp} \\
+\textbf{$\Delta$ (Exec. vs. Flat)} & --- & 40k & \textbf{$-$0.1936} & \textbf{+7.45 pp} & $-$2.44 pp & \textbf{+5.19 pp} \\
 \botrule
 \end{tabular*}
 \footnotetext{At 3 epochs (Step 14,379), \texttt{planner\_s\_s0} reaches 89.65\% exact-plan and 95.12\% first-subgoal accuracy versus 71.09\% and 83.98\% for \texttt{planner\_g\_s0}.}
@@ -357,21 +367,23 @@ In closed-loop AI2-THOR rollouts across all 6,564 episodes (Tables~\ref{tab:alfr
 
 \begin{table}[t]
 \caption{ALFRED closed-loop evaluation across 100\% of Valid Seen (820 episodes, $N=2,109$ goal conditions) and Valid Unseen (821 episodes, $N=2,120$ goal conditions) across Goal-only (\texttt{g}) and Step-by-Step (\texttt{s}) tracks (6,564 total completed episodes).}\label{tab:alfred_eval}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}llcccc}
 \toprule
-\textbf{Split / Track} & \textbf{Model} & \textbf{Episodes} & \textbf{Task SR} & \textbf{Micro GC-SR} & \textbf{Mean Steps} \\
+\textbf{Split / Track} & \textbf{Model} & \textbf{Eps} & \textbf{Task SR} & \textbf{Micro GC-SR} & \textbf{Steps} \\
 \midrule
-Valid Seen (\texttt{g}) & Flat Goal & 820 / 820 & 0.12\% (1/820) & 6.07\% (128/2,109) & 27.35 \\
-& \textbf{Hierarchical Goal} & 820 / 820 & 0.12\% (1/820) & \textbf{6.31\%} (133/2,109) & 27.64 \\
+Valid Seen (\texttt{g}) & Flat Goal & 820 & 0.12\% (1/820) & 6.07\% (128/2,109) & 27.35 \\
+& \textbf{Hierarchical Goal} & 820 & 0.12\% (1/820) & \textbf{6.31\%} (133/2,109) & 27.64 \\
 \midrule
-Valid Seen (\texttt{s}) & Flat Step & 820 / 820 & 0.49\% (4/820) & 6.54\% (138/2,109) & 46.23 \\
-& \textbf{Hierarchical Step} & 820 / 820 & 0.49\% (4/820) & \textbf{6.59\%} (139/2,109) & \textbf{45.14} \\
+Valid Seen (\texttt{s}) & Flat Step & 820 & 0.49\% (4/820) & 6.54\% (138/2,109) & 46.23 \\
+& \textbf{Hierarchical Step} & 820 & 0.49\% (4/820) & \textbf{6.59\%} (139/2,109) & \textbf{45.14} \\
 \midrule
-Valid Unseen (\texttt{g}) & Flat Goal & 821 / 821 & 0.00\% (0/821) & 6.37\% (135/2,120) & 17.39 \\
-& \textbf{Hierarchical Goal} & 821 / 821 & 0.00\% (0/821) & \textbf{6.42\%} (136/2,120) & 61.69 \\
+Valid Unseen (\texttt{g}) & Flat Goal & 821 & 0.00\% (0/821) & 6.37\% (135/2,120) & 17.39 \\
+& \textbf{Hierarchical Goal} & 821 & 0.00\% (0/821) & \textbf{6.42\%} (136/2,120) & 61.69 \\
 \midrule
-Valid Unseen (\texttt{s}) & Flat Step & 821 / 821 & 0.00\% (0/821) & 6.84\% (145/2,120) & 106.40 \\
-& \textbf{Hierarchical Step} & 821 / 821 & 0.00\% (0/821) & \textbf{7.08\%} (150/2,120) & 218.50 \\
+Valid Unseen (\texttt{s}) & Flat Step & 821 & 0.00\% (0/821) & 6.84\% (145/2,120) & 106.40 \\
+& \textbf{Hierarchical Step} & 821 & 0.00\% (0/821) & \textbf{7.08\%} (150/2,120) & 218.50 \\
 \botrule
 \end{tabular*}
 \footnotetext{Initial $t=0$ exact-plan accuracy rises from 30.49\% (\texttt{g}) to 72.68\% (\texttt{s}) on Valid Seen and from 34.23\% (\texttt{g}) to 75.03\% (\texttt{s}) on Valid Unseen.}
@@ -379,9 +391,11 @@ Valid Unseen (\texttt{s}) & Flat Step & 821 / 821 & 0.00\% (0/821) & 6.84\% (145
 
 \begin{table}[t]
 \caption{ALFRED Goal-only (\texttt{g}) per-task breakdown across all 820 Valid Seen and 821 Valid Unseen episodes.}\label{tab:alfred_tasks}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccccc}
 \toprule
-& \multicolumn{4}{c}{\textbf{Valid Seen (820 Episodes)}} & \multicolumn{4}{c}{\textbf{Valid Unseen (821 Episodes)}} \\
+& \multicolumn{4}{c}{\textbf{Valid Seen (820 Eps)}} & \multicolumn{4}{c}{\textbf{Valid Unseen (821 Eps)}} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}
 \textbf{Task Category} & \multicolumn{2}{c}{Flat (\texttt{g})} & \multicolumn{2}{c}{Hier. (\texttt{g})} & \multicolumn{2}{c}{Flat (\texttt{g})} & \multicolumn{2}{c}{Hier. (\texttt{g})} \\
 & SR & GC-SR & SR & GC-SR & SR & GC-SR & SR & GC-SR \\
