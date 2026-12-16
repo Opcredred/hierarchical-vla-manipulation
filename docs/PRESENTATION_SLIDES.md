@@ -11,9 +11,9 @@
 ### Enhancing Long-Horizon Reasoning and Planning in Vision-Language-Action Models via Hierarchical Planner-Executor Architecture
 **Empirical Evaluation, Multi-Benchmark Ground Truth, and Mechanistic Insights**
 
-- **Robotics and Embodied AI Research Group**
+- **Author**: Dhruvin Bhandari (Sole Author · Independent Researcher, Ahmedabad, Gujarat, India · ORCID: 0009-0001-6706-5795)
 - **Evaluation Coverage**: 28,564 Closed-Loop Policy Rollouts (31,014 Total Evaluated Rollouts across RLBench, CALVIN, and ALFRED)
-- **Code & Bundle**: `docs/vla_hierarchical_paper_bundle.zip`
+- **Code & Data**: https://github.com/Opcredred/hierarchical-vla-manipulation
 
 ---
 

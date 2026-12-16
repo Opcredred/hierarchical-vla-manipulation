@@ -1,6 +1,6 @@
 # Enhancing Long-Horizon Reasoning and Planning in Vision-Language-Action Models via Hierarchical Planner-Executor Architecture
 
-**Vision-Language-Action Research Initiative**  
+**Dhruvin Bhandari** (Sole Author · Independent Researcher, Ahmedabad, Gujarat, India · ORCID: [0009-0001-6706-5795](https://orcid.org/0009-0001-6706-5795))  
 *Comprehensive Research Monograph & Final Empirical Evaluation Report*
 
 ---

@@ -6,6 +6,8 @@
 - **Components**:
   - **High-Level Multimodal Semantic Planner ($\pi_{\text{plan}}$)**: Fine-tuned Flan-T5-base (~248M parameters) augmented with $N_{\text{vis}} = 17$ projected visual prefix embeddings from a frozen DINOv2 ViT-S/14 backbone and an explicit completed-subgoal memory buffer $\mathcal{M}_t$. Autoregressively emits structured subgoal plans delimited by `[PLAN]` and `[END]` tokens.
   - **Low-Level Closed-Loop Visuomotor Executor ($\pi_{\text{exec}}$)**: DINOv2 ViT-S/14 visual encoder (first 8 transformer blocks frozen), frozen MiniLM-L6-v2 text encoder, and a 4-layer bidirectional multimodal fusion transformer ($d_{\text{model}}=384$, 6 heads). Outputs continuous/keyframe/discrete actions, $16\times 16$ spatial interaction affordance masks (ALFRED), and a learned binary subtask termination probability $p_t^{\text{done}} \in [0, 1]$ governed by a calibrated temporal gate ($\tau_{\text{done}}$, patience $P_{\text{done}}$, minimum execution guard $t_{\min}$).
+- **Author**: Dhruvin Bhandari (Sole Author · Independent Researcher, Ahmedabad, Gujarat, India · ORCID: [0009-0001-6706-5795](https://orcid.org/0009-0001-6706-5795))
+- **Repository**: https://github.com/Opcredred/hierarchical-vla-manipulation
 - **Date**: December 2026
 - **License**: Apache-2.0 (source code, audit scripts, and rollout evaluation logs). Underlying simulation benchmarks remain subject to their respective licenses (CALVIN: MIT; RLBench: Non-commercial/Academic; ALFRED: MIT).
 
