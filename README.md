@@ -1,12 +1,78 @@
 # Hierarchical Planner–Executor Vision–Language–Action (H-VLA) Architecture
 
-Code, training configurations, audited rollout evaluation dataset (**31,014 evaluated episodes**; **28,564 closed-loop policy rollouts**), and manuscript artifacts for:
+Code, training configurations, audited rollout evaluation dataset (**31,014 evaluated episodes**; **28,564 closed-loop policy rollouts**), live closed-loop simulator demonstrations, and manuscript artifacts for:
 
 > **"Long-Horizon Robotic Manipulation via Hierarchical Planner–Executor Factorization: A Controlled Multi-Benchmark Evaluation of Vision–Language–Action Architectures"**  
 > **Author:** Dhruvin Bhandari (ORCID: [0009-0001-6706-5795](https://orcid.org/0009-0001-6706-5795)) · Independent Researcher, Ahmedabad, Gujarat, India  
 *Prepared for submission to* **Autonomous Intelligent Systems** *(Springer Nature, e-ISSN 2730-616X)*
 
+![H-VLA Working Prototype Across Three Physics Simulators](docs/presentation_media/tri_benchmark_working_showcase.png)
+
+---
+
+## Live Closed-Loop Rollouts (3 Physics Simulators)
+
+All animations below are recorded directly from closed-loop policy rollouts in **PyBullet (CALVIN)**, **CoppeliaSim 4.1 (RLBench)**, and **AI2-THOR 2.1.0 (ALFRED)**.
+
+### 1. CALVIN (PyBullet) — 5-Step Continuous 7-DoF Long-Horizon Chaining
+
+| H-VLA vs. Matched Flat Baseline (Protocol P2, Chain #86) | Full 5/5 Chain Execution & Explicit Memory Trace |
+| :---: | :---: |
+| ![CALVIN H-VLA vs Flat Comparison](docs/presentation_media/calvin_hvla_vs_flat_comparison.gif) | ![CALVIN H-VLA 5/5 Chain](docs/presentation_media/calvin_hvla_5of5_chain.gif) |
+| *H-VLA solves all **5/5** sequential subgoals under compound instructions while the matched flat baseline stalls at **0/5**.* | *Tier 1 Planner updates completed-step memory $M_t$ as the calibrated termination gate verifies each subgoal.* |
+
+<details>
+<summary>View CALVIN 5/5 Keyframe Filmstrip</summary>
+
+![CALVIN 5/5 Keyframe Strip](docs/presentation_media/calvin_5of5_keyframe_strip.png)
+
+</details>
+
+### 2. RLBench (CoppeliaSim 4.1) — 3D Tabletop Keyframe Manipulation
+
+| `close_jar` (Recipe `r4`, Ep 4) | `turn_tap` (Recipe `r4`, Ep 0) |
+| :---: | :---: |
+| ![RLBench H-VLA Close Jar](docs/presentation_media/rlbench_hvla_close_jar.gif) | ![RLBench H-VLA Turn Tap](docs/presentation_media/rlbench_hvla_turn_tap.gif) |
+| *H-VLA 3-seed mean: **25.3% ± 8.3%** vs. Flat **6.7% ± 6.1%** (multi-stage lid pickup & jar placement).* | *H-VLA 3-seed mean: **80.0% ± 8.0%** vs. Flat **50.7% ± 10.1%** (+29.3 pp multi-stage lead).* |
+
+<details>
+<summary>View RLBench Keyframe Filmstrips (<code>close_jar</code> & <code>turn_tap</code>)</summary>
+
+![RLBench Close Jar Keyframe Strip](docs/presentation_media/rlbench_hvla_close_jar_keyframe_strip.png)
+![RLBench Turn Tap Keyframe Strip](docs/presentation_media/rlbench_hvla_turn_tap_keyframe_strip.png)
+
+</details>
+
+### 3. ALFRED (AI2-THOR 2.1.0) — 3D Household Multi-Stage Clean-and-Place
+
+![ALFRED H-VLA 4-Stage Clean and Place](docs/presentation_media/alfred_hvla_4stage_clean_and_place.gif)
+
+*Trial `T20190908_140701_251653`: **"Get wash rag wet and put it away in drawer."** H-VLA completes all 6 PDDL subgoals (**100% goal solved, SPL = 0.767, 0 API fails**) with Tier 2 predicted 16×16 spatial affordance masks.*
+
+<details>
+<summary>View ALFRED 6-Subgoal Keyframe Filmstrip</summary>
+
+![ALFRED 4-Stage Keyframe Strip](docs/presentation_media/alfred_4stage_keyframe_strip.png)
+
+</details>
+
+---
+
+## Architecture Overview
+
+<p align="center">
+  <img src="docs/presentation_media/architecture_simple.png" alt="H-VLA High-Level Architecture" width="75%" />
+</p>
+
+<details>
+<summary>View Full Technical System Architecture & Publication Figures (Fig. 1–4)</summary>
+
 ![System Architecture](docs/ais_submission/fig1_architecture.png)
+![RLBench Performance](docs/ais_submission/fig2_rlbench_performance.png)
+![CALVIN P2 Chaining](docs/ais_submission/fig3_calvin_p2_chaining.png)
+![ALFRED Parity Curves](docs/ais_submission/fig4_alfred_parity_curves.png)
+
+</details>
 
 ---
 
@@ -54,6 +120,7 @@ python scripts/plot_publication_figures.py
 | Path | Description |
 | :--- | :--- |
 | `docs/ais_submission/` | Complete *Autonomous Intelligent Systems* (Springer Nature `sn-jnl`) submission package: `ais_manuscript.tex`, `sn-bibliography.bib`, `sn-jnl.cls`, `sn-mathphys-num.bst`, 300-DPI figures (`fig1–fig4`), `COVER_LETTER.md`, `TITLE_PAGE.md`, `SUGGESTED_REVIEWERS.md`, and `SUBMISSION_CHECKLIST.md` |
+| `docs/presentation_media/` | Closed-loop rollout GIFs, keyframe filmstrips, simulator dashboards, tri-benchmark showcase banner, and high-level architecture diagram across RLBench, CALVIN, and ALFRED |
 | `hvla/` | Core Python package: multimodal planner (`Flan-T5-base` + DINOv2 prefix), visuomotor executors (CALVIN, RLBench, ALFRED), RT-1 baseline, closed-loop evaluators, and resumable orchestrator |
 | `scripts/audit/` | Independent CPU-only forensic audit scripts (`run_all_audits.py`, `rederive_rlbench.py`, `rederive_calvin.py`, `rederive_alfred.py`, `rederive_paper_numbers.py`) |
 | `scripts/` | Figure generation (`plot_architecture_figure.py`, `plot_publication_figures.py`), dynamic LaTeX table generation (`generate_paper_tables.py`), and environment setup scripts |
